@@ -1,12 +1,46 @@
 # Vercel school demonstration
 
+## Live school demonstration
+
+Public URL: **https://bizstock-liart.vercel.app**. Project `bizstock` uses USPF Hobby, remote Container builds in iad1, PHP 8.5.13 and the existing Enzonic Free MySQL database. No local service or tunnel is part of the hosted request path. Normal production aliases are public; Preview/unique deployment URLs retain Vercel protection. This is a temporary synthetic-data school demonstration under the explicit broad-writer exception, not a normal business-production least-privilege approval.
+
+Actual hosted tests and limitations: [hosted evidence](../testing/vercel-hosted-results.json). Preview workflow tests, full 16 MiB report delivery with SHA-256, session/image/inventory persistence across redeployment, correction/count/concurrency workflows, expiry/revocation/rate limiting and public production smoke passed. Database sleep remains unconfirmed. A real Preview container restart after inactivity was observed; first authenticated request 5267 ms, following warm request 4416 ms. Actual configured database connections in iad1 averaged 1287.55 ms (eight private samples, 1223.97-1370.85 ms). Production diagnostics default off. Public login HTML measured 325 ms, but login APIs took 7.5-8 seconds; allow time for authentication and page transitions. These timings are evidence, not a future uptime/performance guarantee.
+
+### Secure demo access and presentation
+
+Usernames: `demo.admin`, `demo.staff`, `demo.viewer`. Passwords remain in the original user's DPAPI-encrypted `var/enzonic-demo-accounts.xml` outside public/Git. On the same Windows account/machine, copy one password without printing it:
+
+```powershell
+Set-Location 'C:\Users\reina\Bizstock\.tools\worktrees\vercel-school-demo'
+$accounts = Import-Clixml -LiteralPath 'var/enzonic-demo-accounts.xml'
+$accounts['Admin'].GetNetworkCredential().Password | Set-Clipboard
+# Paste into the website's password input, then clear the clipboard:
+Set-Clipboard -Value ''
+```
+
+Use `Staff` or `Viewer` instead of `Admin` for the other roles. Do not share database/Vercel credentials or include passwords in screenshots. Open the public site and sign in shortly before presenting; manually check dashboard, inventory, one image and a small export. No keep-alive traffic is scheduled. Existing local BizStock remains a separate backup, not the hosted backend. A physical laptop/phone shutdown was not performed by the agent; the remote build/runtime, public HTTPS and cloud database path were verified without stopping existing local services. Test the public URL from the school PC before the session.
+
+### Future updates
+
+Work only on the isolated branch. Review and stage named files, then:
+
+```powershell
+git commit -m 'Describe the reviewed change'
+git push origin deploy/vercel-school-demo
+vercel.cmd ls bizstock --scope uspf --format json
+# Test the Ready Preview and verify its Git SHA before promotion:
+vercel.cmd promote <tested-preview-url> --scope uspf --yes
+```
+
+The project ignore command and source allowlist restrict automatic builds to this branch; main/dev remain unchanged. GitHub push is the primary build trigger. Never use force-push or merge into main/dev for this workflow. Pending schema migrations require separate explicit operator execution against this cloud demonstration schema; builds/startup never migrate. Keep Hobby/basic build capacity and the Free database; accept a free-quota pause rather than enabling a paid service. Retire the demonstration and rotate/remove its credentials under owner authorization when finished.
+
 ## Full deployment authorization supersedes earlier gates
 
 On 2026-12-08 the owner explicitly authorized routine fixes, commits/pushes on the isolated deployment branch, exactly one USPF Hobby project, environment configuration, Preview deployments/redeployments and final production after hosted acceptance. Earlier separate approval requirements below are historical and no longer block routine actions. main/dev histories and the local installation remain protected. The temporary schema-wide writer exception is explicitly accepted. Cost, destructive actions, manual authentication and significant security/provider incompatibility still require intervention.
 
 The single project `bizstock` (`prj_GE3KVzhKVA929zD0AFdladU9KjGB`) was created under USPF Hobby with Container preset, basic build capacity, iad1 region and default deployment protection. Secrets are configured server-side for Preview/Production; no environment values belong in Git. Deployment status and actual hosted checks are recorded in progress; project creation alone is not a working site.
 
-Status: local adapters and the existing Enzonic MySQL 8.4.13 demonstration database are tested; **not deployed or presentation-ready**. Eight tracked migrations, synthetic accounts/inventory, cloud-backed authentication, sessions, images and stock concurrency passed the scoped checks below. The runtime uses the owner-requested temporary demo credential exception. Commit, push, project creation and deployment still require separate approvals. Cloudflare Tunnel is not involved. The original checkout and its installed MariaDB remain independent.
+The remaining sections retain earlier checkpoints and their superseded approval gates for historical context. The live status and full authorization above take precedence.
 
 ## Runtime
 

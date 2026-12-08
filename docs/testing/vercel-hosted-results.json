@@ -1,6 +1,6 @@
 ﻿{
     "date":  "2026-12-08",
-    "status":  "Preview acceptance and redeployment persistence passed; public production smoke in progress",
+    "status":  "Public production smoke passed; final release carries tested timing option (off in production)",
     "project":  "bizstock",
     "scope":  "USPF Hobby",
     "runtime":  "PHP 8.5.13 Apache container",
@@ -138,9 +138,86 @@
                  },
     "redeployment":  {
                          "origin":  "https://bizstock-git-deploy-vercel-school-demo-uspf.vercel.app",
+                         "first_request_started_utc":  "2026-12-08T04:55:07.792Z",
+                         "first_authenticated_request_ms":  5267,
+                         "following_warm_authenticated_request_ms":  4416,
                          "session_survives_redeployment":  true,
                          "image_survives_redeployment":  true,
                          "inventory_survives_redeployment":  true,
                          "forged_forwarding_headers_normalized":  true
-                     }
+                     },
+    "productionURL":  "https://bizstock-liart.vercel.app",
+    "productionSmoke":  {
+                            "origin":  "https://bizstock-liart.vercel.app",
+                            "checks":  [
+                                           "public /",
+                                           "public /login",
+                                           "public /api/v1/health",
+                                           "private path /.env",
+                                           "private path /composer.json",
+                                           "private path /config/bootstrap.php",
+                                           "private path /.git/config",
+                                           "private path /var/enzonic-demo-credential.xml",
+                                           "anonymous products denied",
+                                           "ADMIN public production login",
+                                           "ADMIN secure cookies",
+                                           "STAFF public production login",
+                                           "STAFF secure cookies",
+                                           "VIEWER public production login",
+                                           "VIEWER secure cookies",
+                                           "ADMIN /categories",
+                                           "ADMIN /suppliers",
+                                           "ADMIN /products",
+                                           "STAFF /transactions",
+                                           "STAFF /transactions",
+                                           "ADMIN /products/2108",
+                                           "production IN/OUT balance",
+                                           "ADMIN /products/2108",
+                                           "VIEWER /products",
+                                           "production Viewer projections",
+                                           "VIEWER /reports/inventory",
+                                           "production private image persists",
+                                           "production anonymous image denied",
+                                           "production csv export",
+                                           "production detailed_json export",
+                                           "ADMIN /auth/logout",
+                                           "STAFF /auth/logout",
+                                           "VIEWER /auth/logout"
+                                       ],
+                            "timing":  {
+                                           "/":  726,
+                                           "/login":  325,
+                                           "/api/v1/health":  597,
+                                           "ADMIN_login_api_ms":  8013,
+                                           "STAFF_login_api_ms":  7788,
+                                           "VIEWER_login_api_ms":  7525
+                                       },
+                            "no_vercel_bypass_used":  true,
+                            "verification_product_archived":  2108
+                        },
+    "actualVercelDatabaseTiming":  {
+                                       "scope":  "Actual iad1 container to Enzonic; includes TLS/version/session policy; separate session and business connections retained",
+                                       "maximum":  1370.85,
+                                       "configuredConnectionMs":  [
+                                                                      1344.82,
+                                                                      1287.45,
+                                                                      1252.53,
+                                                                      1223.97,
+                                                                      1285.54,
+                                                                      1293.38,
+                                                                      1241.88,
+                                                                      1370.85
+                                                                  ],
+                                       "sampleCount":  8,
+                                       "mean":  1287.5525,
+                                       "minimum":  1223.97
+                                   },
+    "containerColdStart":  {
+                               "databaseSleepConfirmed":  false,
+                               "followingWarmMs":  4416,
+                               "firstAuthenticatedMs":  5267,
+                               "apacheStartupUTC":  "2026-12-08T04:55:12.147Z",
+                               "confirmed":  true
+                           },
+    "cpuFreeWindowMs":  38163
 }
