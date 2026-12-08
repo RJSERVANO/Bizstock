@@ -152,5 +152,8 @@
   });
   window.addEventListener('beforeunload',event=>{if(event.defaultPrevented)return;navigating=true;requestText.textContent='Loading page...';renderRequest();});
   window.addEventListener('pageshow',()=>{navigating=false;renderRequest();});
+  // A restored document must not flash the prior account's private DOM before revalidation.
+  window.addEventListener('pagehide',()=>{if(document.body.classList.contains('app-page'))document.body.hidden=true;});
+  window.addEventListener('pageshow',event=>{if(event.persisted&&document.body.classList.contains('app-page')){event.stopImmediatePropagation();location.reload();}else document.body.hidden=false;});
 })();
 
