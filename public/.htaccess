@@ -1,5 +1,19 @@
 Options -Indexes -MultiViews
 DirectoryIndex index.php
+# Ui::asset() appends a content hash, so versioned asset URLs can be cached for a year.
+# Unversioned artwork keeps a short cache and revalidates from its Last-Modified/ETag.
+<IfModule mod_setenvif.c>
+  SetEnvIfExpr "%{QUERY_STRING} =~ /(^|&)v=[0-9a-f]{12}(&|$)/" ASSET_VERSIONED
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(?:css|js|webp|png|jpe?g|svg|woff2?)$">
+    Header set Cache-Control "public, max-age=3600"
+    Header set Cache-Control "public, max-age=31536000, immutable" env=ASSET_VERSIONED
+  </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/css text/javascript application/javascript image/svg+xml
+</IfModule>
 RewriteEngine On
 RewriteRule (^|/)\. - [R=404,L]
 RewriteCond %{REQUEST_FILENAME} -f

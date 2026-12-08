@@ -49,10 +49,42 @@ try {
             header('Allow: GET, HEAD');
             return true;
         }
+        $file = $root . '/public/' . $relative;
+        $size = (int) filesize($file);
+        $modified = (int) filemtime($file);
+        $compressible = str_starts_with($allowed[$relative], 'text/') && function_exists('gzencode');
+        $gzip = $compressible && preg_match('/\bgzip\b/i', (string) ($_SERVER['HTTP_ACCEPT_ENCODING'] ?? '')) === 1;
+        $etag = '"' . dechex($modified) . '-' . dechex($size) . ($gzip ? '-gz' : '') . '"';
         header('Content-Type: ' . $allowed[$relative]);
         header('X-Content-Type-Options: nosniff');
+        // Ui::asset() appends a content hash, so versioned URLs are safe to cache as immutable.
+        // Unversioned files (preview fixtures, public artwork) keep a short cache and revalidate.
+        $versioned = preg_match('/^[0-9a-f]{12}$/', (string) ($_GET['v'] ?? '')) === 1;
+        header('Cache-Control: ' . ($versioned ? 'public, max-age=31536000, immutable' : 'public, max-age=3600'));
+        header('ETag: ' . $etag);
+        header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $modified) . ' GMT');
+        if ($compressible) {
+            header('Vary: Accept-Encoding');
+        }
+        $ifNoneMatch = trim((string) ($_SERVER['HTTP_IF_NONE_MATCH'] ?? ''));
+        $ifModifiedSince = trim((string) ($_SERVER['HTTP_IF_MODIFIED_SINCE'] ?? ''));
+        if (($ifNoneMatch !== '' && $ifNoneMatch === $etag)
+            || ($ifNoneMatch === '' && $ifModifiedSince !== '' && (int) strtotime($ifModifiedSince) >= $modified)) {
+            http_response_code(304);
+            return true;
+        }
+        if ($gzip) {
+            $body = gzencode((string) file_get_contents($file), 6);
+            header('Content-Encoding: gzip');
+            header('Content-Length: ' . strlen($body));
+            if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
+                echo $body;
+            }
+            return true;
+        }
+        header('Content-Length: ' . $size);
         if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
-            readfile($root . '/public/' . $relative);
+            readfile($file);
         }
         return true;
     }

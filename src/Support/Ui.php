@@ -9,7 +9,13 @@ final readonly class Ui
 
     public function asset(string $path): string
     {
-        return $this->config->url('/assets/'.$path).'?v='.substr(hash_file('sha256',$this->config->root.'/public/assets/'.$path),0,12);
+        // Hash each asset once instead of re-reading it on every rendered page. Keying by modification
+        // time keeps a deployed asset from serving an old hash on a long-lived PHP worker.
+        static $hashes = [];
+        $file=$this->config->root.'/public/assets/'.$path;
+        $key=$file.'|'.filemtime($file);
+        $hashes[$key]??=substr(hash_file('sha256',$file),0,12);
+        return $this->config->url('/assets/'.$path).'?v='.$hashes[$key];
     }
 
     public static function escape(string|int $value): string

@@ -32,22 +32,24 @@ final readonly class DatabasePlatform
 
     public function configure(PDO $pdo): void
     {
-        $pdo->exec("SET time_zone = '+00:00'");
-        $pdo->exec("SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci");
-        $pdo->exec("SET SESSION sql_mode = 'STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'");
-        if ($this->engine === 'mariadb') {
-            // Enforce checks even if a local server was started with them disabled.
-            $pdo->exec('SET SESSION check_constraint_checks = ON');
-        }
-        $pdo->exec('SET SESSION foreign_key_checks = ON');
-        $row = $pdo->query("SELECT @@session.time_zone AS tz, @@session.foreign_key_checks AS fk, @@session.collation_connection AS collation, @@session.sql_mode AS mode")->fetch();
+        // Equivalent to SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci plus the session modes, sent as one
+        // statement so every request saves several server round trips before it can render.
+        $pdo->exec("SET SESSION time_zone = '+00:00', "
+            . "SESSION sql_mode = 'STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION', "
+            . "SESSION character_set_client = 'utf8mb4', SESSION character_set_results = 'utf8mb4', "
+            . "SESSION character_set_connection = 'utf8mb4', SESSION collation_connection = 'utf8mb4_unicode_ci', "
+            . 'SESSION foreign_key_checks = ON'
+            . ($this->engine === 'mariadb' ? ', SESSION check_constraint_checks = ON' : ''));
+        $checks = "SELECT @@session.time_zone AS tz, @@session.foreign_key_checks AS fk, @@session.collation_connection AS collation, @@session.sql_mode AS mode, "
+            . "(SELECT SUPPORT FROM information_schema.ENGINES WHERE ENGINE = 'InnoDB') AS engine"
+            . ($this->engine === 'mariadb' ? ', @@session.check_constraint_checks AS ccc' : '');
+        $row = $pdo->query($checks)->fetch();
         if ($row['tz'] !== '+00:00' || (int) $row['fk'] !== 1 || $row['collation'] !== self::TEXT_COLLATION
             || !str_contains($row['mode'], 'STRICT_TRANS_TABLES') || !str_contains($row['mode'], 'ONLY_FULL_GROUP_BY')
-            || ($this->engine === 'mariadb' && (int) $pdo->query('SELECT @@session.check_constraint_checks')->fetchColumn() !== 1)) {
+            || ($this->engine === 'mariadb' && (int) $row['ccc'] !== 1)) {
             throw new RuntimeException('Required database session settings were not applied.');
         }
-        $engine = $pdo->query("SELECT SUPPORT FROM information_schema.ENGINES WHERE ENGINE = 'InnoDB'")->fetchColumn();
-        if (!in_array($engine, ['YES', 'DEFAULT'], true)) {
+        if (!in_array($row['engine'], ['YES', 'DEFAULT'], true)) {
             throw new RuntimeException('InnoDB is required.');
         }
     }
