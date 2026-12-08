@@ -24,7 +24,7 @@ final readonly class Application
         foreach($requests as $request){
             try{
                 $result=$this->dispatch('GET',$this->config->url('/api/v1'.$request),$requestId,$factory,$sessions,$auth);
-                if($result->status===200)$payload[$request]=json_decode($result->body,true,512,JSON_THROW_ON_ERROR);
+                if($result->status===200)$payload[$request]=json_decode($result->body,false,512,JSON_THROW_ON_ERROR);
             }catch(\Throwable){ /* Preserve the usable shell; the normal API read supplies error/retry feedback. */ }
         }
         if(!$payload)return $response;
