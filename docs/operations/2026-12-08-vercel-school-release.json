@@ -1,0 +1,66 @@
+﻿{
+    "date":  "2026-12-08",
+    "productionURL":  "https://bizstock-liart.vercel.app",
+    "project":  "bizstock",
+    "scope":  "uspf",
+    "plan":  "hobby",
+    "region":  "iad1",
+    "releaseBranch":  "deploy/vercel-school-demo",
+    "releaseCommit":  "046d045c6d72fe15fda1552c30fd20456a45a964",
+    "deploymentId":  "dpl_8pzLB8C127YytYqfRN1ocRTSWH9c",
+    "deploymentURL":  "bizstock-ofqvabncm-uspf.vercel.app",
+    "status":  "READY/public HTTP 200",
+    "runtime":  "PHP8.5.13/Apache2.4.71",
+    "mysql":  "8.4.13",
+    "migrations":  8,
+    "finalCloudState":  {
+                            "migrations":  8,
+                            "reconciliation":  {
+                                                   "products_checked":  2108,
+                                                   "discrepancies":  [
+
+                                                                     ]
+                                               },
+                            "active_products":  4,
+                            "stored_image_objects":  3,
+                            "estimated_schema_bytes":  638976
+                        },
+    "finalPersistence":  {
+                             "origin":  "https://bizstock-git-deploy-vercel-school-demo-uspf.vercel.app",
+                             "first_request_started_utc":  "2026-12-08T05:00:49.469Z",
+                             "first_authenticated_request_ms":  4501,
+                             "following_warm_authenticated_request_ms":  4419,
+                             "session_survives_redeployment":  true,
+                             "image_survives_redeployment":  true,
+                             "inventory_survives_redeployment":  true,
+                             "forged_forwarding_headers_normalized":  true
+                         },
+    "productionPrivateTimingEvents":  0,
+    "original":  {
+                     "products":  3,
+                     "uncommittedRepairsPreserved":  true,
+                     "healthHTTP":  200,
+                     "fingerprint":  "MATCH",
+                     "discrepancies":  0,
+                     "mainDevHead":  "491783fdf4692504e7fabb2d2660cf9c34d4dd74"
+                 },
+    "cost":  {
+                 "enzonicFreeQuotaGB":  "3 owner-confirmed; enforcement not independently filled/probed",
+                 "imageMBEach":  179.7,
+                 "incurredPHP":  0,
+                 "vercelTrial":  false,
+                 "paidServicesEnabled":  false,
+                 "registryImages":  5,
+                 "cacheMiB":  201.46,
+                 "cacheAllowanceGiB":  5
+             },
+    "evidence":  "../testing/vercel-hosted-results.json",
+    "runbook":  "../setup/vercel-school-demo.md",
+    "limitations":  [
+                        "Database sleep unconfirmed; container cold start confirmed separately",
+                        "No physical device power-off test performed",
+                        "Login APIs7.5-8seconds;allow page transition time",
+                        "Temporary schema-wide demo-writer exception;not normal production least privilege"
+                    ],
+    "audit":  "Documentation-only audit commit follows the deployed release;runtime files unchanged. Automatic builds skip docs/test-only commits."
+}

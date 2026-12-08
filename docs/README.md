@@ -34,3 +34,4 @@ Functional source/configuration, migration SQL, fixtures and tool-consumed input
 - [User guide](user-guide.md), [test plan/results](test-plan.md), [participant testing](user-testing.md), [Phase 1–2 review](phase12-improvements.md).
 
 - [Actual Vercel hosted acceptance results](testing/vercel-hosted-results.json).
+- [Final Vercel school release execution record](operations/2026-12-08-vercel-school-release.json).
