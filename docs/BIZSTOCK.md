@@ -8,7 +8,40 @@ The deployment worktree uses the supplied 13 Stitch HTML screens and design-syst
 
 Navigation preserves native links, direct URLs, the discard dialog and history restoration. On the streaming runtime, the authorized document head reaches the browser while PHP fetches the page's initial records. Deferred scripts consume those records through the existing API client. The dashboard starts as soon as its deferred script runs. The database connector verifies the engine and settings in the same query. Short lookup and product pages derive exact totals directly when possible. The dashboard's latest ten movements use the historical row projection without computing a report-wide financial aggregate.
 
-The fresh production baseline used Chrome on the existing Vercel alias. Its Dashboard median was 5,004 ms and Products was 3,368 ms. While protected pages loaded, zero secondary data API requests were usual. The current rollback deployment is `dpl_AMA4E3gmrGkYKNBjKNjVMSvvAUVj`. Vercel reports an active Hobby plan with blocked overages. See the current redesign entry in [verification evidence](evidence/latest-verification.json) for measurements, engine-specific checks and release status.
+Production runs commit eb3f98b3f9d0ed9a45687f460b0e2f19a86dbd5b on Vercel Hobby and the existing Enzonic Free database. The public alias passed 49 read-only checks across Admin, Staff and Viewer, and retained the pre-promotion Viewer session and private image. The school demonstration release is ready with the measured latency below. The previous production deployment is dpl_AMA4E3gmrGkYKNBjKNjVMSvvAUVj.
+
+Chrome sampled each route three times. Ready means the results or primary form were visible. Complete includes the resource waterfall and 500 ms of network idle. All values are milliseconds. A negative improvement means the observed median was slower. The target column applies to the median.
+
+| Page | Before ready | New ready | New max | Improvement | Median ≤ 2,500 | Complete median |
+|---|---:|---:|---:|---:|:---:|---:|
+| Homepage | 1977 | 1892 | 2253 | 4.3% | Yes | 2410 |
+| Sign in | 318 | 340 | 343 | -6.9% | Yes | 3234 |
+| Dashboard | 5004 | 4429 | 4597 | 11.5% | No | 4993 |
+| Products | 3368 | 2574 | 2733 | 23.6% | No | 5494 |
+| Categories | 2526 | 2272 | 2366 | 10.1% | Yes | 2791 |
+| Suppliers | 2635 | 2232 | 2333 | 15.3% | Yes | 2742 |
+| Movements | 2541 | 2272 | 2290 | 10.6% | Yes | 2820 |
+| History | 2991 | 2765 | 3007 | 7.6% | No | 3248 |
+| Physical counts | 2908 | 2667 | 2748 | 8.3% | No | 3163 |
+| Inventory report | 4164 | 3162 | 3336 | 24.1% | No | 3671 |
+| Transaction report | 3360 | 3233 | 3998 | 3.8% | No | 3730 |
+| Analytics | 3329 | 2972 | 3036 | 10.7% | No | 3480 |
+| Users | 2576 | 2424 | 2488 | 5.9% | Yes | 2923 |
+| Audit log | 2587 | 2543 | 2690 | 1.7% | No | 3045 |
+| Account | 2094 | 2241 | 2267 | -7% | Yes | 2767 |
+| Help | 3388 | 2120 | 2314 | 37.4% | Yes | 2642 |
+| Add product | 3183 | 2567 | 2758 | 19.4% | No | 3090 |
+| Edit product | 4155 | 2975 | 3055 | 28.4% | No | 3488 |
+
+
+Sixteen of 18 page medians improved, and eight stayed within 2,500 ms on every visit. Search fell from 3,274 to 2,229 ms and filtering from 4,649 to 2,335 ms. The sampled login POST fell from 8,646 to 5,987 ms. Dashboard HTML took 4,348 ms against 4,429 ms for usable data. Its disposable MySQL profile fell from 25 to 21 statements on one connection. The public Dashboard completed in 4,979 ms after 45 seconds idle and 4,835 ms on the following request. The provider logs did not establish a cold start.
+
+Chrome, Edge and Brave verified visible loading rotation and reduced motion. The MySQL 8.4.13 and local MariaDB 10.4.32 suites covered image upload, replacement and removal, card view, role projections, corrections, count approval, exports, rollback and reconciliation. The exported 16,777,216 bytes matched each local engine’s expected checksum. The owner accepted the previous exact hosted proof with these fresh engine results. All 2,100 hosted boundary fixtures remained archived. Earlier dated sections below preserve their original test results.
+
+The original development checkout, configuration, uploads, recovery fingerprint and 12 database checksums matched the baseline. The original database reconciled with zero discrepancies. The new Preview resumed a Viewer session from the existing release, reproduced both private image variants and verified four existing products.
+
+The [verification evidence](evidence/latest-verification.json) records per-page response and transfer timings, operations, SQL and connection counts, remaining limits and the release status. Representative views are the [Dashboard](evidence/stitch-dashboard.webp), [Products](evidence/stitch-products.webp) and [mobile stock movement form](evidence/stitch-movement-mobile.webp).
+
 
 ## Application Overview
 

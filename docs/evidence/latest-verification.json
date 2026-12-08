@@ -1,6 +1,7 @@
 {
   "date": "2026-12-08",
   "scope": "deployment",
+  "latest_run": "stitch_redesign",
   "current_cleanup": {
     "date": "2026-12-08",
     "status": "Cleanup and recorded verification passed; inspect deployment branch refs for current publication state.",
@@ -7791,713 +7792,15 @@
   "stitch_redesign": {
     "baseline_commit": "6efef028715225d244c2f387228fd4ea6ccf0019",
     "production_baseline_deployment": "dpl_AMA4E3gmrGkYKNBjKNjVMSvvAUVj",
-    "release_status": "Local acceptance; pending hosted candidate verification",
+    "release_status": "Production promotion of the accepted source verified on the public alias",
     "references": {
       "screen_exports": 13,
       "standalone_sticker_sheets": 0,
-      "source": "HTML and design-system specification"
-    },
-    "baseline": {
-      "origin": "https://bizstock-liart.vercel.app",
-      "at_utc": "2026-12-08T11:57:07.143Z",
-      "pages": {
-        "/dashboard": [
-          {
-            "first_meaningful_ms": 5051.70000000298,
-            "primary_controls_ms": 5051.70000000298,
-            "html_response_ms": 4717.89999999851,
-            "html_ttfb_ms": 144.5,
-            "logical_resource_requests": 13,
-            "transferred_requests": 12,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 5530
-          },
-          {
-            "first_meaningful_ms": 4956.4000000059605,
-            "primary_controls_ms": 4956.4000000059605,
-            "html_response_ms": 4909.10000000149,
-            "html_ttfb_ms": 45.400000005960464,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 5460
-          },
-          {
-            "first_meaningful_ms": 5004,
-            "primary_controls_ms": 5004,
-            "html_response_ms": 4986.60000000149,
-            "html_ttfb_ms": 45.70000000298023,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 5513
-          }
-        ],
-        "/products": [
-          {
-            "first_meaningful_ms": 3434,
-            "primary_controls_ms": 3434,
-            "html_response_ms": 3358.60000000149,
-            "html_ttfb_ms": 46.100000001490116,
-            "logical_resource_requests": 13,
-            "transferred_requests": 3,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 6529
-          },
-          {
-            "first_meaningful_ms": 3248.39999999851,
-            "primary_controls_ms": 3248.39999999851,
-            "html_response_ms": 3218,
-            "html_ttfb_ms": 47,
-            "logical_resource_requests": 13,
-            "transferred_requests": 2,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 6383
-          },
-          {
-            "first_meaningful_ms": 3368,
-            "primary_controls_ms": 3368,
-            "html_response_ms": 3345,
-            "html_ttfb_ms": 46.100000001490116,
-            "logical_resource_requests": 13,
-            "transferred_requests": 2,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 6402
-          }
-        ],
-        "/categories": [
-          {
-            "first_meaningful_ms": 2526.1999999955297,
-            "primary_controls_ms": 2526.2999999970198,
-            "html_response_ms": 2457.5999999940395,
-            "html_ttfb_ms": 46.79999999701977,
-            "logical_resource_requests": 10,
-            "transferred_requests": 2,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3036
-          },
-          {
-            "first_meaningful_ms": 2519.8000000044703,
-            "primary_controls_ms": 2519.8000000044703,
-            "html_response_ms": 2498.7000000029802,
-            "html_ttfb_ms": 43.70000000298023,
-            "logical_resource_requests": 10,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3027
-          },
-          {
-            "first_meaningful_ms": 2618.5,
-            "primary_controls_ms": 2618.5999999940395,
-            "html_response_ms": 2580.0999999940395,
-            "html_ttfb_ms": 46.399999998509884,
-            "logical_resource_requests": 10,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3130
-          }
-        ],
-        "/suppliers": [
-          {
-            "first_meaningful_ms": 2635.4000000059605,
-            "primary_controls_ms": 2635.4000000059605,
-            "html_response_ms": 2616.4000000059605,
-            "html_ttfb_ms": 47.5,
-            "logical_resource_requests": 10,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3146
-          },
-          {
-            "first_meaningful_ms": 2672.60000000149,
-            "primary_controls_ms": 2672.60000000149,
-            "html_response_ms": 2649.5,
-            "html_ttfb_ms": 47,
-            "logical_resource_requests": 10,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3186
-          },
-          {
-            "first_meaningful_ms": 2571.7999999970198,
-            "primary_controls_ms": 2571.89999999851,
-            "html_response_ms": 2546.7999999970198,
-            "html_ttfb_ms": 44.100000001490116,
-            "logical_resource_requests": 10,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3082
-          }
-        ],
-        "/movements": [
-          {
-            "first_meaningful_ms": 2543.7999999970198,
-            "primary_controls_ms": 2543.7999999970198,
-            "html_response_ms": 2533.5,
-            "html_ttfb_ms": 43.600000001490116,
-            "logical_resource_requests": 12,
-            "transferred_requests": 2,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3368
-          },
-          {
-            "first_meaningful_ms": 2453.2999999970198,
-            "primary_controls_ms": 2453.39999999851,
-            "html_response_ms": 2436.5,
-            "html_ttfb_ms": 45.29999999701977,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 2969
-          },
-          {
-            "first_meaningful_ms": 2540.8000000044703,
-            "primary_controls_ms": 2540.9000000059605,
-            "html_response_ms": 2521.4000000059605,
-            "html_ttfb_ms": 45.20000000298023,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3065
-          }
-        ],
-        "/history": [
-          {
-            "first_meaningful_ms": 3011.7000000029802,
-            "primary_controls_ms": 3011.7999999970198,
-            "html_response_ms": 2935.7999999970198,
-            "html_ttfb_ms": 46.29999999701977,
-            "logical_resource_requests": 12,
-            "transferred_requests": 2,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3518
-          },
-          {
-            "first_meaningful_ms": 2991.39999999851,
-            "primary_controls_ms": 2991.39999999851,
-            "html_response_ms": 2955.89999999851,
-            "html_ttfb_ms": 47.399999998509884,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3482
-          },
-          {
-            "first_meaningful_ms": 2989.39999999851,
-            "primary_controls_ms": 2989.5,
-            "html_response_ms": 2964.39999999851,
-            "html_ttfb_ms": 43.899999998509884,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3485
-          }
-        ],
-        "/stock-counts": [
-          {
-            "first_meaningful_ms": 3381.89999999851,
-            "primary_controls_ms": 3382,
-            "html_response_ms": 3053,
-            "html_ttfb_ms": 45.70000000298023,
-            "logical_resource_requests": 12,
-            "transferred_requests": 2,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3892
-          },
-          {
-            "first_meaningful_ms": 2709.2999999970198,
-            "primary_controls_ms": 2709.39999999851,
-            "html_response_ms": 2691.60000000149,
-            "html_ttfb_ms": 47.29999999701977,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3218
-          },
-          {
-            "first_meaningful_ms": 2908.2000000029802,
-            "primary_controls_ms": 2908.2999999970198,
-            "html_response_ms": 2885.89999999851,
-            "html_ttfb_ms": 46.20000000298023,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3419
-          }
-        ],
-        "/reports/inventory": [
-          {
-            "first_meaningful_ms": 4251.29999999702,
-            "primary_controls_ms": 4251.39999999851,
-            "html_response_ms": 3928.5,
-            "html_ttfb_ms": 51,
-            "logical_resource_requests": 12,
-            "transferred_requests": 2,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 4767
-          },
-          {
-            "first_meaningful_ms": 3897.5,
-            "primary_controls_ms": 3897.5,
-            "html_response_ms": 3879.2999999970198,
-            "html_ttfb_ms": 46.899999998509884,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 4410
-          },
-          {
-            "first_meaningful_ms": 4163.5,
-            "primary_controls_ms": 4163.5,
-            "html_response_ms": 4142.89999999851,
-            "html_ttfb_ms": 46.5,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 4665
-          }
-        ],
-        "/reports/transactions": [
-          {
-            "first_meaningful_ms": 3384.60000000149,
-            "primary_controls_ms": 3384.60000000149,
-            "html_response_ms": 3349.2000000029802,
-            "html_ttfb_ms": 46.5,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3889
-          },
-          {
-            "first_meaningful_ms": 3296.5999999940395,
-            "primary_controls_ms": 3296.5999999940395,
-            "html_response_ms": 3274.5,
-            "html_ttfb_ms": 47.599999994039536,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3877
-          },
-          {
-            "first_meaningful_ms": 3359.60000000149,
-            "primary_controls_ms": 3359.60000000149,
-            "html_response_ms": 3310.60000000149,
-            "html_ttfb_ms": 45.600000001490116,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3852
-          }
-        ],
-        "/analytics": [
-          {
-            "first_meaningful_ms": 3669.5,
-            "primary_controls_ms": 3669.5999999940395,
-            "html_response_ms": 3344.39999999851,
-            "html_ttfb_ms": 46.399999998509884,
-            "logical_resource_requests": 12,
-            "transferred_requests": 2,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 4187
-          },
-          {
-            "first_meaningful_ms": 3117.7000000029802,
-            "primary_controls_ms": 3117.7000000029802,
-            "html_response_ms": 3072.3000000044703,
-            "html_ttfb_ms": 43.900000005960464,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3609
-          },
-          {
-            "first_meaningful_ms": 3329.1999999955297,
-            "primary_controls_ms": 3329.1999999955297,
-            "html_response_ms": 3285.5,
-            "html_ttfb_ms": 46.399999998509884,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3826
-          }
-        ],
-        "/users": [
-          {
-            "first_meaningful_ms": 2788.4000000059605,
-            "primary_controls_ms": 2788.4000000059605,
-            "html_response_ms": 2464.9000000059605,
-            "html_ttfb_ms": 44.5,
-            "logical_resource_requests": 12,
-            "transferred_requests": 2,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3299
-          },
-          {
-            "first_meaningful_ms": 2525.7999999970198,
-            "primary_controls_ms": 2525.7999999970198,
-            "html_response_ms": 2498.39999999851,
-            "html_ttfb_ms": 48.79999999701977,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3041
-          },
-          {
-            "first_meaningful_ms": 2576,
-            "primary_controls_ms": 2576,
-            "html_response_ms": 2551.5,
-            "html_ttfb_ms": 46.80000000447035,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3078
-          }
-        ],
-        "/audit-events": [
-          {
-            "first_meaningful_ms": 2865,
-            "primary_controls_ms": 2865.0999999940395,
-            "html_response_ms": 2523.7999999970198,
-            "html_ttfb_ms": 44.29999999701977,
-            "logical_resource_requests": 12,
-            "transferred_requests": 2,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3372
-          },
-          {
-            "first_meaningful_ms": 2586.89999999851,
-            "primary_controls_ms": 2587,
-            "html_response_ms": 2557.5,
-            "html_ttfb_ms": 47.100000001490116,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3085
-          },
-          {
-            "first_meaningful_ms": 2578.39999999851,
-            "primary_controls_ms": 2578.39999999851,
-            "html_response_ms": 2541.89999999851,
-            "html_ttfb_ms": 48.70000000298023,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3081
-          }
-        ],
-        "/account": [
-          {
-            "first_meaningful_ms": 2093.60000000149,
-            "primary_controls_ms": 2093.8000000044703,
-            "html_response_ms": 2082.5,
-            "html_ttfb_ms": 46.80000000447035,
-            "logical_resource_requests": 12,
-            "transferred_requests": 3,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 2914
-          },
-          {
-            "first_meaningful_ms": 2180.39999999851,
-            "primary_controls_ms": 2180.5,
-            "html_response_ms": 2164.1999999955297,
-            "html_ttfb_ms": 47.19999999552965,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 2691
-          },
-          {
-            "first_meaningful_ms": 2076.3000000044703,
-            "primary_controls_ms": 2076.3000000044703,
-            "html_response_ms": 2057,
-            "html_ttfb_ms": 48.400000005960464,
-            "logical_resource_requests": 12,
-            "transferred_requests": 1,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 2598
-          }
-        ]
-      },
-      "notes": "Chrome n=3; complete includes 500ms network idle; meaningful means primary results/empty state visible, controls means enabled primary-page control after meaningful data. Movements/account use form availability; supplementary content and later user operations are separate. Logical resource requests include cached resources; transferred_requests counts positive Resource Timing transferSize."
-    },
-    "baseline_supplement": {
-      "origin": "https://bizstock-liart.vercel.app",
-      "at_utc": "2026-12-08T12:09:54.736Z",
-      "pages": {
-        "/": [
-          {
-            "first_meaningful_ms": 566,
-            "primary_controls_ms": 566,
-            "html_response_ms": 555.2000000029802,
-            "html_ttfb_ms": 256.80000000447035,
-            "logical_resource_requests": 8,
-            "transferred_requests": 8,
-            "transferred_bytes": 95084,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 1821
-          },
-          {
-            "first_meaningful_ms": 2246.60000000149,
-            "primary_controls_ms": 2246.60000000149,
-            "html_response_ms": 2237.5,
-            "html_ttfb_ms": 46.30000000447035,
-            "logical_resource_requests": 7,
-            "transferred_requests": 2,
-            "transferred_bytes": 3830,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3065
-          },
-          {
-            "first_meaningful_ms": 1976.7999999970198,
-            "primary_controls_ms": 1976.8999999985099,
-            "html_response_ms": 1965.8999999985099,
-            "html_ttfb_ms": 45.899999998509884,
-            "logical_resource_requests": 7,
-            "transferred_requests": 2,
-            "transferred_bytes": 3830,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3002
-          }
-        ],
-        "/login": [
-          {
-            "first_meaningful_ms": 318.1000000014901,
-            "primary_controls_ms": 318.1000000014901,
-            "html_response_ms": 306,
-            "html_ttfb_ms": 45.5,
-            "logical_resource_requests": 12,
-            "transferred_requests": 7,
-            "transferred_bytes": 50985,
-            "authenticated_data_api_requests": 1,
-            "api_durations_ms": [
-              {
-                "path": "/api/v1/auth/csrf",
-                "ms": 1959
-              }
-            ],
-            "complete_page_ms": 2865
-          },
-          {
-            "first_meaningful_ms": 317,
-            "primary_controls_ms": 317,
-            "html_response_ms": 302.20000000298023,
-            "html_ttfb_ms": 45.400000005960464,
-            "logical_resource_requests": 12,
-            "transferred_requests": 2,
-            "transferred_bytes": 2483,
-            "authenticated_data_api_requests": 1,
-            "api_durations_ms": [
-              {
-                "path": "/api/v1/auth/csrf",
-                "ms": 2050.60000000149
-              }
-            ],
-            "complete_page_ms": 2879
-          },
-          {
-            "first_meaningful_ms": 322.29999999701977,
-            "primary_controls_ms": 322.29999999701977,
-            "html_response_ms": 310.19999999552965,
-            "html_ttfb_ms": 46.29999999701977,
-            "logical_resource_requests": 12,
-            "transferred_requests": 2,
-            "transferred_bytes": 2483,
-            "authenticated_data_api_requests": 1,
-            "api_durations_ms": [
-              {
-                "path": "/api/v1/auth/csrf",
-                "ms": 2282.4000000059605
-              }
-            ],
-            "complete_page_ms": 3115
-          }
-        ],
-        "/help": [
-          {
-            "first_meaningful_ms": 3388.10000000149,
-            "primary_controls_ms": 3388.2000000029802,
-            "html_response_ms": 3377.89999999851,
-            "html_ttfb_ms": 139.29999999701977,
-            "logical_resource_requests": 10,
-            "transferred_requests": 10,
-            "transferred_bytes": 66961,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3974
-          },
-          {
-            "first_meaningful_ms": 2688.5,
-            "primary_controls_ms": 2688.60000000149,
-            "html_response_ms": 2678.6999999955297,
-            "html_ttfb_ms": 43.19999999552965,
-            "logical_resource_requests": 10,
-            "transferred_requests": 1,
-            "transferred_bytes": 5191,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3214
-          },
-          {
-            "first_meaningful_ms": 3554.3000000044703,
-            "primary_controls_ms": 3554.5,
-            "html_response_ms": 3534.39999999851,
-            "html_ttfb_ms": 48.100000001490116,
-            "logical_resource_requests": 10,
-            "transferred_requests": 1,
-            "transferred_bytes": 5191,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 4085
-          }
-        ],
-        "/products/new": [
-          {
-            "first_meaningful_ms": 3241.4000000059605,
-            "primary_controls_ms": 3241.4000000059605,
-            "html_response_ms": 2920.10000000149,
-            "html_ttfb_ms": 46,
-            "logical_resource_requests": 13,
-            "transferred_requests": 2,
-            "transferred_bytes": 5467,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3742
-          },
-          {
-            "first_meaningful_ms": 3031.3000000044703,
-            "primary_controls_ms": 3031.3000000044703,
-            "html_response_ms": 3006.2000000029802,
-            "html_ttfb_ms": 45.70000000298023,
-            "logical_resource_requests": 13,
-            "transferred_requests": 1,
-            "transferred_bytes": 4161,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3541
-          },
-          {
-            "first_meaningful_ms": 3183.2000000029802,
-            "primary_controls_ms": 3183.2999999970198,
-            "html_response_ms": 3140.7999999970198,
-            "html_ttfb_ms": 49.600000001490116,
-            "logical_resource_requests": 13,
-            "transferred_requests": 1,
-            "transferred_bytes": 4161,
-            "authenticated_data_api_requests": 0,
-            "api_durations_ms": [],
-            "complete_page_ms": 3688
-          }
-        ],
-        "/products/:id/edit": [
-          {
-            "first_meaningful_ms": 4344.39999999851,
-            "primary_controls_ms": 4344.39999999851,
-            "html_response_ms": 4326.5,
-            "html_ttfb_ms": 46.899999998509884,
-            "logical_resource_requests": 13,
-            "transferred_requests": 2,
-            "transferred_bytes": 5472,
-            "authenticated_data_api_requests": 1,
-            "api_durations_ms": [
-              {
-                "path": "/api/v1/products/1",
-                "ms": 4958.89999999851
-              }
-            ],
-            "complete_page_ms": 9815
-          },
-          {
-            "first_meaningful_ms": 3960,
-            "primary_controls_ms": 3960,
-            "html_response_ms": 3936.0999999940395,
-            "html_ttfb_ms": 45.5,
-            "logical_resource_requests": 13,
-            "transferred_requests": 2,
-            "transferred_bytes": 5472,
-            "authenticated_data_api_requests": 1,
-            "api_durations_ms": [
-              {
-                "path": "/api/v1/products/1",
-                "ms": 4335
-              }
-            ],
-            "complete_page_ms": 8822
-          },
-          {
-            "first_meaningful_ms": 4155.29999999702,
-            "primary_controls_ms": 4155.29999999702,
-            "html_response_ms": 4123.39999999851,
-            "html_ttfb_ms": 49.79999999701977,
-            "logical_resource_requests": 13,
-            "transferred_requests": 2,
-            "transferred_bytes": 5472,
-            "authenticated_data_api_requests": 1,
-            "api_durations_ms": [
-              {
-                "path": "/api/v1/products/1",
-                "ms": 2714.8000000044703
-              }
-            ],
-            "complete_page_ms": 7395
-          }
-        ]
-      },
-      "operations": {
-        "login_post_ms": 8646,
-        "filter_api_ms": [
-          5231,
-          4649,
-          3534
-        ],
-        "search_api_ms": [
-          3274,
-          2520,
-          4975
-        ]
-      },
-      "notes": "Chrome, three sequential visits per page. Complete includes 500 ms network idle. Readiness records visible results or a usable form, subject to the specified DOM marker. Public pages use an anonymous browser. First visit uses a fresh browser cache. Container restart is not inferred."
+      "source": "HTML and design-system specification",
+      "directories": ["account_settings","analytics","audit_history","dashboard_overview","homepage","inventory_reports","physical_stock_counts","products_inventory","stock_movements","suppliers","transaction_history","transaction_reports","user_management"],
+      "specification": "bizstock_design_system.md",
+      "screen_file": "code.html in each listed directory",
+      "folder": "C:/Users/reina/Downloads/stitch_bizstock_inventory_management_system (1)/stitch_bizstock_inventory_management_system"
     },
     "database_compatibility": {
       "mysql84": 38,
@@ -8505,186 +7808,73 @@
     },
     "local_write_ms": {
       "mysql": {
-        "create": [
-          34.9,
-          38.1,
-          46.8
-        ],
-        "edit": [
-          41.5,
-          37,
-          47.2
-        ],
-        "stock_IN": [
-          37,
-          45.8,
-          29.9
-        ],
-        "stock_OUT": [
-          30.2,
-          46,
-          45.6
-        ],
-        "archive": [
-          49.9,
-          35,
-          42.4
-        ]
+        "create": [34.9,38.1,46.8],
+        "edit": [41.5,37,47.2],
+        "stock_IN": [37,45.8,29.9],
+        "stock_OUT": [30.2,46,45.6],
+        "archive": [49.9,35,42.4]
       },
       "mariadb": {
-        "create": [
-          48.6,
-          9.6,
-          36
-        ],
-        "edit": [
-          46.1,
-          35.2,
-          39.4
-        ],
-        "stock_IN": [
-          47.3,
-          32.1,
-          20.5
-        ],
-        "stock_OUT": [
-          10,
-          29.4,
-          56.5
-        ],
-        "archive": [
-          35.3,
-          39.5,
-          32.7
-        ]
+        "create": [48.6,9.6,36],
+        "edit": [46.1,35.2,39.4],
+        "stock_IN": [47.3,32.1,20.5],
+        "stock_OUT": [10,29.4,56.5],
+        "archive": [35.3,39.5,32.7]
       }
     },
     "local_csv_full_bytes": 16777216,
-    "original_preservation_baseline": {
-      "table_count": 12,
-      "table_fingerprint": "133fe052b076ea57241454527fe0f31fa80d4d4313de822b5dd138bca5bf90e9",
-      "source_upload_config_recovery": "9a233b39e32f04c341bff99b4e4ec563e3e49c6a206d405db6b316eb79b440bb",
-      "discrepancies": 0
-    },
     "local": {
-      "brave-initial-page-data": [
-        "PASS: 55 initial page data integration assertions."
-      ],
-      "edge-initial-page-data": [
-        "PASS: 55 initial page data integration assertions."
-      ],
-      "maria-flow": [
-        "PASS: 7 complete-flow database assertions."
-      ],
-      "maria-images": [
-        "PASS: 58 image/database/HTTP assertions."
-      ],
-      "maria-initial-page-data": [
-        "PASS: 55 initial page data integration assertions."
-      ],
-      "maria-permissions": [
-        "PASS: 145 explicit permission MariaDB/HTTP assertions."
-      ],
-      "maria-phase12": [
-        "PASS: 38 Phase 1–2 DB/HTTP/harness assertions."
-      ],
-      "maria-phase3": [
-        "PASS: 40 Phase 3 assertions."
-      ],
-      "maria-phase4": [
-        "PASS: 24 Phase 4 assertions."
-      ],
-      "maria-phase5": [
-        "PASS: 40 Phase 5 assertions."
-      ],
-      "maria-stage10": [
-        "PASS: 4 Stage 10 database assertions."
-      ],
-      "maria-stage11": [
-        "PASS: 13 Stage 11 database assertions."
-      ],
-      "maria-stage12": [
-        "PASS: 43 Stage 12 database/export assertions."
-      ],
-      "maria-stage13": [
-        "PASS: 37 Stage 13 DB/API assertions."
-      ],
-      "maria-stage14": [
-        "PASS: 11 Stage 14 DB/API assertions."
-      ],
-      "maria-stage6": [
-        "PASS: 336 Stage 6 assertions on 10.4.32-MariaDB; disposable database only. MySQL 8.4 pending."
-      ],
-      "maria-stage9": [
-        "PASS: 43 Stage 9 database assertions."
-      ],
-      "mysql-dashboard-refinement": [
-        "PASS: 9 empty-state browser assertions; three clean axe scans.",
-        "PASS: 75 dashboard refinement database assertions."
-      ],
-      "mysql-flow": [
-        "PASS: 7 complete-flow database assertions."
-      ],
-      "mysql-homepage": [
-        "PASS: 28 homepage HTTP/MariaDB assertions."
-      ],
-      "mysql-images": [
-        "PASS: 58 image/database/HTTP assertions."
-      ],
-      "mysql-initial-page-data": [
-        "PASS: 55 initial page data integration assertions."
-      ],
-      "mysql-login-design": [
-        "PASS: 2 login-design harness assertions."
-      ],
-      "mysql-permissions": [
-        "PASS: 145 explicit permission MariaDB/HTTP assertions."
-      ],
-      "mysql-phase12": [
-        "PASS: 38 Phase 1–2 DB/HTTP/harness assertions."
-      ],
-      "mysql-phase3": [
-        "PASS: 40 Phase 3 assertions."
-      ],
-      "mysql-phase4": [
-        "PASS: 24 Phase 4 assertions."
-      ],
-      "mysql-phase5": [
-        "PASS: 40 Phase 5 assertions."
-      ],
-      "mysql-stage10": [
-        "PASS: 4 Stage 10 database assertions."
-      ],
-      "mysql-stage11": [
-        "PASS: 13 Stage 11 database assertions."
-      ],
-      "mysql-stage12": [
-        "PASS: 43 Stage 12 database/export assertions."
-      ],
-      "mysql-stage13": [
-        "PASS: 37 Stage 13 DB/API assertions."
-      ],
-      "mysql-stage14": [
-        "PASS: 11 Stage 14 DB/API assertions."
-      ],
-      "mysql-stage6": [
-        "PASS: 336 Stage 6 assertions on 8.4.13; disposable database only. MySQL 8.4 pending."
-      ],
-      "mysql-stage7": [
-        "PASS: 84 Stage 7 assertions on 8.4.13; MySQL and production HTTPS pending."
-      ],
-      "mysql-stage9": [
-        "PASS: 43 Stage 9 database assertions."
-      ],
-      "mysql-usability": [
-        "PASS: 90 usability MariaDB/HTTP assertions."
-      ],
-      "mysql-visual-consistency": [
-        "PASS: 2 visual consistency fixture assertions."
-      ],
-      "mysql-workspace-ui": [
-        "PASS: disposable workspace UI fixture. No installed target used."
-      ]
+      "brave-initial-page-data": ["PASS: 72 brave initial data/loading assertions; visible navigation status after two animation frames 4 ms after scripted click.","PASS: 55 initial page data integration assertions."],
+      "edge-initial-page-data": ["PASS: 72 msedge initial data/loading assertions; visible navigation status after two animation frames 7 ms after scripted click.","PASS: 55 initial page data integration assertions."],
+      "maria-images": ["PASS: 52 image/sidebar Chrome assertions; 18 axe scans.","PASS: 58 image/database/HTTP assertions."],
+      "maria-phase4": ["PASS: 8 Phase 4 Chrome assertions.","PASS: 26 Phase 4 assertions."],
+      "maria-stage7": ["PASS: 36 real Chrome lookup assertions; six accessibility scans at 360/768/1440px.","PASS: 84 Stage 7 assertions on 10.4.32-MariaDB"],
+      "mysql-dashboard-refinement": ["PASS: 170 refinement browser assertions; 27 clean axe scans; 55 after screenshots.","PASS: 9 empty-state browser assertions; three clean axe scans.","PASS: 75 dashboard refinement database assertions."],
+      "mysql-images": ["PASS: 52 image/sidebar Chrome assertions; 18 axe scans.","PASS: 58 image/database/HTTP assertions."],
+      "mysql-initial-page-data": ["PASS: 76 chrome initial data/loading assertions; visible navigation status after two animation frames 6 ms after scripted click.","PASS: 55 initial page data integration assertions."],
+      "mysql-phase4": ["PASS: 8 Phase 4 Chrome assertions.","PASS: 26 Phase 4 assertions."],
+      "maria-cloud-persistence": ["PASS: 28 cloud persistence assertions on mariadb104-local"],
+      "maria-flow": ["PASS: 22 complete-flow browser/contract assertions.","PASS: 7 complete-flow database assertions."],
+      "maria-performance-sessions": ["PASS: 19 session/connection/rate-limit performance safety assertions."],
+      "maria-permissions": ["PASS: 81 explicit role-screen Chrome assertions; 9 clean WCAG axe scans.","PASS: 145 explicit permission database/HTTP assertions."],
+      "maria-phase12": ["PASS: 68 Phase 1–2 Chrome/accessibility assertions.","PASS: 38 Phase 1–2 DB/HTTP/harness assertions."],
+      "maria-phase3": ["PASS: 10 Phase 3 Chrome assertions.","PASS: 40 Phase 3 assertions."],
+      "maria-phase5": ["PASS: 17 Phase 5 Chrome assertions.","PASS: 40 Phase 5 assertions."],
+      "maria-stage10": ["PASS: 28 Stage 10 browser assertions.","PASS: 4 Stage 10 database assertions."],
+      "maria-stage11": ["PASS: 16 Stage 11 browser assertions.","PASS: 13 Stage 11 database assertions."],
+      "maria-stage12": ["PASS: 30 Stage 12 browser assertions.","PASS: 43 Stage 12 database/export assertions."],
+      "maria-stage13": ["PASS: 21 Stage 13 Chrome assertions; seven axe scans.","PASS: 37 Stage 13 DB/API assertions."],
+      "maria-stage14": ["PASS: 180 full-system browser assertions; 63 axe scans; 105 screenshots.","PASS: 11 Stage 14 DB/API assertions."],
+      "maria-stage15": ["PASS: 25 Stage 15 native backup/restore/grant assertions."],
+      "maria-stage4": ["PASS: 112 Stage 4 assertions on mariadb104-local; disposable databases removed. MySQL evidence remains independent."],
+      "maria-stage6": ["PASS: 32 real Chrome authentication assertions; seven accessibility scans including visible countdown.","PASS: 336 Stage 6 assertions on 10.4.32-MariaDB; disposable database only. MySQL 8.4 pending."],
+      "maria-stage8": ["PASS: 49 Stage 8 actual database assertions (10.4.32-MariaDB)."],
+      "maria-stage9": ["PASS: 21 Stage 9 browser assertions.","PASS: 43 Stage 9 database assertions."],
+      "mysql-cloud-persistence": ["PASS: 28 cloud persistence assertions on mysql84"],
+      "mysql-flow": ["PASS: 22 complete-flow browser/contract assertions.","PASS: 7 complete-flow database assertions."],
+      "mysql-homepage": ["PASS: 68 homepage/navigation/login Chrome assertions; 18 clean WCAG axe scans.","PASS: 28 homepage HTTP/database assertions."],
+      "mysql-install": ["PASS: 8 clean package install/upgrade assertions."],
+      "mysql-login-design": ["PASS: 49 login-design Chrome assertions; 10 clean axe scans.","PASS: 2 login-design harness assertions."],
+      "mysql-performance-sessions": ["PASS: 19 session/connection/rate-limit performance safety assertions."],
+      "mysql-permissions": ["PASS: 81 explicit role-screen Chrome assertions; 9 clean WCAG axe scans.","PASS: 145 explicit permission database/HTTP assertions."],
+      "mysql-phase12": ["PASS: 68 Phase 1–2 Chrome/accessibility assertions.","PASS: 38 Phase 1–2 DB/HTTP/harness assertions."],
+      "mysql-phase3": ["PASS: 10 Phase 3 Chrome assertions.","PASS: 40 Phase 3 assertions."],
+      "mysql-phase5": ["PASS: 17 Phase 5 Chrome assertions.","PASS: 40 Phase 5 assertions."],
+      "mysql-stage10": ["PASS: 28 Stage 10 browser assertions.","PASS: 4 Stage 10 database assertions."],
+      "mysql-stage11": ["PASS: 16 Stage 11 browser assertions.","PASS: 13 Stage 11 database assertions."],
+      "mysql-stage12": ["PASS: 30 Stage 12 browser assertions.","PASS: 43 Stage 12 database/export assertions."],
+      "mysql-stage13": ["PASS: 21 Stage 13 Chrome assertions; seven axe scans.","PASS: 37 Stage 13 DB/API assertions."],
+      "mysql-stage14": ["PASS: 180 full-system browser assertions; 63 axe scans; 105 screenshots.","PASS: 11 Stage 14 DB/API assertions."],
+      "mysql-stage15": ["PASS: 25 Stage 15 native backup/restore/grant assertions."],
+      "mysql-stage4": ["PASS: 112 Stage 4 assertions on mysql84; disposable databases removed. MySQL evidence remains independent."],
+      "mysql-stage6": ["PASS: 32 real Chrome authentication assertions; seven accessibility scans including visible countdown.","PASS: 336 Stage 6 assertions on 8.4.13; disposable database only. MySQL 8.4 pending."],
+      "mysql-stage7": ["PASS: 36 real Chrome lookup assertions; six accessibility scans at 360/768/1440px.","PASS: 84 Stage 7 assertions on 8.4.13"],
+      "mysql-stage8": ["PASS: 49 Stage 8 actual database assertions (8.4.13)."],
+      "mysql-stage9": ["PASS: 21 Stage 9 browser assertions.","PASS: 43 Stage 9 database assertions."],
+      "mysql-ui-refinement": ["PASS UI after: 152 checks; 111 axe scans; 118 actual rendered screenshots."],
+      "mysql-usability": ["PASS: 99 usability Chrome assertions; 20 clean WCAG axe scans.","PASS: 90 usability database/HTTP assertions."],
+      "mysql-visual-consistency": ["PASS: 269 consistency Chrome assertions; 52 after captures.","PASS: 2 visual consistency fixture assertions."],
+      "mysql-workspace-ui": ["PASS: after workspace UI screenshots; 208 browser/accessibility assertions.","PASS: disposable workspace UI fixture. No installed target used."]
     },
     "hosting": {
       "vercel_scope": "uspf",
@@ -8692,7 +7882,228 @@
       "billing_status": "active",
       "production_branch": "main",
       "overages": "blocked",
-      "new_paid_resources": 0
-    }
+      "new_paid_resources": 0,
+      "enzo": "Existing Enzonic Free MySQL 8.4. No new service provisioned.",
+      "billing_limit": "Vercel Hobby active, paid overages blocked. No paid changes requested. Independent provider invoices were unavailable."
+    },
+    "cleanup": {
+      "local_test_database_instances_shutdown": true,
+      "original_mariadb_port": 13307,
+      "sanitized_captures": 3,
+      "retained_capture_paths": ["docs/evidence/stitch-dashboard.webp","docs/evidence/stitch-products.webp","docs/evidence/stitch-movement-mobile.webp"]
+    },
+    "release": {
+      "decision": "The public alias passed 49 read-only checks across Admin, Staff and Viewer, and retained the pre-promotion Viewer session and private image. The school demonstration release is ready with the measured latency below.",
+      "runtime_commit": "eb3f98b3f9d0ed9a45687f460b0e2f19a86dbd5b",
+      "branch": "deploy/vercel-school-demo",
+      "first_preview_id": "dpl_GcqfQsHZi1mwN3jMfuFA8mVN6Qwr",
+      "final_preview_id": "dpl_8vGkAV24tLFigfHCfFFCW17eiuME",
+      "preview": "https://bizstock-k3vei6vlk-uspf.vercel.app",
+      "production": "https://bizstock-liart.vercel.app",
+      "production_id": "dpl_Ai6Dt78LJjeh3XGWVXcJUedAqRQ5",
+      "rollback_id": "dpl_AMA4E3gmrGkYKNBjKNjVMSvvAUVj",
+      "protected_main_dev": "491783fdf4692504e7fabb2d2660cf9c34d4dd74"
+    },
+    "performance": {
+      "method": "Admin Chrome, three sequential visits per page on each immutable runtime or its production alias from the same client. Primary results/form visible. Includes initial static cache fill. Complete includes a 500 ms idle wait. Maximum is observed, not p95. Times in milliseconds. Transferred requests are median counts including HTML.",
+      "before_sample_utc": "2026-12-08T11:57:07.143Z",
+      "after_sample_utc": "2026-12-08T12:35:28.699Z",
+      "pages": {
+        "/": {"before_ms":1977,"median_ms":1892,"maximum_ms":2253,"improvement_percent":4.3,"median_within_target":true,"all_observed_within_target":true,"complete_before_ms":3002,"complete_after_ms":2410,"response_end_before_ms":1966,"response_end_after_ms":1882,"primary_controls_ms":1892,"requests_before":2,"requests_after":1,"data_requests_before":0,"data_requests_after":0,"transfer_bytes_after":3350},
+        "/login": {"before_ms":318,"median_ms":340,"maximum_ms":343,"improvement_percent":-6.9,"median_within_target":true,"all_observed_within_target":true,"complete_before_ms":2879,"complete_after_ms":3234,"response_end_before_ms":306,"response_end_after_ms":328,"primary_controls_ms":340,"requests_before":2,"requests_after":2,"data_requests_before":1,"data_requests_after":1,"transfer_bytes_after":2483},
+        "/dashboard": {"before_ms":5004,"median_ms":4429,"maximum_ms":4597,"improvement_percent":11.5,"median_within_target":false,"all_observed_within_target":false,"complete_before_ms":5513,"complete_after_ms":4993,"response_end_before_ms":4909,"response_end_after_ms":4348,"primary_controls_ms":4429,"requests_before":1,"requests_after":1,"data_requests_before":0,"data_requests_after":0,"transfer_bytes_after":5315},
+        "/products": {"before_ms":3368,"median_ms":2574,"maximum_ms":2733,"improvement_percent":23.6,"median_within_target":false,"all_observed_within_target":false,"complete_before_ms":6402,"complete_after_ms":5494,"response_end_before_ms":3345,"response_end_after_ms":2554,"primary_controls_ms":2574,"requests_before":2,"requests_after":2,"data_requests_before":0,"data_requests_after":0,"transfer_bytes_after":7295},
+        "/categories": {"before_ms":2526,"median_ms":2272,"maximum_ms":2366,"improvement_percent":10.1,"median_within_target":true,"all_observed_within_target":true,"complete_before_ms":3036,"complete_after_ms":2791,"response_end_before_ms":2499,"response_end_after_ms":2249,"primary_controls_ms":2272,"requests_before":1,"requests_after":1,"data_requests_before":0,"data_requests_after":0,"transfer_bytes_after":3854},
+        "/suppliers": {"before_ms":2635,"median_ms":2232,"maximum_ms":2333,"improvement_percent":15.3,"median_within_target":true,"all_observed_within_target":true,"complete_before_ms":3146,"complete_after_ms":2742,"response_end_before_ms":2616,"response_end_after_ms":2216,"primary_controls_ms":2232,"requests_before":1,"requests_after":1,"data_requests_before":0,"data_requests_after":0,"transfer_bytes_after":3982},
+        "/movements": {"before_ms":2541,"median_ms":2272,"maximum_ms":2290,"improvement_percent":10.6,"median_within_target":true,"all_observed_within_target":true,"complete_before_ms":3065,"complete_after_ms":2820,"response_end_before_ms":2521,"response_end_after_ms":2270,"primary_controls_ms":2272,"requests_before":1,"requests_after":1,"data_requests_before":0,"data_requests_after":0,"transfer_bytes_after":4693},
+        "/history": {"before_ms":2991,"median_ms":2765,"maximum_ms":3007,"improvement_percent":7.6,"median_within_target":false,"all_observed_within_target":false,"complete_before_ms":3485,"complete_after_ms":3248,"response_end_before_ms":2956,"response_end_after_ms":2724,"primary_controls_ms":2765,"requests_before":1,"requests_after":1,"data_requests_before":0,"data_requests_after":0,"transfer_bytes_after":5443},
+        "/stock-counts": {"before_ms":2908,"median_ms":2667,"maximum_ms":2748,"improvement_percent":8.3,"median_within_target":false,"all_observed_within_target":false,"complete_before_ms":3419,"complete_after_ms":3163,"response_end_before_ms":2886,"response_end_after_ms":2645,"primary_controls_ms":2667,"requests_before":1,"requests_after":1,"data_requests_before":0,"data_requests_after":0,"transfer_bytes_after":4735},
+        "/reports/inventory": {"before_ms":4164,"median_ms":3162,"maximum_ms":3336,"improvement_percent":24.1,"median_within_target":false,"all_observed_within_target":false,"complete_before_ms":4665,"complete_after_ms":3671,"response_end_before_ms":3929,"response_end_after_ms":3127,"primary_controls_ms":3162,"requests_before":1,"requests_after":1,"data_requests_before":0,"data_requests_after":0,"transfer_bytes_after":5042},
+        "/reports/transactions": {"before_ms":3360,"median_ms":3233,"maximum_ms":3998,"improvement_percent":3.8,"median_within_target":false,"all_observed_within_target":false,"complete_before_ms":3877,"complete_after_ms":3730,"response_end_before_ms":3311,"response_end_after_ms":3210,"primary_controls_ms":3233,"requests_before":1,"requests_after":1,"data_requests_before":0,"data_requests_after":0,"transfer_bytes_after":5819},
+        "/analytics": {"before_ms":3329,"median_ms":2972,"maximum_ms":3036,"improvement_percent":10.7,"median_within_target":false,"all_observed_within_target":false,"complete_before_ms":3826,"complete_after_ms":3480,"response_end_before_ms":3286,"response_end_after_ms":2960,"primary_controls_ms":2972,"requests_before":1,"requests_after":1,"data_requests_before":0,"data_requests_after":0,"transfer_bytes_after":4741},
+        "/users": {"before_ms":2576,"median_ms":2424,"maximum_ms":2488,"improvement_percent":5.9,"median_within_target":true,"all_observed_within_target":true,"complete_before_ms":3078,"complete_after_ms":2923,"response_end_before_ms":2498,"response_end_after_ms":2410,"primary_controls_ms":2424,"requests_before":1,"requests_after":1,"data_requests_before":0,"data_requests_after":0,"transfer_bytes_after":4943},
+        "/audit-events": {"before_ms":2587,"median_ms":2543,"maximum_ms":2690,"improvement_percent":1.7,"median_within_target":false,"all_observed_within_target":false,"complete_before_ms":3085,"complete_after_ms":3045,"response_end_before_ms":2542,"response_end_after_ms":2521,"primary_controls_ms":2543,"requests_before":1,"requests_after":1,"data_requests_before":0,"data_requests_after":0,"transfer_bytes_after":6761},
+        "/account": {"before_ms":2094,"median_ms":2241,"maximum_ms":2267,"improvement_percent":-7,"median_within_target":true,"all_observed_within_target":true,"complete_before_ms":2691,"complete_after_ms":2767,"response_end_before_ms":2083,"response_end_after_ms":2207,"primary_controls_ms":2242,"requests_before":1,"requests_after":1,"data_requests_before":0,"data_requests_after":0,"transfer_bytes_after":3960},
+        "/help": {"before_ms":3388,"median_ms":2120,"maximum_ms":2314,"improvement_percent":37.4,"median_within_target":true,"all_observed_within_target":true,"complete_before_ms":3974,"complete_after_ms":2642,"response_end_before_ms":3378,"response_end_after_ms":2107,"primary_controls_ms":2120,"requests_before":1,"requests_after":1,"data_requests_before":0,"data_requests_after":0,"transfer_bytes_after":5372},
+        "/products/new": {"before_ms":3183,"median_ms":2567,"maximum_ms":2758,"improvement_percent":19.4,"median_within_target":false,"all_observed_within_target":false,"complete_before_ms":3688,"complete_after_ms":3090,"response_end_before_ms":3006,"response_end_after_ms":2555,"primary_controls_ms":2567,"requests_before":1,"requests_after":1,"data_requests_before":0,"data_requests_after":0,"transfer_bytes_after":4349},
+        "/products/:id/edit": {"before_ms":4155,"median_ms":2975,"maximum_ms":3055,"improvement_percent":28.4,"median_within_target":false,"all_observed_within_target":false,"complete_before_ms":8822,"complete_after_ms":3488,"response_end_before_ms":4123,"response_end_after_ms":2964,"primary_controls_ms":2975,"requests_before":2,"requests_after":1,"data_requests_before":1,"data_requests_after":0,"transfer_bytes_after":4873}
+      },
+      "samples": {
+        "/": {"before_ready":[566,2247,1977],"after_ready":[415,2253,1892],"before_complete":[1821,3065,3002],"after_complete":[1365,2767,2410]},
+        "/login": {"before_ready":[318,317,322],"after_ready":[343,315,340],"before_complete":[2865,2879,3115],"after_complete":[2798,3448,3234]},
+        "/dashboard": {"before_ready":[5052,4956,5004],"after_ready":[4429,4184,4597],"before_complete":[5530,5460,5513],"after_complete":[4993,4693,5118]},
+        "/products": {"before_ready":[3434,3248,3368],"after_ready":[2532,2733,2574],"before_complete":[6529,6383,6402],"after_complete":[5493,5742,5494]},
+        "/categories": {"before_ready":[2526,2520,2619],"after_ready":[2366,2272,2242],"before_complete":[3036,3027,3130],"after_complete":[2884,2791,2767]},
+        "/suppliers": {"before_ready":[2635,2673,2572],"after_ready":[2232,2160,2333],"before_complete":[3146,3186,3082],"after_complete":[2742,2679,2841]},
+        "/movements": {"before_ready":[2544,2453,2541],"after_ready":[2272,2155,2290],"before_complete":[3368,2969,3065],"after_complete":[2886,2677,2820]},
+        "/history": {"before_ready":[3012,2991,2989],"after_ready":[2765,2634,3007],"before_complete":[3518,3482,3485],"after_complete":[3248,3129,3516]},
+        "/stock-counts": {"before_ready":[3382,2709,2908],"after_ready":[2667,2638,2748],"before_complete":[3892,3218,3419],"after_complete":[3163,3157,3248]},
+        "/reports/inventory": {"before_ready":[4251,3898,4164],"after_ready":[3336,3087,3162],"before_complete":[4767,4410,4665],"after_complete":[3844,3605,3671]},
+        "/reports/transactions": {"before_ready":[3385,3297,3360],"after_ready":[3998,3217,3233],"before_complete":[3889,3877,3852],"after_complete":[4500,3703,3730]},
+        "/analytics": {"before_ready":[3670,3118,3329],"after_ready":[3036,2972,2835],"before_complete":[4187,3609,3826],"after_complete":[3529,3480,3338]},
+        "/users": {"before_ready":[2788,2526,2576],"after_ready":[2424,2405,2488],"before_complete":[3299,3041,3078],"after_complete":[2923,2912,2988]},
+        "/audit-events": {"before_ready":[2865,2587,2578],"after_ready":[2543,2690,2426],"before_complete":[3372,3085,3081],"after_complete":[3045,3191,2932]},
+        "/account": {"before_ready":[2094,2180,2076],"after_ready":[2183,2267,2241],"before_complete":[2914,2691,2598],"after_complete":[2747,2784,2767]},
+        "/help": {"before_ready":[3388,2689,3554],"after_ready":[2120,2115,2314],"before_complete":[3974,3214,4085],"after_complete":[2642,2637,2837]},
+        "/products/new": {"before_ready":[3241,3031,3183],"after_ready":[2758,2452,2567],"before_complete":[3742,3541,3688],"after_complete":[3276,2968,3090]},
+        "/products/:id/edit": {"before_ready":[4344,3960,4155],"after_ready":[2947,3055,2975],"before_complete":[9815,8822,7395],"after_complete":[3465,3569,3488]}
+      },
+      "operations_before": {
+        "login_post_ms": 8646,
+        "filter_api_ms": [5231,4649,3534],
+        "search_api_ms": [3274,2520,4975]
+      },
+      "operations_preview": {
+        "login_post_ms": 5987,
+        "filter_api_ms": [3155,2327,2335],
+        "search_api_ms": [4063,2229,2138]
+      },
+      "database_profile": {
+        "baseline": {"/dashboard":{"connections":1,"statements":25,"prepares":13},"/products":{"connections":1,"statements":15,"prepares":12},"/categories":{"connections":1,"statements":10,"prepares":7},"/suppliers":{"connections":1,"statements":10,"prepares":7},"/movements":{"connections":1,"statements":10,"prepares":7},"/history":{"connections":1,"statements":12,"prepares":9},"/stock-counts":{"connections":1,"statements":13,"prepares":7},"/reports/inventory":{"connections":1,"statements":18,"prepares":11},"/reports/transactions":{"connections":1,"statements":16,"prepares":9},"/analytics":{"connections":1,"statements":15,"prepares":8},"/users":{"connections":1,"statements":10,"prepares":7},"/audit-events":{"connections":1,"statements":10,"prepares":7},"/account":{"connections":1,"statements":8,"prepares":5},"/help":{"connections":1,"statements":8,"prepares":5},"/products/new":{"connections":1,"statements":12,"prepares":9},"/products/1/edit":{"connections":1,"statements":15,"prepares":12}},
+        "preview": {"/dashboard":{"connections":1,"statements":21,"prepares":9},"/products":{"connections":1,"statements":10,"prepares":8},"/categories":{"connections":1,"statements":8,"prepares":6},"/suppliers":{"connections":1,"statements":8,"prepares":6},"/movements":{"connections":1,"statements":8,"prepares":6},"/history":{"connections":1,"statements":10,"prepares":8},"/stock-counts":{"connections":1,"statements":12,"prepares":7},"/reports/inventory":{"connections":1,"statements":14,"prepares":8},"/reports/transactions":{"connections":1,"statements":14,"prepares":8},"/analytics":{"connections":1,"statements":13,"prepares":7},"/users":{"connections":1,"statements":9,"prepares":7},"/audit-events":{"connections":1,"statements":9,"prepares":7},"/account":{"connections":1,"statements":7,"prepares":5},"/help":{"connections":1,"statements":7,"prepares":5},"/products/new":{"connections":1,"statements":9,"prepares":7},"/products/1/edit":{"connections":1,"statements":12,"prepares":10}}
+      },
+      "browser_cost_before": [{"path":"/dashboard","script_ms":4,"layout_ms":51,"style_ms":9,"costs":{"css":{"requests":5,"transferred_bytes":45977},"js":{"requests":5,"transferred_bytes":17978},"other":{"requests":1,"transferred_bytes":407}}},{"path":"/products","script_ms":4,"layout_ms":12,"style_ms":6,"costs":{"css":{"requests":5,"transferred_bytes":0},"js":{"requests":5,"transferred_bytes":2449},"other":{"requests":2,"transferred_bytes":2518}}},{"path":"/account","script_ms":1,"layout_ms":5,"style_ms":3,"costs":{"css":{"requests":5,"transferred_bytes":0},"js":{"requests":6,"transferred_bytes":3387}}},{"path":"/products","script_ms":3,"layout_ms":1,"style_ms":4,"costs":{"css":{"requests":5,"transferred_bytes":0},"js":{"requests":5,"transferred_bytes":0},"other":{"requests":2,"transferred_bytes":2518}}}],
+      "browser_cost_preview": [{"path":"/dashboard","script_ms":5,"layout_ms":56,"style_ms":14,"costs":{"css":{"requests":5,"transferred_bytes":46259},"js":{"requests":5,"transferred_bytes":18328},"font":{"requests":2,"transferred_bytes":58040},"other":{"requests":1,"transferred_bytes":407}}},{"path":"/products","script_ms":5,"layout_ms":9,"style_ms":10,"costs":{"css":{"requests":5,"transferred_bytes":0},"js":{"requests":5,"transferred_bytes":2449},"font":{"requests":2,"transferred_bytes":0},"other":{"requests":2,"transferred_bytes":2518}}},{"path":"/account","script_ms":11,"layout_ms":10,"style_ms":15,"costs":{"css":{"requests":5,"transferred_bytes":0},"js":{"requests":6,"transferred_bytes":3387},"font":{"requests":2,"transferred_bytes":0}}},{"path":"/products","script_ms":3,"layout_ms":4,"style_ms":7,"costs":{"css":{"requests":5,"transferred_bytes":0},"js":{"requests":5,"transferred_bytes":0},"font":{"requests":2,"transferred_bytes":0},"other":{"requests":2,"transferred_bytes":2518}}}],
+      "network_limitation": "Compare HTML response end with UI readiness and the local paired SQL profiles per page. Hosted timings include PHP, remote database round trips and provider scheduling; this run cannot directly separate those costs. Second visits reuse self-hosted CSS, JS and fonts. Absolute threshold exceeds several protected HTML durations before browser rendering.",
+      "prior_production_idle": {
+        "origin": "https://bizstock-liart.vercel.app",
+        "samples": [{"path":"/dashboard","idle_seconds":45,"first_started_utc":"2026-12-08T12:30:08.606Z","post_idle":{"complete_ms":5651,"html_response_ms":4922},"warm":{"complete_ms":5588,"html_response_ms":5018.80000000447}},{"path":"/products","idle_seconds":45,"first_started_utc":"2026-12-08T12:31:04.881Z","post_idle":{"complete_ms":7039,"html_response_ms":3612.39999999851},"warm":{"complete_ms":7527,"html_response_ms":3472.9000000059605}},{"path":"/categories","idle_seconds":45,"first_started_utc":"2026-12-08T12:32:04.464Z","post_idle":{"complete_ms":4875,"html_response_ms":4068.4000000059605},"warm":{"complete_ms":3394,"html_response_ms":2867.7000000029802}},{"path":"/suppliers","idle_seconds":45,"first_started_utc":"2026-12-08T12:32:57.741Z","post_idle":{"complete_ms":3761,"html_response_ms":3241.4000000059605},"warm":{"complete_ms":3078,"html_response_ms":2536.7000000029802}},{"path":"/movements","idle_seconds":45,"first_started_utc":"2026-12-08T12:33:49.588Z","post_idle":{"complete_ms":3366,"html_response_ms":2533.60000000149},"warm":{"complete_ms":2962,"html_response_ms":2429}},{"path":"/history","idle_seconds":45,"first_started_utc":"2026-12-08T12:34:40.936Z","post_idle":{"complete_ms":3592,"html_response_ms":3025.7000000029802},"warm":{"complete_ms":3507,"html_response_ms":2968.10000000149}},{"path":"/stock-counts","idle_seconds":45,"first_started_utc":"2026-12-08T12:35:33.048Z","post_idle":{"complete_ms":3335,"html_response_ms":2727.60000000149},"warm":{"complete_ms":3385,"html_response_ms":2848.89999999851}},{"path":"/reports/inventory","idle_seconds":45,"first_started_utc":"2026-12-08T12:36:24.790Z","post_idle":{"complete_ms":5466,"html_response_ms":4637.19999999553},"warm":{"complete_ms":4562,"html_response_ms":4040}}],
+        "notes": "8 baseline page pairs captured before promotion. The sampler waited 45 seconds between pairs. Other hosted checks could touch the shared service. A stopped sampler preserved the completed observations."
+      },
+      "release_idle": {
+        "origin": "https://bizstock-liart.vercel.app",
+        "samples": [{"path":"/dashboard","idle_seconds":45,"first_started_utc":"2026-12-08T12:42:39.471Z","post_idle":{"complete_ms":4979,"html_response_ms":4354.5},"warm":{"complete_ms":4835,"html_response_ms":4309.20000000298}}],
+        "notes": "Production Dashboard, one observed 45-second idle interval followed by two sequential requests. Container restart and database wake-up were unconfirmed."
+      },
+      "provider_observation": {
+        "source": "Vercel runtime logs, final Preview. No request duration attributed to a restart without timestamp correlation.",
+        "startup_matching_records": 0
+      },
+      "protected_bottleneck_basis": "The response_end and median columns allow direct comparison of fresh HTML time with actual use. SQL counts are instrumented on the same disposable MySQL fixture, with one connection per protected page. CDP browser CPU samples and warm static resource bytes were separately measured on both hosted builds.",
+      "cold_limit": "Post-idle and warm pairs record observed HTML/network completion. Confirmed database wake-up timings are unavailable."
+    },
+    "composer": {
+      "strict": true,
+      "php_files": 169,
+      "foundation": 139,
+      "engine_policy": 14,
+      "api": 64,
+      "openapi_operations": 51,
+      "resolved_references": 881,
+      "assets_checksum": true,
+      "clean_install": 8
+    },
+    "export": {
+      "authorization": "Option 1, keep the existing export fixtures archived. Owner accepted fresh HTTP proof on both engines plus prior hosted proof for promotion.",
+      "local_mysql84": {
+        "bytes": 16777216,
+        "sha256": "b11c2d1ef49266a636850eb905551f4eaa3292e5d8f96978398974ba493855e2"
+      },
+      "local_mariadb104": {
+        "bytes": 16777216,
+        "sha256": "ec4f0568114d449aa24ac24edca5b05b0af3c510b3114806130b9afeaf99aabb"
+      },
+      "archived_fixture": {
+        "active": 0,
+        "archived": 2100,
+        "http": 200,
+        "bytes": 188,
+        "exact_boundary": false
+      },
+      "historical_hosted": {
+        "origin": "https://bizstock-crdciqdzm-uspf.vercel.app",
+        "status": 200,
+        "bytes": 16777216,
+        "sha256": "ba1a38309a5a1e1f702410147196dff507ee0b546439b932dc4346aaae58434e",
+        "ms": 4981,
+        "exact_boundary": true
+      }
+    },
+    "preview_read_only": {
+      "scope": "AUTHORIZED PREVIEW",
+      "checks": 49,
+      "timing": {
+        "firstLoginPageMs": 677,
+        "adminLoginMs": 12275,
+        "admin_dashboardMs": 4705,
+        "admin_productsMs": 2636,
+        "admin_movementsMs": 3291,
+        "admin_historyMs": 2680,
+        "admin_reports_inventoryMs": 3333,
+        "admin_reports_transactionsMs": 3343,
+        "admin_accountMs": 2136,
+        "staffLoginMs": 12106,
+        "staff_dashboardMs": 4181,
+        "staff_productsMs": 2684,
+        "staff_movementsMs": 3094,
+        "staff_historyMs": 5228,
+        "staff_reports_inventoryMs": 4322,
+        "staff_reports_transactionsMs": 4554,
+        "staff_accountMs": 2643,
+        "viewerLoginMs": 14933,
+        "viewer_dashboardMs": 2871,
+        "viewer_productsMs": 2914,
+        "viewer_accountMs": 2376
+      },
+      "largeExport": "NOT RUN: prepared 16 MiB report fixture required",
+      "redeploymentPersistence": "NOT RUN: separate approved redeployment required",
+      "concurrencyAndExpiry": "NOT RUN: controlled deployment acceptance required",
+      "export_disposition": "Owner-approved Option 1. The automated hosted runner retains its fresh-fixture warning."
+    },
+    "production_read_only": {
+      "scope": "Public production alias, without Vercel bypass",
+      "checks": 49,
+      "timing": {
+        "firstLoginPageMs": 1855,
+        "adminLoginMs": 11959,
+        "admin_dashboardMs": 4138,
+        "admin_productsMs": 2712,
+        "admin_movementsMs": 3359,
+        "admin_historyMs": 2656,
+        "admin_reports_inventoryMs": 3668,
+        "admin_reports_transactionsMs": 3732,
+        "admin_accountMs": 3523,
+        "staffLoginMs": 13863,
+        "staff_dashboardMs": 4072,
+        "staff_productsMs": 2827,
+        "staff_movementsMs": 3228,
+        "staff_historyMs": 2626,
+        "staff_reports_inventoryMs": 3767,
+        "staff_reports_transactionsMs": 3377,
+        "staff_accountMs": 2180,
+        "viewerLoginMs": 11285,
+        "viewer_dashboardMs": 2861,
+        "viewer_productsMs": 2479,
+        "viewer_accountMs": 2092
+      },
+      "largeExport": "NOT RUN: prepared 16 MiB report fixture required",
+      "redeploymentPersistence": "NOT RUN: separate approved redeployment required",
+      "concurrencyAndExpiry": "NOT RUN: controlled deployment acceptance required",
+      "origin": "https://bizstock-liart.vercel.app",
+      "fixture_gate": "Owner-approved Option 1"
+    },
+    "persistence": {
+      "stable_alias_session_after_promotion": true,
+      "stable_alias_private_image_after_promotion": true,
+      "shared_viewer_session": true,
+      "existing_products_checked": 4,
+      "original_image_and_thumbnail_matched": true
+    },
+    "original_preservation": {
+      "before": {
+        "table_count": 12,
+        "table_fingerprint": "133fe052b076ea57241454527fe0f31fa80d4d4313de822b5dd138bca5bf90e9",
+        "source_upload_config_recovery": "9a233b39e32f04c341bff99b4e4ec563e3e49c6a206d405db6b316eb79b440bb",
+        "discrepancies": 0
+      },
+      "after": {
+        "table_count": 12,
+        "table_fingerprint": "133fe052b076ea57241454527fe0f31fa80d4d4313de822b5dd138bca5bf90e9",
+        "source_upload_config_recovery": "9a233b39e32f04c341bff99b4e4ec563e3e49c6a206d405db6b316eb79b440bb",
+        "discrepancies": 0
+      },
+      "same": true
+    },
+    "verification_limits": ["Application writes, inventory races and session expiry were exercised on disposable engines. Existing hosted rows were read for parity.","No physical device, Safari, screen-reader session or confirmed Enzonic wake-up measurement in this run."]
   }
 }
