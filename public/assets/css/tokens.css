@@ -1,20 +1,44 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans.woff2?v=2ee17598a98d") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/plus-jakarta-sans.woff2?v=153fc85b7029") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("../fonts/source-code-pro.woff2?v=8b774aaa5137") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
 :root {
-  --bs-body-font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --bs-body-bg: #f8fafc; --bs-body-color: #0f172a;
-  --bs-primary: #1d4ed8; --bs-primary-rgb: 29,78,216;
-  --canvas: #f3f6fa; --surface: #fff; --text: #243244; --muted: #526176;
-  --font-body: .9375rem; --font-title: 2rem; --font-section: 1.25rem;
+  --bs-body-font-family: "Instrument Sans", "Segoe UI", sans-serif;
+  --heading-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --mono-family: "Source Code Pro", Consolas, monospace;
+  --bs-body-bg: #fff8f6; --bs-body-color: #251916;
+  --bs-primary: #972b0f; --bs-primary-rgb: 151,43,15;
+  --canvas: #fff8f6; --surface: #fff; --surface-low: #fff1ed;
+  --text: #251916; --muted: #58423c; --secondary: #186777;
+  --font-body: .9375rem; --font-title: 1.75rem; --font-section: 1.375rem;
   --font-control: .9375rem; --font-table: .875rem; --font-label: .875rem; --font-help: .8125rem;
-  --content-gutter: 2rem; --panel-padding: 1.5rem; --control-height: 2.75rem;
-  --border: #e2e8f0; --control-border: #64748b; --primary: #1d4ed8; --primary-hover: #1e40af;
-  --low-text: #92400e; --low-bg: #fef3c7; --out-text: #991b1b; --out-bg: #fee2e2;
-  --in-text: #166534; --in-bg: #dcfce7;
+  --content-gutter: 1.5rem; --panel-padding: 1.5rem; --control-height: 2.75rem;
+  --border: #e5d1cb; --control-border: #8c716b; --primary: #972b0f; --primary-hover: #79200b;
+  --low-text: #78350f; --low-bg: #fef3c7; --out-text: #93000a; --out-bg: #ffdad6;
+  --in-text: #14532d; --in-bg: #dcfce7;
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px;
-  --radius: 12px; --sidebar-width: 248px; --motion: 150ms;
-  --navy: #15243b; --accent-soft: #eef4ff; --shadow: 0 2px 8px rgb(20 36 60 / .035);
+  --radius: 12px; --control-radius: 8px; --sidebar-width: 240px; --motion: 120ms;
+  --accent-soft: #ffe9e4; --shadow: 0 2px 12px -2px rgb(37 25 22 / .08);
 }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--canvas); color: var(--text); font-size: var(--font-body); line-height: 1.6; }
+body { margin: 0; font-family: var(--bs-body-font-family); background: var(--canvas); color: var(--text); font-size: var(--font-body); line-height: 1.6; }
+h1, h2, h3, .metric-value, .brand { font-family: var(--heading-family); }
+code, .numeric, [data-label="SKU"], [data-metric] { font-variant-numeric: tabular-nums; }
+code, [data-label="SKU"], .product-mobile-meta { font-family: var(--mono-family); }
 h1 { font-size: var(--font-title); font-weight: 700; letter-spacing: -.035em; }
 h2 { font-size: var(--font-section); font-weight: 600; }
 h3 { font-size: 1rem; font-weight: 600; }

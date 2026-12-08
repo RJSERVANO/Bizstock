@@ -19,3 +19,7 @@ Generated source: `exec-fe8c9598-7d15-4f8a-b673-00e5d6c6cf1b.png`, retained priv
 Responsive image sizes: 480×320 / 20,062 bytes; 960×640 / 47,106 bytes; 1440×960 / 76,280 bytes. Native dimensions, responsive srcset/sizes, alt text and hero priority are specified. There are no raster images below the hero; screenshot galleries outside public/ lazy-load their captures. Private user/product uploads remain in their existing controlled storage, entirely separate from public artwork.
 
 No external image license verification is claimed because no external stock image was selected. Future external additions require recorded source, verified commercial-use license, attribution and a locally optimized copy before use.
+
+## Self-hosted typefaces
+
+Instrument Sans and Plus Jakarta Sans use Fontsource Variable 5.3.1. Source Code Pro uses 5.3.2. The three normal Latin WOFF2 subsets total 79,484 bytes. Each package was verified against its npm SHA-512 integrity value. Original SIL Open Font License notices accompany the font files in `public/assets/fonts/`. The CSS URLs carry a SHA-256 content version.

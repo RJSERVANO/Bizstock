@@ -23,11 +23,7 @@ $action=$link($destination);
 <div class="public-actions"><a class="public-button" href="<?= $action ?>"><?= Ui::escape($cta) ?> <?= $ui->icon('arrow') ?></a><a class="text-link" href="<?= $link('/') ?>#features">Explore the features</a></div>
 <p class="hero-note">Built for business owners and the teams who keep things moving.</p></div>
 <div class="hero-visual">
-<figure class="stockroom-photo"><img src="<?= $link('/assets/images/stockroom-960.webp') ?>" srcset="<?= $link('/assets/images/stockroom-480.webp') ?> 480w, <?= $link('/assets/images/stockroom-960.webp') ?> 960w, <?= $link('/assets/images/stockroom-1440.webp') ?> 1440w" sizes="(max-width:900px) 92vw, 48vw" width="1440" height="960" fetchpriority="high" alt="Illustration of business owners checking inventory together in an organized stockroom."><figcaption>AI-generated illustration · fictional people</figcaption></figure>
-<div class="sample-preview" aria-label="Illustrative inventory preview"><div class="preview-heading"><span class="preview-icon"><?= $ui->icon('dashboard') ?></span><strong>Inventory at a glance</strong><span class="sample-label">Sample data</span></div>
-<div class="sample-metrics"><div><span>Products</span><strong>3</strong></div><div><span>Units on hand</span><strong>42</strong></div><div><span>Needs attention</span><strong>1</strong></div></div>
-<div class="sample-row"><span>Reusable tote bags<small>Packaging supplies</small></span><span class="sample-status">8 left · low stock</span></div>
-<p>Illustrative preview. Your inventory stays private.</p></div>
+<figure class="stockroom-photo"><img src="<?= Ui::escape($ui->asset('images/stockroom-960.webp')) ?>" srcset="<?= Ui::escape($ui->asset('images/stockroom-480.webp')) ?> 480w, <?= Ui::escape($ui->asset('images/stockroom-960.webp')) ?> 960w, <?= Ui::escape($ui->asset('images/stockroom-1440.webp')) ?> 1440w" sizes="(max-width:900px) 92vw, 48vw" width="1440" height="960" fetchpriority="high" alt="Illustration of business owners checking inventory together in an organized stockroom."><figcaption>AI-generated illustration · fictional people</figcaption></figure>
 </div></div></section>
 <section id="features" class="public-section"><div class="public-container">
 <div class="section-intro"><p class="eyebrow">Everything in its place</p><h2>The essentials for everyday inventory.</h2><p>See what you have, record what changes and find the information you need to make the next decision.</p></div>

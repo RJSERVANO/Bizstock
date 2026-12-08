@@ -7787,5 +7787,912 @@
       },
       "file_reduction_percent": 66.46
     }
+  },
+  "stitch_redesign": {
+    "baseline_commit": "6efef028715225d244c2f387228fd4ea6ccf0019",
+    "production_baseline_deployment": "dpl_AMA4E3gmrGkYKNBjKNjVMSvvAUVj",
+    "release_status": "Local acceptance; pending hosted candidate verification",
+    "references": {
+      "screen_exports": 13,
+      "standalone_sticker_sheets": 0,
+      "source": "HTML and design-system specification"
+    },
+    "baseline": {
+      "origin": "https://bizstock-liart.vercel.app",
+      "at_utc": "2026-12-08T11:57:07.143Z",
+      "pages": {
+        "/dashboard": [
+          {
+            "first_meaningful_ms": 5051.70000000298,
+            "primary_controls_ms": 5051.70000000298,
+            "html_response_ms": 4717.89999999851,
+            "html_ttfb_ms": 144.5,
+            "logical_resource_requests": 13,
+            "transferred_requests": 12,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 5530
+          },
+          {
+            "first_meaningful_ms": 4956.4000000059605,
+            "primary_controls_ms": 4956.4000000059605,
+            "html_response_ms": 4909.10000000149,
+            "html_ttfb_ms": 45.400000005960464,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 5460
+          },
+          {
+            "first_meaningful_ms": 5004,
+            "primary_controls_ms": 5004,
+            "html_response_ms": 4986.60000000149,
+            "html_ttfb_ms": 45.70000000298023,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 5513
+          }
+        ],
+        "/products": [
+          {
+            "first_meaningful_ms": 3434,
+            "primary_controls_ms": 3434,
+            "html_response_ms": 3358.60000000149,
+            "html_ttfb_ms": 46.100000001490116,
+            "logical_resource_requests": 13,
+            "transferred_requests": 3,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 6529
+          },
+          {
+            "first_meaningful_ms": 3248.39999999851,
+            "primary_controls_ms": 3248.39999999851,
+            "html_response_ms": 3218,
+            "html_ttfb_ms": 47,
+            "logical_resource_requests": 13,
+            "transferred_requests": 2,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 6383
+          },
+          {
+            "first_meaningful_ms": 3368,
+            "primary_controls_ms": 3368,
+            "html_response_ms": 3345,
+            "html_ttfb_ms": 46.100000001490116,
+            "logical_resource_requests": 13,
+            "transferred_requests": 2,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 6402
+          }
+        ],
+        "/categories": [
+          {
+            "first_meaningful_ms": 2526.1999999955297,
+            "primary_controls_ms": 2526.2999999970198,
+            "html_response_ms": 2457.5999999940395,
+            "html_ttfb_ms": 46.79999999701977,
+            "logical_resource_requests": 10,
+            "transferred_requests": 2,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3036
+          },
+          {
+            "first_meaningful_ms": 2519.8000000044703,
+            "primary_controls_ms": 2519.8000000044703,
+            "html_response_ms": 2498.7000000029802,
+            "html_ttfb_ms": 43.70000000298023,
+            "logical_resource_requests": 10,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3027
+          },
+          {
+            "first_meaningful_ms": 2618.5,
+            "primary_controls_ms": 2618.5999999940395,
+            "html_response_ms": 2580.0999999940395,
+            "html_ttfb_ms": 46.399999998509884,
+            "logical_resource_requests": 10,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3130
+          }
+        ],
+        "/suppliers": [
+          {
+            "first_meaningful_ms": 2635.4000000059605,
+            "primary_controls_ms": 2635.4000000059605,
+            "html_response_ms": 2616.4000000059605,
+            "html_ttfb_ms": 47.5,
+            "logical_resource_requests": 10,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3146
+          },
+          {
+            "first_meaningful_ms": 2672.60000000149,
+            "primary_controls_ms": 2672.60000000149,
+            "html_response_ms": 2649.5,
+            "html_ttfb_ms": 47,
+            "logical_resource_requests": 10,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3186
+          },
+          {
+            "first_meaningful_ms": 2571.7999999970198,
+            "primary_controls_ms": 2571.89999999851,
+            "html_response_ms": 2546.7999999970198,
+            "html_ttfb_ms": 44.100000001490116,
+            "logical_resource_requests": 10,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3082
+          }
+        ],
+        "/movements": [
+          {
+            "first_meaningful_ms": 2543.7999999970198,
+            "primary_controls_ms": 2543.7999999970198,
+            "html_response_ms": 2533.5,
+            "html_ttfb_ms": 43.600000001490116,
+            "logical_resource_requests": 12,
+            "transferred_requests": 2,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3368
+          },
+          {
+            "first_meaningful_ms": 2453.2999999970198,
+            "primary_controls_ms": 2453.39999999851,
+            "html_response_ms": 2436.5,
+            "html_ttfb_ms": 45.29999999701977,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 2969
+          },
+          {
+            "first_meaningful_ms": 2540.8000000044703,
+            "primary_controls_ms": 2540.9000000059605,
+            "html_response_ms": 2521.4000000059605,
+            "html_ttfb_ms": 45.20000000298023,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3065
+          }
+        ],
+        "/history": [
+          {
+            "first_meaningful_ms": 3011.7000000029802,
+            "primary_controls_ms": 3011.7999999970198,
+            "html_response_ms": 2935.7999999970198,
+            "html_ttfb_ms": 46.29999999701977,
+            "logical_resource_requests": 12,
+            "transferred_requests": 2,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3518
+          },
+          {
+            "first_meaningful_ms": 2991.39999999851,
+            "primary_controls_ms": 2991.39999999851,
+            "html_response_ms": 2955.89999999851,
+            "html_ttfb_ms": 47.399999998509884,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3482
+          },
+          {
+            "first_meaningful_ms": 2989.39999999851,
+            "primary_controls_ms": 2989.5,
+            "html_response_ms": 2964.39999999851,
+            "html_ttfb_ms": 43.899999998509884,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3485
+          }
+        ],
+        "/stock-counts": [
+          {
+            "first_meaningful_ms": 3381.89999999851,
+            "primary_controls_ms": 3382,
+            "html_response_ms": 3053,
+            "html_ttfb_ms": 45.70000000298023,
+            "logical_resource_requests": 12,
+            "transferred_requests": 2,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3892
+          },
+          {
+            "first_meaningful_ms": 2709.2999999970198,
+            "primary_controls_ms": 2709.39999999851,
+            "html_response_ms": 2691.60000000149,
+            "html_ttfb_ms": 47.29999999701977,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3218
+          },
+          {
+            "first_meaningful_ms": 2908.2000000029802,
+            "primary_controls_ms": 2908.2999999970198,
+            "html_response_ms": 2885.89999999851,
+            "html_ttfb_ms": 46.20000000298023,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3419
+          }
+        ],
+        "/reports/inventory": [
+          {
+            "first_meaningful_ms": 4251.29999999702,
+            "primary_controls_ms": 4251.39999999851,
+            "html_response_ms": 3928.5,
+            "html_ttfb_ms": 51,
+            "logical_resource_requests": 12,
+            "transferred_requests": 2,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 4767
+          },
+          {
+            "first_meaningful_ms": 3897.5,
+            "primary_controls_ms": 3897.5,
+            "html_response_ms": 3879.2999999970198,
+            "html_ttfb_ms": 46.899999998509884,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 4410
+          },
+          {
+            "first_meaningful_ms": 4163.5,
+            "primary_controls_ms": 4163.5,
+            "html_response_ms": 4142.89999999851,
+            "html_ttfb_ms": 46.5,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 4665
+          }
+        ],
+        "/reports/transactions": [
+          {
+            "first_meaningful_ms": 3384.60000000149,
+            "primary_controls_ms": 3384.60000000149,
+            "html_response_ms": 3349.2000000029802,
+            "html_ttfb_ms": 46.5,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3889
+          },
+          {
+            "first_meaningful_ms": 3296.5999999940395,
+            "primary_controls_ms": 3296.5999999940395,
+            "html_response_ms": 3274.5,
+            "html_ttfb_ms": 47.599999994039536,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3877
+          },
+          {
+            "first_meaningful_ms": 3359.60000000149,
+            "primary_controls_ms": 3359.60000000149,
+            "html_response_ms": 3310.60000000149,
+            "html_ttfb_ms": 45.600000001490116,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3852
+          }
+        ],
+        "/analytics": [
+          {
+            "first_meaningful_ms": 3669.5,
+            "primary_controls_ms": 3669.5999999940395,
+            "html_response_ms": 3344.39999999851,
+            "html_ttfb_ms": 46.399999998509884,
+            "logical_resource_requests": 12,
+            "transferred_requests": 2,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 4187
+          },
+          {
+            "first_meaningful_ms": 3117.7000000029802,
+            "primary_controls_ms": 3117.7000000029802,
+            "html_response_ms": 3072.3000000044703,
+            "html_ttfb_ms": 43.900000005960464,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3609
+          },
+          {
+            "first_meaningful_ms": 3329.1999999955297,
+            "primary_controls_ms": 3329.1999999955297,
+            "html_response_ms": 3285.5,
+            "html_ttfb_ms": 46.399999998509884,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3826
+          }
+        ],
+        "/users": [
+          {
+            "first_meaningful_ms": 2788.4000000059605,
+            "primary_controls_ms": 2788.4000000059605,
+            "html_response_ms": 2464.9000000059605,
+            "html_ttfb_ms": 44.5,
+            "logical_resource_requests": 12,
+            "transferred_requests": 2,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3299
+          },
+          {
+            "first_meaningful_ms": 2525.7999999970198,
+            "primary_controls_ms": 2525.7999999970198,
+            "html_response_ms": 2498.39999999851,
+            "html_ttfb_ms": 48.79999999701977,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3041
+          },
+          {
+            "first_meaningful_ms": 2576,
+            "primary_controls_ms": 2576,
+            "html_response_ms": 2551.5,
+            "html_ttfb_ms": 46.80000000447035,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3078
+          }
+        ],
+        "/audit-events": [
+          {
+            "first_meaningful_ms": 2865,
+            "primary_controls_ms": 2865.0999999940395,
+            "html_response_ms": 2523.7999999970198,
+            "html_ttfb_ms": 44.29999999701977,
+            "logical_resource_requests": 12,
+            "transferred_requests": 2,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3372
+          },
+          {
+            "first_meaningful_ms": 2586.89999999851,
+            "primary_controls_ms": 2587,
+            "html_response_ms": 2557.5,
+            "html_ttfb_ms": 47.100000001490116,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3085
+          },
+          {
+            "first_meaningful_ms": 2578.39999999851,
+            "primary_controls_ms": 2578.39999999851,
+            "html_response_ms": 2541.89999999851,
+            "html_ttfb_ms": 48.70000000298023,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3081
+          }
+        ],
+        "/account": [
+          {
+            "first_meaningful_ms": 2093.60000000149,
+            "primary_controls_ms": 2093.8000000044703,
+            "html_response_ms": 2082.5,
+            "html_ttfb_ms": 46.80000000447035,
+            "logical_resource_requests": 12,
+            "transferred_requests": 3,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 2914
+          },
+          {
+            "first_meaningful_ms": 2180.39999999851,
+            "primary_controls_ms": 2180.5,
+            "html_response_ms": 2164.1999999955297,
+            "html_ttfb_ms": 47.19999999552965,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 2691
+          },
+          {
+            "first_meaningful_ms": 2076.3000000044703,
+            "primary_controls_ms": 2076.3000000044703,
+            "html_response_ms": 2057,
+            "html_ttfb_ms": 48.400000005960464,
+            "logical_resource_requests": 12,
+            "transferred_requests": 1,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 2598
+          }
+        ]
+      },
+      "notes": "Chrome n=3; complete includes 500ms network idle; meaningful means primary results/empty state visible, controls means enabled primary-page control after meaningful data. Movements/account use form availability; supplementary content and later user operations are separate. Logical resource requests include cached resources; transferred_requests counts positive Resource Timing transferSize."
+    },
+    "baseline_supplement": {
+      "origin": "https://bizstock-liart.vercel.app",
+      "at_utc": "2026-12-08T12:09:54.736Z",
+      "pages": {
+        "/": [
+          {
+            "first_meaningful_ms": 566,
+            "primary_controls_ms": 566,
+            "html_response_ms": 555.2000000029802,
+            "html_ttfb_ms": 256.80000000447035,
+            "logical_resource_requests": 8,
+            "transferred_requests": 8,
+            "transferred_bytes": 95084,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 1821
+          },
+          {
+            "first_meaningful_ms": 2246.60000000149,
+            "primary_controls_ms": 2246.60000000149,
+            "html_response_ms": 2237.5,
+            "html_ttfb_ms": 46.30000000447035,
+            "logical_resource_requests": 7,
+            "transferred_requests": 2,
+            "transferred_bytes": 3830,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3065
+          },
+          {
+            "first_meaningful_ms": 1976.7999999970198,
+            "primary_controls_ms": 1976.8999999985099,
+            "html_response_ms": 1965.8999999985099,
+            "html_ttfb_ms": 45.899999998509884,
+            "logical_resource_requests": 7,
+            "transferred_requests": 2,
+            "transferred_bytes": 3830,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3002
+          }
+        ],
+        "/login": [
+          {
+            "first_meaningful_ms": 318.1000000014901,
+            "primary_controls_ms": 318.1000000014901,
+            "html_response_ms": 306,
+            "html_ttfb_ms": 45.5,
+            "logical_resource_requests": 12,
+            "transferred_requests": 7,
+            "transferred_bytes": 50985,
+            "authenticated_data_api_requests": 1,
+            "api_durations_ms": [
+              {
+                "path": "/api/v1/auth/csrf",
+                "ms": 1959
+              }
+            ],
+            "complete_page_ms": 2865
+          },
+          {
+            "first_meaningful_ms": 317,
+            "primary_controls_ms": 317,
+            "html_response_ms": 302.20000000298023,
+            "html_ttfb_ms": 45.400000005960464,
+            "logical_resource_requests": 12,
+            "transferred_requests": 2,
+            "transferred_bytes": 2483,
+            "authenticated_data_api_requests": 1,
+            "api_durations_ms": [
+              {
+                "path": "/api/v1/auth/csrf",
+                "ms": 2050.60000000149
+              }
+            ],
+            "complete_page_ms": 2879
+          },
+          {
+            "first_meaningful_ms": 322.29999999701977,
+            "primary_controls_ms": 322.29999999701977,
+            "html_response_ms": 310.19999999552965,
+            "html_ttfb_ms": 46.29999999701977,
+            "logical_resource_requests": 12,
+            "transferred_requests": 2,
+            "transferred_bytes": 2483,
+            "authenticated_data_api_requests": 1,
+            "api_durations_ms": [
+              {
+                "path": "/api/v1/auth/csrf",
+                "ms": 2282.4000000059605
+              }
+            ],
+            "complete_page_ms": 3115
+          }
+        ],
+        "/help": [
+          {
+            "first_meaningful_ms": 3388.10000000149,
+            "primary_controls_ms": 3388.2000000029802,
+            "html_response_ms": 3377.89999999851,
+            "html_ttfb_ms": 139.29999999701977,
+            "logical_resource_requests": 10,
+            "transferred_requests": 10,
+            "transferred_bytes": 66961,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3974
+          },
+          {
+            "first_meaningful_ms": 2688.5,
+            "primary_controls_ms": 2688.60000000149,
+            "html_response_ms": 2678.6999999955297,
+            "html_ttfb_ms": 43.19999999552965,
+            "logical_resource_requests": 10,
+            "transferred_requests": 1,
+            "transferred_bytes": 5191,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3214
+          },
+          {
+            "first_meaningful_ms": 3554.3000000044703,
+            "primary_controls_ms": 3554.5,
+            "html_response_ms": 3534.39999999851,
+            "html_ttfb_ms": 48.100000001490116,
+            "logical_resource_requests": 10,
+            "transferred_requests": 1,
+            "transferred_bytes": 5191,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 4085
+          }
+        ],
+        "/products/new": [
+          {
+            "first_meaningful_ms": 3241.4000000059605,
+            "primary_controls_ms": 3241.4000000059605,
+            "html_response_ms": 2920.10000000149,
+            "html_ttfb_ms": 46,
+            "logical_resource_requests": 13,
+            "transferred_requests": 2,
+            "transferred_bytes": 5467,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3742
+          },
+          {
+            "first_meaningful_ms": 3031.3000000044703,
+            "primary_controls_ms": 3031.3000000044703,
+            "html_response_ms": 3006.2000000029802,
+            "html_ttfb_ms": 45.70000000298023,
+            "logical_resource_requests": 13,
+            "transferred_requests": 1,
+            "transferred_bytes": 4161,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3541
+          },
+          {
+            "first_meaningful_ms": 3183.2000000029802,
+            "primary_controls_ms": 3183.2999999970198,
+            "html_response_ms": 3140.7999999970198,
+            "html_ttfb_ms": 49.600000001490116,
+            "logical_resource_requests": 13,
+            "transferred_requests": 1,
+            "transferred_bytes": 4161,
+            "authenticated_data_api_requests": 0,
+            "api_durations_ms": [],
+            "complete_page_ms": 3688
+          }
+        ],
+        "/products/:id/edit": [
+          {
+            "first_meaningful_ms": 4344.39999999851,
+            "primary_controls_ms": 4344.39999999851,
+            "html_response_ms": 4326.5,
+            "html_ttfb_ms": 46.899999998509884,
+            "logical_resource_requests": 13,
+            "transferred_requests": 2,
+            "transferred_bytes": 5472,
+            "authenticated_data_api_requests": 1,
+            "api_durations_ms": [
+              {
+                "path": "/api/v1/products/1",
+                "ms": 4958.89999999851
+              }
+            ],
+            "complete_page_ms": 9815
+          },
+          {
+            "first_meaningful_ms": 3960,
+            "primary_controls_ms": 3960,
+            "html_response_ms": 3936.0999999940395,
+            "html_ttfb_ms": 45.5,
+            "logical_resource_requests": 13,
+            "transferred_requests": 2,
+            "transferred_bytes": 5472,
+            "authenticated_data_api_requests": 1,
+            "api_durations_ms": [
+              {
+                "path": "/api/v1/products/1",
+                "ms": 4335
+              }
+            ],
+            "complete_page_ms": 8822
+          },
+          {
+            "first_meaningful_ms": 4155.29999999702,
+            "primary_controls_ms": 4155.29999999702,
+            "html_response_ms": 4123.39999999851,
+            "html_ttfb_ms": 49.79999999701977,
+            "logical_resource_requests": 13,
+            "transferred_requests": 2,
+            "transferred_bytes": 5472,
+            "authenticated_data_api_requests": 1,
+            "api_durations_ms": [
+              {
+                "path": "/api/v1/products/1",
+                "ms": 2714.8000000044703
+              }
+            ],
+            "complete_page_ms": 7395
+          }
+        ]
+      },
+      "operations": {
+        "login_post_ms": 8646,
+        "filter_api_ms": [
+          5231,
+          4649,
+          3534
+        ],
+        "search_api_ms": [
+          3274,
+          2520,
+          4975
+        ]
+      },
+      "notes": "Chrome, three sequential visits per page. Complete includes 500 ms network idle. Readiness records visible results or a usable form, subject to the specified DOM marker. Public pages use an anonymous browser. First visit uses a fresh browser cache. Container restart is not inferred."
+    },
+    "database_compatibility": {
+      "mysql84": 38,
+      "mariadb104": 40
+    },
+    "local_write_ms": {
+      "mysql": {
+        "create": [
+          34.9,
+          38.1,
+          46.8
+        ],
+        "edit": [
+          41.5,
+          37,
+          47.2
+        ],
+        "stock_IN": [
+          37,
+          45.8,
+          29.9
+        ],
+        "stock_OUT": [
+          30.2,
+          46,
+          45.6
+        ],
+        "archive": [
+          49.9,
+          35,
+          42.4
+        ]
+      },
+      "mariadb": {
+        "create": [
+          48.6,
+          9.6,
+          36
+        ],
+        "edit": [
+          46.1,
+          35.2,
+          39.4
+        ],
+        "stock_IN": [
+          47.3,
+          32.1,
+          20.5
+        ],
+        "stock_OUT": [
+          10,
+          29.4,
+          56.5
+        ],
+        "archive": [
+          35.3,
+          39.5,
+          32.7
+        ]
+      }
+    },
+    "local_csv_full_bytes": 16777216,
+    "original_preservation_baseline": {
+      "table_count": 12,
+      "table_fingerprint": "133fe052b076ea57241454527fe0f31fa80d4d4313de822b5dd138bca5bf90e9",
+      "source_upload_config_recovery": "9a233b39e32f04c341bff99b4e4ec563e3e49c6a206d405db6b316eb79b440bb",
+      "discrepancies": 0
+    },
+    "local": {
+      "brave-initial-page-data": [
+        "PASS: 55 initial page data integration assertions."
+      ],
+      "edge-initial-page-data": [
+        "PASS: 55 initial page data integration assertions."
+      ],
+      "maria-flow": [
+        "PASS: 7 complete-flow database assertions."
+      ],
+      "maria-images": [
+        "PASS: 58 image/database/HTTP assertions."
+      ],
+      "maria-initial-page-data": [
+        "PASS: 55 initial page data integration assertions."
+      ],
+      "maria-permissions": [
+        "PASS: 145 explicit permission MariaDB/HTTP assertions."
+      ],
+      "maria-phase12": [
+        "PASS: 38 Phase 1–2 DB/HTTP/harness assertions."
+      ],
+      "maria-phase3": [
+        "PASS: 40 Phase 3 assertions."
+      ],
+      "maria-phase4": [
+        "PASS: 24 Phase 4 assertions."
+      ],
+      "maria-phase5": [
+        "PASS: 40 Phase 5 assertions."
+      ],
+      "maria-stage10": [
+        "PASS: 4 Stage 10 database assertions."
+      ],
+      "maria-stage11": [
+        "PASS: 13 Stage 11 database assertions."
+      ],
+      "maria-stage12": [
+        "PASS: 43 Stage 12 database/export assertions."
+      ],
+      "maria-stage13": [
+        "PASS: 37 Stage 13 DB/API assertions."
+      ],
+      "maria-stage14": [
+        "PASS: 11 Stage 14 DB/API assertions."
+      ],
+      "maria-stage6": [
+        "PASS: 336 Stage 6 assertions on 10.4.32-MariaDB; disposable database only. MySQL 8.4 pending."
+      ],
+      "maria-stage9": [
+        "PASS: 43 Stage 9 database assertions."
+      ],
+      "mysql-dashboard-refinement": [
+        "PASS: 9 empty-state browser assertions; three clean axe scans.",
+        "PASS: 75 dashboard refinement database assertions."
+      ],
+      "mysql-flow": [
+        "PASS: 7 complete-flow database assertions."
+      ],
+      "mysql-homepage": [
+        "PASS: 28 homepage HTTP/MariaDB assertions."
+      ],
+      "mysql-images": [
+        "PASS: 58 image/database/HTTP assertions."
+      ],
+      "mysql-initial-page-data": [
+        "PASS: 55 initial page data integration assertions."
+      ],
+      "mysql-login-design": [
+        "PASS: 2 login-design harness assertions."
+      ],
+      "mysql-permissions": [
+        "PASS: 145 explicit permission MariaDB/HTTP assertions."
+      ],
+      "mysql-phase12": [
+        "PASS: 38 Phase 1–2 DB/HTTP/harness assertions."
+      ],
+      "mysql-phase3": [
+        "PASS: 40 Phase 3 assertions."
+      ],
+      "mysql-phase4": [
+        "PASS: 24 Phase 4 assertions."
+      ],
+      "mysql-phase5": [
+        "PASS: 40 Phase 5 assertions."
+      ],
+      "mysql-stage10": [
+        "PASS: 4 Stage 10 database assertions."
+      ],
+      "mysql-stage11": [
+        "PASS: 13 Stage 11 database assertions."
+      ],
+      "mysql-stage12": [
+        "PASS: 43 Stage 12 database/export assertions."
+      ],
+      "mysql-stage13": [
+        "PASS: 37 Stage 13 DB/API assertions."
+      ],
+      "mysql-stage14": [
+        "PASS: 11 Stage 14 DB/API assertions."
+      ],
+      "mysql-stage6": [
+        "PASS: 336 Stage 6 assertions on 8.4.13; disposable database only. MySQL 8.4 pending."
+      ],
+      "mysql-stage7": [
+        "PASS: 84 Stage 7 assertions on 8.4.13; MySQL and production HTTPS pending."
+      ],
+      "mysql-stage9": [
+        "PASS: 43 Stage 9 database assertions."
+      ],
+      "mysql-usability": [
+        "PASS: 90 usability MariaDB/HTTP assertions."
+      ],
+      "mysql-visual-consistency": [
+        "PASS: 2 visual consistency fixture assertions."
+      ],
+      "mysql-workspace-ui": [
+        "PASS: disposable workspace UI fixture. No installed target used."
+      ]
+    },
+    "hosting": {
+      "vercel_scope": "uspf",
+      "vercel_plan": "hobby",
+      "billing_status": "active",
+      "production_branch": "main",
+      "overages": "blocked",
+      "new_paid_resources": 0
+    }
   }
 }

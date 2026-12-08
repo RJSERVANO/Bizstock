@@ -14,7 +14,7 @@ module.exports=async({b,p,H,dir})=>{
  await p.getByText('How these figures are calculated',{exact:true}).focus();await p.keyboard.press('Enter');
  check(await p.locator('.methodology').getAttribute('open')!==null,'calculation disclosure keyboard');
  check(await p.locator('.methodology summary').evaluate(e=>getComputedStyle(e).outlineStyle!=='none'),'visible keyboard focus');
- await p.locator('#date_from').fill('2026-11-01');await p.locator('#date_to').fill('2026-11-14');
+ const today=await p.locator('#date_to').inputValue();await p.locator('#date_from').fill(today);await p.locator('#date_to').fill(today);
  check(await p.locator('#period').inputValue()==='','date editing marks custom');
  for(const group of ['product','category','unit','inactive','top']){
   await p.locator('#group').selectOption(group);await p.getByRole('button',{name:'Apply filters'}).click();await ready();
@@ -58,7 +58,7 @@ module.exports=async({b,p,H,dir})=>{
   await axe(p);
  }
  await p.route('**/api/v1/stock-counts?**',async route=>{const response=await route.fetch(),json=await response.json();json.data=[];json.meta.total=0;json.meta.total_pages=0;await route.fulfill({response,json});});
- await p.goto(H.origin+'/stock-counts');await ready();check(await p.getByRole('heading',{name:'No physical counts yet'}).isVisible(),'initial counts empty state');check(await p.locator('[data-empty]').getByRole('button',{name:'New count'}).isVisible(),'empty create action');await shot('counts-empty');
+ await p.goto(H.origin+'/stock-counts');await ready();await p.locator('[data-refresh]').click();await ready();check(await p.getByRole('heading',{name:'No physical counts yet'}).isVisible(),'initial counts empty state');check(await p.locator('[data-empty]').getByRole('button',{name:'New count'}).isVisible(),'empty create action');await shot('counts-empty');
  await p.locator('#status').selectOption('approved');await p.getByRole('button',{name:'Search',exact:true}).click();await ready();check(await p.getByRole('heading',{name:'No counts match this filter'}).isVisible(),'filtered counts empty state');check(await p.locator('[data-empty]').getByRole('button',{name:'Reset filters'}).isVisible(),'empty reset action');await shot('counts-filter-empty');await p.unroute('**/api/v1/stock-counts?**');
  await p.route('**/api/v1/stock-counts?**',route=>route.abort('failed'));await p.locator('[data-refresh]').click();await p.locator('[data-error]').waitFor();check(true,'count list distinct recoverable error');await p.unroute('**/api/v1/stock-counts?**');await p.locator('[data-refresh]').click();await ready();check(await p.locator('[data-results]').isVisible(),'count list refresh recovery');
  for(let index=0;index<21;index++){const result=await H.api(p,'/stock-counts',{note:'Disposable pagination fixture '+index},'ui-pagination-'+index);if(result.status!==201)throw Error('Disposable pagination setup failed');}

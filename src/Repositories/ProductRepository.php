@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace BizStock\Repositories;
+use PDO;
 use BizStock\Support\ApiInput;
 use BizStock\Http\HttpException;
 
@@ -24,10 +25,30 @@ final readonly class ProductRepository
     public function listing(array $query,string $role,?int $exportLimit=null): array
     {
         [$where,$values]=self::filters($query,$role);$map=['product_id'=>'p.product_id','product_name'=>'p.product_name','sku'=>'p.sku','quantity'=>'p.quantity'];if($role!=='Viewer'){$map['price']='p.price';}
-        $page=ApiInput::page($query,$map,'product_id');$q=$this->pdo->prepare('SELECT COUNT(*) FROM products p'.$where);$q->execute($values);$total=(int)$q->fetchColumn();
-        if($exportLimit!==null&&$total>$exportLimit){throw new HttpException(422,'EXPORT_TOO_LARGE','Narrow the filters to at most 10,000 rows.');}
-        $q=$this->pdo->prepare(self::SELECT.$where.' ORDER BY '.$page['order_by'].' '.$page['direction'].',p.product_id ASC LIMIT ? OFFSET ?');foreach($values as $i=>$value){$q->bindValue($i+1,$value);}$q->bindValue(count($values)+1,$exportLimit??$page['per_page'],\PDO::PARAM_INT);$q->bindValue(count($values)+2,$exportLimit!==null?0:$page['offset'],\PDO::PARAM_INT);$q->execute();
-        return ['data'=>$q->fetchAll(),'meta'=>['page'=>$page['page'],'per_page'=>$page['per_page'],'total'=>$total,'total_pages'=>(int)ceil($total/$page['per_page'])]];
+        $page=ApiInput::page($query,$map,'product_id');
+        $limit=$exportLimit ?? $page['per_page'];
+        $offset=$exportLimit===null ? $page['offset'] : 0;
+        $countMatches=function() use ($where,$values): int {
+            $count=$this->pdo->prepare('SELECT COUNT(*) FROM products p'.$where);
+            $count->execute($values);
+            return (int)$count->fetchColumn();
+        };
+        if ($exportLimit!==null) {
+            $total=$countMatches();
+            if ($total>$exportLimit) {
+                throw new HttpException(422,'EXPORT_TOO_LARGE','Narrow the filters to at most 10,000 rows.');
+            }
+        }
+        $q=$this->pdo->prepare(self::SELECT.$where.' ORDER BY '.$page['order_by'].' '.$page['direction'].',p.product_id ASC LIMIT ? OFFSET ?');
+        foreach($values as $i=>$value) { $q->bindValue($i+1,$value); }
+        $q->bindValue(count($values)+1,$limit,PDO::PARAM_INT);
+        $q->bindValue(count($values)+2,$offset,PDO::PARAM_INT);
+        $q->execute();
+        $rows=$q->fetchAll();
+        if ($exportLimit===null) {
+            $total=(count($rows)===$limit || (!$rows && $offset>0)) ? $countMatches() : $offset+count($rows);
+        }
+        return ['data'=>$rows,'meta'=>['page'=>$page['page'],'per_page'=>$page['per_page'],'total'=>$total,'total_pages'=>(int)ceil($total/$page['per_page'])]];
     }
     public function create(array $data): int
     { $columns=['sku','product_name','category_id','supplier_id','price','minimum_threshold','location','description'];if(array_key_exists('unit_code',$data))$columns[]='unit_code';$q=$this->pdo->prepare('INSERT INTO products('.implode(',',$columns).') VALUES ('.implode(',',array_fill(0,count($columns),'?')).')');$q->execute(array_map(fn($key)=>$data[$key],$columns));return (int)$this->pdo->lastInsertId(); }

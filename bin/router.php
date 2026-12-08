@@ -13,6 +13,9 @@ try {
     }
     $allowed = ['assets/vendor/bootstrap.min.css' => 'text/css; charset=utf-8',
         'assets/vendor/bootstrap.bundle.min.js' => 'text/javascript; charset=utf-8',
+        'assets/fonts/instrument-sans.woff2' => 'font/woff2',
+        'assets/fonts/plus-jakarta-sans.woff2' => 'font/woff2',
+        'assets/fonts/source-code-pro.woff2' => 'font/woff2',
         'assets/css/tokens.css' => 'text/css; charset=utf-8',
         'assets/css/components.css' => 'text/css; charset=utf-8',
         'assets/css/public.css' => 'text/css; charset=utf-8',

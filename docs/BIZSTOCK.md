@@ -2,6 +2,14 @@
 
 Current authoritative documentation. Updated 2026-12-08. Deployment worktree.
 
+## Stitch redesign verification, 2026-12-08
+
+The deployment worktree uses the supplied 13 Stitch HTML screens and design-system document. All application pages share the warm alabaster, terracotta and slate-teal palette. The sidebar groups real destinations by task, gives each report a direct link, and switches to a drawer below 1024 px. Three locally served, OFL-licensed Latin variable fonts supply headings, body text and identifiers. The public hero uses the existing stockroom illustration. Authenticated metrics and charts use the authorized inventory and movement services. Each activity chart compares IN and OUT within one captured unit and preserves the exact signed quantity as text.
+
+Navigation preserves native links, direct URLs, the discard dialog and history restoration. On the streaming runtime, the authorized document head reaches the browser while PHP fetches the page's initial records. Deferred scripts consume those records through the existing API client. The dashboard starts as soon as its deferred script runs. The database connector verifies the engine and settings in the same query. Short lookup and product pages derive exact totals directly when possible. The dashboard's latest ten movements use the historical row projection without computing a report-wide financial aggregate.
+
+The fresh production baseline used Chrome on the existing Vercel alias. Its Dashboard median was 5,004 ms and Products was 3,368 ms. While protected pages loaded, zero secondary data API requests were usual. The current rollback deployment is `dpl_AMA4E3gmrGkYKNBjKNjVMSvvAUVj`. Vercel reports an active Hobby plan with blocked overages. See the current redesign entry in [verification evidence](evidence/latest-verification.json) for measurements, engine-specific checks and release status.
+
 ## Application Overview
 
 # Live inventory workflows through Stage 12

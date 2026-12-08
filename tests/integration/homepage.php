@@ -9,7 +9,7 @@ try {
     [$status,,$headers,$html]=$f->http('/',$jar);
     $f->check($status===200 && str_contains($html,'Know your stock. Run your business with confidence.'),'public real HTTP homepage');
     $f->check(!isset($jar['cookie']) && !str_contains($html,'test1') && !str_contains($html,'Admin 1') && !str_contains($html,'NAV-LAYOUT'),'anonymous has no session/private identity or inventory');
-    $f->check(str_contains($html,'Sample data') && str_contains($html,'fictional people') && str_contains($html,'Contact your business administrator.'),'honest sample/contact/imagery');
+    $f->check(!str_contains($html,'Sample data') && !str_contains($html,'Reusable tote bags') && str_contains($html,'fictional people') && str_contains($html,'Contact your business administrator.'),'honest sample/contact/imagery');
     $f->check(str_contains($html,'href="/bizstock/login"') && str_contains($html,'/bizstock/assets/images/stockroom-480.webp'),'configured base path');
     $f->check(in_array('Cache-Control: private, no-store',$headers,true),'public CTA is never cached across accounts');
     foreach([1,2,5] as $id) {

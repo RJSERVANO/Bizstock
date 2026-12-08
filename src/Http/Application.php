@@ -20,17 +20,33 @@ final readonly class Application
         $response=$this->dispatch($method,$uri,$requestId,$factory,$sessions,$auth);
         if($method!=='GET'||$response->status!==200||!str_starts_with($response->headers['Content-Type']??'','text/html'))return $response;
         $requests=\BizStock\Support\InitialPageData::requests($response->body,$uri,$this->config->basePath);
-        $payload=[];
-        foreach($requests as $request){
-            try{
-                $result=$this->dispatch('GET',$this->config->url('/api/v1'.$request),$requestId,$factory,$sessions,$auth);
-                if($result->status===200)$payload[$request]=json_decode($result->body,false,512,JSON_THROW_ON_ERROR);
-            }catch(\Throwable){ /* Preserve the usable shell; the normal API read supplies error/retry feedback. */ }
+        if (!$requests) return $response;
+        // Let the preload scanner fetch assets during database reads. Publish forms and their
+        // initial data together so controls cannot be used before their handlers are ready.
+        $end = strrpos($response->body, '</body>');
+        if ($end === false) return $response;
+        $initialData = function () use ($requests, $requestId, $factory, $sessions, $auth): string {
+            $payload = [];
+            foreach ($requests as $request) {
+                try {
+                    $result = $this->dispatch('GET', $this->config->url('/api/v1'.$request), $requestId, $factory, $sessions, $auth);
+                    if ($result->status === 200) $payload[$request] = json_decode($result->body, false, 512, JSON_THROW_ON_ERROR);
+                } catch (\Throwable) {
+                    // The normal client GET supplies retry and error feedback for a failed read.
+                }
+            }
+            if (!$payload) return '';
+            $json = \BizStock\Support\Ui::escape(json_encode($payload, JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE));
+            return '<template id="initial-page-data">'.$json.'</template>';
+        };
+        $tail = substr($response->body, $end);
+        if (!$this->config->streamResponses) {
+            return new Response(200, substr($response->body, 0, $end).$initialData().$tail, $response->headers);
         }
-        if(!$payload)return $response;
-        $json=\BizStock\Support\Ui::escape(json_encode($payload,JSON_THROW_ON_ERROR));
-        $html=str_replace('</body>','<template id="initial-page-data">'.$json.'</template></body>',$response->body);
-        return new Response($response->status,$html,$response->headers);
+        $head = strpos($response->body, '</head>');
+        $split = $head === false ? 0 : $head + strlen('</head>');
+        $body = substr($response->body, $split, $end - $split);
+        return new Response(200, substr($response->body, 0, $split), $response->headers, static fn() => $body.$initialData().$tail);
     }
 
     private function dispatch(string $method,string $uri,string $requestId,\BizStock\Support\PdoFactory $factory,\BizStock\Support\SessionManager $sessions,\BizStock\Services\AuthService $auth): Response

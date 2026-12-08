@@ -35,10 +35,10 @@ try {
     }
 }
 if (session_status()===PHP_SESSION_ACTIVE) { session_write_close(); }
-\BizStock\Support\RequestProfile::emit();
 header('X-Request-ID: ' . $requestId);
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
 header("Content-Security-Policy: default-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
 header('Referrer-Policy: same-origin');
 $response->send(($_SERVER['REQUEST_METHOD'] ?? '') === 'HEAD', $config?->streamResponses ?? false);
+\BizStock\Support\RequestProfile::emit();

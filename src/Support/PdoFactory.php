@@ -53,11 +53,7 @@ final class PdoFactory
             $tls=$pdo->query("SHOW SESSION STATUS LIKE 'Ssl_cipher'")->fetch();
             if (!$tls || ($tls['Value']??'')==='') { throw new \RuntimeException('Database TLS is required.'); }
         }
-        $server = $pdo->query('SELECT VERSION() AS version, @@version_comment AS comment')->fetch();
-        $platform = DatabasePlatform::detect($server['version'], $server['comment'],
-            $this->config->dbTarget, $this->config->environment);
-        $platform->configure($pdo);
-        $this->platform = $platform;
+        $this->platform = DatabasePlatform::initialize($pdo, $this->config->dbTarget, $this->config->environment);
         } finally { $pdo->setAttribute(PDO::ATTR_EMULATE_PREPARES,false); }
         if ($this->config->dbTiming) {
             // Private operational timing only: never include SQL, addresses or credentials.

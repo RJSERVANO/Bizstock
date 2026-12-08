@@ -19,6 +19,12 @@ final readonly class HistoryRepository
     private const SELECT="SELECT t.transaction_id,t.product_id,t.user_id,t.type,t.quantity,t.unit_price,t.transaction_date,t.correction_of_transaction_id,t.notes,t.reason_code,t.reference_number,t.party_text,t.movement_kind,t.unit_code,cl.count_id,p.sku,p.product_name,u.full_name AS actor_name,r.transaction_id AS reversed_by_transaction_id FROM transactions t JOIN products p ON p.product_id=t.product_id JOIN users u ON u.user_id=t.user_id LEFT JOIN transactions r ON r.correction_of_transaction_id=t.transaction_id LEFT JOIN stock_count_lines cl ON cl.adjustment_transaction_id=t.transaction_id";
     public static function project(array $row): array
     { $row['transaction_date']=(new \DateTimeImmutable($row['transaction_date'],new \DateTimeZone('UTC')))->format('Y-m-d\TH:i:s.u\Z');return $row; }
+    public function recent(): array
+    {
+        // The dashboard needs ten rows and never uses report-wide value or pagination totals.
+        $rows=$this->pdo->query(self::SELECT.' ORDER BY t.transaction_date DESC,t.transaction_id DESC LIMIT 10')->fetchAll();
+        return array_map(self::project(...),$rows);
+    }
     public function detail(int $id): ?array
     { $q=$this->pdo->prepare(self::SELECT.' WHERE t.transaction_id=?');$q->execute([$id]);$row=$q->fetch();return $row?self::project($row):null; }
     public function listing(array $query,?int $exportLimit=null): array

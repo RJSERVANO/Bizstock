@@ -21,13 +21,19 @@ final readonly class LookupRepository
     {
         $pattern='%'.strtr($search,['!'=>'!!','%'=>'!%','_'=>'!_']).'%';
         $where=" WHERE {$this->name} LIKE ? ESCAPE '!'";
-        $count=$this->pdo->prepare("SELECT COUNT(*) FROM {$this->resource}{$where}"); $count->execute([$pattern]);
-        $total=(int)$count->fetchColumn();
         // page/order identifiers originate exclusively from ApiInput's trusted server map.
         $counts=$includeProducts?",(SELECT COUNT(*) FROM products p WHERE p.{$this->id}={$this->resource}.{$this->id} AND p.is_active=1) AS active_product_count,(SELECT COUNT(*) FROM products p WHERE p.{$this->id}={$this->resource}.{$this->id} AND p.is_active=0) AS archived_product_count":'';
         $sql="SELECT {$this->resource}.*{$counts} FROM {$this->resource}{$where} ORDER BY {$page['order_by']} {$page['direction']}, {$this->id} ASC LIMIT ? OFFSET ?";
         $query=$this->pdo->prepare($sql); $query->bindValue(1,$pattern); $query->bindValue(2,$page['per_page'],\PDO::PARAM_INT); $query->bindValue(3,$page['offset'],\PDO::PARAM_INT); $query->execute();
-        return ['rows'=>$query->fetchAll(),'meta'=>['page'=>$page['page'],'per_page'=>$page['per_page'],'total'=>$total,'total_pages'=>(int)ceil($total/$page['per_page'])]];
+        $rows=$query->fetchAll();
+        $total=$page['offset']+count($rows);
+        // A short nonempty last page, or an empty first page, already gives the exact total.
+        if (count($rows)===$page['per_page'] || (!$rows && $page['offset']>0)) {
+            $count=$this->pdo->prepare("SELECT COUNT(*) FROM {$this->resource}{$where}");
+            $count->execute([$pattern]);
+            $total=(int)$count->fetchColumn();
+        }
+        return ['rows'=>$rows,'meta'=>['page'=>$page['page'],'per_page'=>$page['per_page'],'total'=>$total,'total_pages'=>(int)ceil($total/$page['per_page'])]];
     }
     public function create(array $data): array
     {

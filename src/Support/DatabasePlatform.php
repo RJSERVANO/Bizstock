@@ -30,14 +30,25 @@ final readonly class DatabasePlatform
         return new self('mysql', $version);
     }
 
+    public static function initialize(PDO $pdo, string $target, string $environment): self
+    {
+        $row=self::configureSession($pdo, $target==='mariadb104-local');
+        return self::detect($row['server_version'], $row['server_comment'], $target, $environment);
+    }
+
     public function configure(PDO $pdo): void
+    {
+        self::configureSession($pdo, $this->engine==='mariadb');
+    }
+
+    private static function configureSession(PDO $pdo, bool $mariaDb): array
     {
         // One SET statement avoids repeated network round trips; all checks below remain.
         $settings="time_zone = '+00:00', character_set_client = 'utf8mb4', character_set_connection = 'utf8mb4', character_set_results = 'utf8mb4', collation_connection = 'utf8mb4_unicode_ci', sql_mode = 'STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION', foreign_key_checks = ON";
-        if ($this->engine === 'mariadb') { $settings.=', check_constraint_checks = ON'; }
+        if ($mariaDb) { $settings.=', check_constraint_checks = ON'; }
         $pdo->exec('SET SESSION '.$settings);
-        $checks=$this->engine==='mariadb'?'@@session.check_constraint_checks':'1';
-        $row = $pdo->query("SELECT @@session.time_zone AS tz, @@session.foreign_key_checks AS fk, @@session.collation_connection AS collation, @@session.sql_mode AS mode, @@session.character_set_client AS client_charset, @@session.character_set_connection AS connection_charset, @@session.character_set_results AS results_charset, $checks AS checks_enabled, (SELECT SUPPORT FROM information_schema.ENGINES WHERE ENGINE='InnoDB') AS engine")->fetch();
+        $checks=$mariaDb?'@@session.check_constraint_checks':'1';
+        $row = $pdo->query("SELECT VERSION() AS server_version, @@version_comment AS server_comment, @@session.time_zone AS tz, @@session.foreign_key_checks AS fk, @@session.collation_connection AS collation, @@session.sql_mode AS mode, @@session.character_set_client AS client_charset, @@session.character_set_connection AS connection_charset, @@session.character_set_results AS results_charset, $checks AS checks_enabled, (SELECT SUPPORT FROM information_schema.ENGINES WHERE ENGINE='InnoDB') AS engine")->fetch();
         if ($row['tz'] !== '+00:00' || (int) $row['fk'] !== 1 || $row['collation'] !== self::TEXT_COLLATION
             || !str_contains($row['mode'], 'STRICT_TRANS_TABLES') || !str_contains($row['mode'], 'ONLY_FULL_GROUP_BY')
             || (int)$row['checks_enabled']!==1 || $row['client_charset']!=='utf8mb4' || $row['connection_charset']!=='utf8mb4' || $row['results_charset']!=='utf8mb4') {
@@ -47,6 +58,7 @@ final readonly class DatabasePlatform
         if (!in_array($engine, ['YES', 'DEFAULT'], true)) {
             throw new RuntimeException('InnoDB is required.');
         }
+        return $row;
     }
 
     // Portable JSON storage: explicit text plus named JSON_VALID constraint, no engine JSON equality.

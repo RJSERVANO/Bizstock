@@ -50,7 +50,7 @@ const output=path.resolve('var/test-output/homepage/after');fs.mkdirSync(output,
     const fullWidth=await page.locator('.workspace').evaluate(el=>el.getBoundingClientRect().width);
     await page.locator('[data-sidebar-toggle]').click();
     const railWidth=await page.locator('.workspace').evaluate(el=>el.getBoundingClientRect().width);
-    H.check(Math.abs(railWidth-fullWidth-168)<1,'inventory workspace expands by the sidebar width difference');
+    H.check(Math.abs(railWidth-fullWidth-160)<1,'inventory workspace expands by the sidebar width difference');
     H.check(await page.locator('.table-scroll').evaluate(el=>{const r=el.getBoundingClientRect(),w=document.querySelector('.workspace').getBoundingClientRect();return r.left>=w.left&&r.right<=w.right;}),'inventory table scroll region stays inside expanded workspace');
     await fit(page);await page.locator('[data-sidebar-toggle]').click();await page.goto(H.origin+'/account');
     for(const width of [360,768]) {

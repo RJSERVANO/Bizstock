@@ -5,7 +5,7 @@ namespace BizStock\Http;
 
 final readonly class Response
 {
-    public function __construct(public int $status, public string $body, public array $headers = []) {}
+    public function __construct(public int $status, public string $body, public array $headers = [], private ?\Closure $tail = null) {}
 
     public static function json(array $body, int $status = 200, array $headers = []): self
     {
@@ -23,6 +23,13 @@ final readonly class Response
             header($name . ': ' . $value);
         }
         if (!$head) {
+            if ($this->tail !== null) {
+                while (ob_get_level()>0) { ob_end_flush(); }
+                echo $this->body;
+                flush();
+                echo ($this->tail)();
+                return;
+            }
             if ($stream && strlen($this->body)>1048576) {
                 while (ob_get_level()>0) { ob_end_flush(); }
                 for ($offset=0,$length=strlen($this->body);$offset<$length;$offset+=65536) {
