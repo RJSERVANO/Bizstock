@@ -6,6 +6,7 @@
   const initial=new Map();
   const initialKey=path=>{const url=new URL(path,location.origin);url.searchParams.sort();return url.pathname+'?'+url.searchParams;};
   if(initialElement){try{for(const [path,result] of Object.entries(JSON.parse(initialElement.content.textContent)))initial.set(initialKey(path),result);}catch{/* Normal API reads remain the fallback. */}initialElement.remove();}
+  window.addEventListener('pageshow',()=>setTimeout(()=>initial.clear(),0),{once:true});
   class ApiError extends Error {
     constructor(code, message, status = 0, details = {}, requestId = null) {
       super(message); this.name = 'ApiError'; Object.assign(this, { code, status, details, requestId });
