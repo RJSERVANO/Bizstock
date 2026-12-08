@@ -1,6 +1,6 @@
 ﻿{
     "date":  "2026-12-08",
-    "status":  "Preview acceptance passed; redeployment and production verification pending",
+    "status":  "Preview acceptance and redeployment persistence passed; public production smoke in progress",
     "project":  "bizstock",
     "scope":  "USPF Hobby",
     "runtime":  "PHP 8.5.13 Apache container",
@@ -135,5 +135,12 @@
                      "sourceFingerprint":  "MATCH",
                      "repairsPreserved":  true,
                      "mainDevRemote":  "491783fdf4692504e7fabb2d2660cf9c34d4dd74"
-                 }
+                 },
+    "redeployment":  {
+                         "origin":  "https://bizstock-git-deploy-vercel-school-demo-uspf.vercel.app",
+                         "session_survives_redeployment":  true,
+                         "image_survives_redeployment":  true,
+                         "inventory_survives_redeployment":  true,
+                         "forged_forwarding_headers_normalized":  true
+                     }
 }

@@ -30,6 +30,7 @@ final readonly class Config
         public string $proxyMode = 'none',
         public string $dbTlsCa = '',
         public bool $streamResponses = false,
+        public bool $dbTiming = false,
     ) {}
 
     public static function load(string $root): self
@@ -100,16 +101,16 @@ final readonly class Config
             throw new InvalidArgumentException('Invalid public business name or contact email.');
         }
         $sessionDriver=$get('SESSION_DRIVER','files'); $imageDriver=$get('IMAGE_DRIVER','files');
-        $proxyMode=$get('APP_PROXY_MODE','none'); $ca=$get('DB_TLS_CA',''); $stream=$get('APP_STREAM_RESPONSES','0');
+        $proxyMode=$get('APP_PROXY_MODE','none'); $ca=$get('DB_TLS_CA',''); $stream=$get('APP_STREAM_RESPONSES','0'); $timing=$get('APP_DB_TIMING','0');
         if (!in_array($sessionDriver,['files','database'],true) || !in_array($imageDriver,['files','database'],true)
-            || !in_array($proxyMode,['none','vercel'],true) || !in_array($stream,['0','1'],true)
+            || !in_array($proxyMode,['none','vercel'],true) || !in_array($stream,['0','1'],true) || !in_array($timing,['0','1'],true)
             || ($ca!=='' && (!is_file($ca) || !is_readable($ca)))) { throw new InvalidArgumentException('Invalid deployment adapter configuration.'); }
         if ($proxyMode==='vercel' && ($get('VERCEL','')!=='1' || $environment!=='production'
             || $sessionDriver!=='database' || $imageDriver!=='database' || $ca==='')) {
             throw new InvalidArgumentException('Vercel requires production, durable storage and verified database TLS.');
         }
         return new self($root, $environment, $base, $currency, $timezone, $host, (int) $port,
-            $name, $get('DB_USER', 'bizstock'), $get('DB_PASSWORD', ''), $log, $target,(int)$idle,(int)$absolute,$businessName,$contactEmail,$sessionDriver,$imageDriver,$proxyMode,$ca,$stream==='1');
+            $name, $get('DB_USER', 'bizstock'), $get('DB_PASSWORD', ''), $log, $target,(int)$idle,(int)$absolute,$businessName,$contactEmail,$sessionDriver,$imageDriver,$proxyMode,$ca,$stream==='1',$timing==='1');
     }
 
     public function url(string $path): string

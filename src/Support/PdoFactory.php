@@ -22,6 +22,7 @@ final class PdoFactory
 
     public function freshConnection(): PDO
     {
+        $started=hrtime(true);
         $options=[PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_STRINGIFY_FETCHES => false,
@@ -46,6 +47,10 @@ final class PdoFactory
             $this->config->dbTarget, $this->config->environment);
         $platform->configure($pdo);
         $this->platform = $platform;
+        if ($this->config->dbTiming) {
+            // Private operational timing only: never include SQL, addresses or credentials.
+            error_log(json_encode(['event'=>'database.connection','configured_ms'=>round((hrtime(true)-$started)/1000000,2)],JSON_THROW_ON_ERROR));
+        }
         return $pdo;
     }
 

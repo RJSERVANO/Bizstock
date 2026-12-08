@@ -32,4 +32,5 @@ Functional source/configuration, migration SQL, fixtures and tool-consumed input
 - [Build blueprint](BizStock-Codex-Build-Blueprint.md), [requirements](requirements.md), [decisions](decisions.md), [architecture](architecture.md), [schema](schema.md), [API contract](openapi.yaml).
 - [Database compatibility](database-compatibility.md), [deployment/operations](deployment.md), [database recovery](database-recovery.md).
 - [User guide](user-guide.md), [test plan/results](test-plan.md), [participant testing](user-testing.md), [Phase 1–2 review](phase12-improvements.md).
-`n- [Actual Vercel hosted acceptance results](testing/vercel-hosted-results.json).
+
+- [Actual Vercel hosted acceptance results](testing/vercel-hosted-results.json).
