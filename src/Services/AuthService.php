@@ -12,7 +12,7 @@ final readonly class AuthService
     private const DUMMY_HASH='$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.';
     public function __construct(private PdoFactory $factory, private SessionManager $sessions) {}
 
-    public function current(bool $allowForced=false): array
+    public function current(bool $allowForced=false, bool $finishReadOnly=true): array
     {
         $this->sessions->start();
         if (!isset($_SESSION['user_id'])) { throw new HttpException(401,'UNAUTHENTICATED','Sign in to continue.'); }
@@ -22,7 +22,9 @@ final readonly class AuthService
         }
         if (!in_array($user['role'],['Admin','Staff','Viewer'],true)) { throw new HttpException(403,'FORBIDDEN','Access denied.'); }
         if (!$allowForced && (bool)$user['must_change_password']) { throw new HttpException(403,'PASSWORD_CHANGE_REQUIRED','Change your password to continue.'); }
-        $_SESSION['last_seen']=time(); $this->sessions->finishReadOnly(); return $user;
+        $_SESSION['last_seen']=time();
+        if ($finishReadOnly) { $this->sessions->finishReadOnly(); }
+        return $user;
     }
 
     public function login(string $username, string $password): array

@@ -29,5 +29,15 @@ try {
  $q=$p->prepare('UPDATE rate_limits SET window_started_at=DATE_SUB(UTC_TIMESTAMP(6),INTERVAL 10 MINUTE),reset_at=DATE_SUB(UTC_TIMESTAMP(6),INTERVAL 5 MINUTE) WHERE limiter_key=?');$q->execute([$limiterKey]);
  $p->beginTransaction();$limiter=new \BizStock\Repositories\RateLimitRepository($p);$f->check($limiter->consume($limiterKey,1)===0,'expired limiter window starts with one consumed attempt');$f->check($limiter->consume($limiterKey,1)>0,'renewed window immediately enforces its limit');$p->commit();
  $q=$p->prepare('UPDATE rate_limits SET reset_at=DATE_ADD(window_started_at,INTERVAL 10 MINUTE) WHERE limiter_key=?');$q->execute([$limiterKey]);$p->beginTransaction();$retry=$limiter->consume($limiterKey,1);$p->commit();$f->check($retry>0&&$retry<=300,'normalization of an oversized window cannot bypass a full bucket');
+ // Real database-backed session: a read page must persist its one-time notice removal.
+ $sessions=new \BizStock\Support\SessionManager($c,new PdoFactory($c));
+ $sessions->authenticate($f->actor());$_SESSION['password_change_notice']=true;session_write_close();
+ $readFactory=new PdoFactory($c,true);$readSessions=new \BizStock\Support\SessionManager($c,$readFactory);
+ $auth=new \BizStock\Services\AuthService($readFactory,$readSessions);
+ $controller=new \BizStock\Http\Controllers\AuthController($auth,$readSessions,$c);
+ $first=$controller->page('account');$second=$controller->page('account');
+ $f->check(str_contains($first->body,'Password changed. Other sessions have been signed out.'),'first account read presents stored password-change notice');
+ $f->check(!str_contains($second->body,'Password changed. Other sessions have been signed out.'),'next account read does not repeat consumed notice');
+ $f->check(session_status()!==PHP_SESSION_ACTIVE,'account read persists notice and releases its lock');
  echo 'PASS: '.$f->checks.' session/connection/rate-limit performance safety assertions.'.PHP_EOL;
 }finally{RequestProfile::start(false);$f->close();}

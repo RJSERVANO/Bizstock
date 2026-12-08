@@ -46,11 +46,12 @@ final readonly class AuthController
     {
         $user=null;
         if ($screen==='account') {
-            try { $user=Authorization::user($this->auth->current(true)); }
+            // Keep the lock until the one-time notice is consumed and persisted.
+            try { $user=Authorization::user($this->auth->current(true,false)); }
             catch (HttpException $error) { if($error->status!==401){throw $error;} return new Response(303,'',['Location'=>$this->config->url('/login'),'Cache-Control'=>'no-store']); }
         }
         $passwordChanged=$screen==='account' && !empty($_SESSION['password_change_notice']);
-        if($screen==='account')unset($_SESSION['password_change_notice']);
+        if($screen==='account') { unset($_SESSION['password_change_notice']); $this->sessions->finishReadOnly(); }
         $config=$this->config; $ui=new Ui($config);
         ob_start();
         try { $title='Your account'; require $config->root.($screen==='account' && !$user['must_change_password']?'/templates/layouts/business.php':'/templates/layouts/auth.php'); $html=(string)ob_get_contents(); }
