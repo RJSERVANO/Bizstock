@@ -6,7 +6,11 @@ use BizStock\Http\HttpException;
 
 final class SessionManager
 {
-    public function __construct(private readonly Config $config) {}
+    public function __construct(private readonly Config $config,private readonly ?PdoFactory $factory=null) {}
+
+    public function finishReadOnly(): void {
+        if ($this->factory?->sharesReadOnlySession() && session_status()===PHP_SESSION_ACTIVE) { session_write_close(); }
+    }
 
     public static function cookieOptions(Config $config): array
     {
@@ -21,7 +25,7 @@ final class SessionManager
             throw new HttpException(403,'HTTPS_REQUIRED','HTTPS is required.');
         }
         if ($this->config->sessionDriver==='database') {
-            $pdo=(new PdoFactory($this->config))->freshConnection();
+            $pdo=($this->factory??new PdoFactory($this->config))->sessionConnection();
             session_set_save_handler(new DatabaseSessionHandler(new \BizStock\Repositories\SessionRepository($pdo),
                 $this->config->environment.'|'.$this->config->dbName.'|'.$this->config->basePath,$this->config->sessionAbsoluteSeconds),true);
         } else {

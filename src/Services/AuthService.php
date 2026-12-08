@@ -22,7 +22,7 @@ final readonly class AuthService
         }
         if (!in_array($user['role'],['Admin','Staff','Viewer'],true)) { throw new HttpException(403,'FORBIDDEN','Access denied.'); }
         if (!$allowForced && (bool)$user['must_change_password']) { throw new HttpException(403,'PASSWORD_CHANGE_REQUIRED','Change your password to continue.'); }
-        $_SESSION['last_seen']=time(); return $user;
+        $_SESSION['last_seen']=time(); $this->sessions->finishReadOnly(); return $user;
     }
 
     public function login(string $username, string $password): array

@@ -3,6 +3,9 @@
   const form = document.querySelector('[data-auth-form]');
   if (!form) return;
   const api = new window.BizStockApi.ApiClient();
+  // Acquire the required token while the user enters credentials; submit still
+  // waits for it, and retries normally if this optional prefetch fails.
+  if(form.dataset.authForm==='login')api.csrfToken().catch(()=>{});
   const base = document.querySelector('meta[name="app-base-path"]').content;
   const errors = form.querySelector('[data-form-errors]');
   const status = form.querySelector('[data-form-status]');

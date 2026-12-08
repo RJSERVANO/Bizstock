@@ -3,7 +3,7 @@
  const show=(node,text)=>BizStockUI.showMessage(node,text,Boolean(text?.isError));
  const error=e=>{if(e.code==='PASSWORD_CHANGE_REQUIRED')location.assign(`${base}/account`);return {isError:true,toString:()=>`${e.message}${e.requestId?` Reference: ${e.requestId}`:''}`};};
  window.addEventListener('bizstock:session-expired',()=>location.assign(`${base}/login`));
- async function options(select,resource,label){let page=1,pages=1;while(page<=pages){const r=await api.request(`/${resource}?per_page=100&page=${page}`);for(const row of r.data){const o=new Option(row[label],row[resource==='categories'?'category_id':'supplier_id']);select.add(o);}pages=r.meta.total_pages;page++;}}
+ async function options(select,resource,label){let page=1,pages=1;while(page<=pages){const r=await api.request(`/${resource}?per_page=100&page=${page}`);for(const row of r.data){const value=String(row[resource==='categories'?'category_id':'supplier_id']),existing=[...select.options].find(o=>o.value===value);if(existing)existing.textContent=row[label];else select.add(new Option(row[label],value));}pages=r.meta.total_pages;page++;}}
  const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.className='bs-button bs-button--ghost';b.textContent=label;b.addEventListener('click',fn);return b;};
  const cell=(tr,text)=>{const td=document.createElement('td');if(document.querySelectorAll('[data-results] th')[tr.cells.length]?.classList.contains('numeric'))td.classList.add('numeric');td.textContent=String(text??'—');tr.append(td);return td;};
  const status=row=>`${row.is_active?'':'Archived · '}${row.stock_status.replaceAll('_',' ')}`;

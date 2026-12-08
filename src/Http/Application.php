@@ -28,8 +28,8 @@ final readonly class Application
             $path = substr($path, strlen($this->config->basePath));
         }
         $preview = str_starts_with($path, '/preview/') && $this->config->environment !== 'production';
-        $sessions=new \BizStock\Support\SessionManager($this->config);
-        $factory=new \BizStock\Support\PdoFactory($this->config);
+        $factory=new \BizStock\Support\PdoFactory($this->config,in_array($method,['GET','HEAD'],true));
+        $sessions=new \BizStock\Support\SessionManager($this->config,$factory);
         $auth=new \BizStock\Services\AuthService($factory,$sessions);
         $authController=new \BizStock\Http\Controllers\AuthController($auth,$sessions,$this->config);
         $lookups=new \BizStock\Http\Controllers\LookupController($auth,$sessions,new \BizStock\Services\LookupService($factory),$this->config);
