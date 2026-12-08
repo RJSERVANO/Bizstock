@@ -14,6 +14,27 @@ final readonly class Application
 
     public function handle(string $method, string $uri, string $requestId): Response
     {
+        $factory=new \BizStock\Support\PdoFactory($this->config,in_array($method,['GET','HEAD'],true));
+        $sessions=new \BizStock\Support\SessionManager($this->config,$factory);
+        $auth=new \BizStock\Services\AuthService($factory,$sessions);
+        $response=$this->dispatch($method,$uri,$requestId,$factory,$sessions,$auth);
+        if($method!=='GET'||$response->status!==200||!str_starts_with($response->headers['Content-Type']??'','text/html'))return $response;
+        $requests=\BizStock\Support\InitialPageData::requests($response->body,$uri,$this->config->basePath);
+        $payload=[];
+        foreach($requests as $request){
+            try{
+                $result=$this->dispatch('GET',$this->config->url('/api/v1'.$request),$requestId,$factory,$sessions,$auth);
+                if($result->status===200)$payload[$request]=json_decode($result->body,true,512,JSON_THROW_ON_ERROR);
+            }catch(\Throwable){ /* Preserve the usable shell; the normal API read supplies error/retry feedback. */ }
+        }
+        if(!$payload)return $response;
+        $json=\BizStock\Support\Ui::escape(json_encode($payload,JSON_THROW_ON_ERROR));
+        $html=str_replace('</body>','<template id="initial-page-data">'.$json.'</template></body>',$response->body);
+        return new Response($response->status,$html,$response->headers);
+    }
+
+    private function dispatch(string $method,string $uri,string $requestId,\BizStock\Support\PdoFactory $factory,\BizStock\Support\SessionManager $sessions,\BizStock\Services\AuthService $auth): Response
+    {
         $path = explode('?', $uri, 2)[0];
         if ($path === '' || $path[0] !== '/' || preg_match('/[\x00-\x20\x7f]/', $path)) {
             throw new HttpException(400, 'BAD_REQUEST', 'Invalid request path.');
@@ -28,9 +49,6 @@ final readonly class Application
             $path = substr($path, strlen($this->config->basePath));
         }
         $preview = str_starts_with($path, '/preview/') && $this->config->environment !== 'production';
-        $factory=new \BizStock\Support\PdoFactory($this->config,in_array($method,['GET','HEAD'],true));
-        $sessions=new \BizStock\Support\SessionManager($this->config,$factory);
-        $auth=new \BizStock\Services\AuthService($factory,$sessions);
         $authController=new \BizStock\Http\Controllers\AuthController($auth,$sessions,$this->config);
         $lookups=new \BizStock\Http\Controllers\LookupController($auth,$sessions,new \BizStock\Services\LookupService($factory),$this->config);
         if($path==='/api/v1' || str_starts_with($path,'/api/v1/')){

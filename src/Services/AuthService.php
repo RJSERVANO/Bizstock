@@ -6,14 +6,21 @@ use BizStock\Http\HttpException;
 use BizStock\Repositories\AuthRepository;
 use BizStock\Support\{PdoFactory,SessionManager,PasswordPolicy};
 
-final readonly class AuthService
+final class AuthService
 {
     // Timing-only hash: never an account or usable credential.
     private const DUMMY_HASH='$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.';
-    public function __construct(private PdoFactory $factory, private SessionManager $sessions) {}
+    private ?array $readUser = null;
+    public function __construct(private readonly PdoFactory $factory, private readonly SessionManager $sessions) {}
 
     public function current(bool $allowForced=false, bool $finishReadOnly=true): array
     {
+        // Only reuse within this HTTP read. Writes still recheck under their normal locks.
+        $readOnly=in_array($_SERVER['REQUEST_METHOD']??'', ['GET','HEAD'],true) && $finishReadOnly;
+        if($readOnly && $this->readUser!==null){
+            if(!$allowForced && (bool)$this->readUser['must_change_password'])throw new HttpException(403,'PASSWORD_CHANGE_REQUIRED','Change your password to continue.');
+            return $this->readUser;
+        }
         $this->sessions->start();
         if (!isset($_SESSION['user_id'])) { throw new HttpException(401,'UNAUTHENTICATED','Sign in to continue.'); }
         $user=(new AuthRepository($this->factory->connection()))->byId((int)$_SESSION['user_id']);
@@ -24,6 +31,7 @@ final readonly class AuthService
         if (!$allowForced && (bool)$user['must_change_password']) { throw new HttpException(403,'PASSWORD_CHANGE_REQUIRED','Change your password to continue.'); }
         $_SESSION['last_seen']=time();
         if ($finishReadOnly) { $this->sessions->finishReadOnly(); }
+        if($readOnly)$this->readUser=$user;
         return $user;
     }
 

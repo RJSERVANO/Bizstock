@@ -34,7 +34,12 @@
 .notice--success { border-left-color: #166534; background: #f0fdf4; }
 .data-state p { color: var(--muted); max-width: 42ch; margin: 8px auto 16px; }
 .loading-indicator { display: inline-block; width: 24px; height: 24px; border: 3px solid #cbd5e1; border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 12px; }
-@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.bs-button[aria-busy="true"]::before { display:inline-block; flex:0 0 16px; }
+.request-status { position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:3000; display:flex; align-items:center; gap:12px; max-width:90vw; padding:12px 20px; background:var(--surface,#fff); color:var(--text); border:1px solid var(--border); border-radius:var(--radius); box-shadow:0 4px 20px #0002; }
+.request-status[hidden] { display:none; }
+.request-status .loading-indicator { flex:0 0 24px; margin:0; }
+[data-loading] .data-state { min-height:240px; }
 .table-scroll { overflow-x: auto; border-radius: var(--radius); padding: 4px; }
 .table-scroll:focus-visible { outline-offset: -3px; }
 .inventory-table td[data-label] { white-space: normal; }

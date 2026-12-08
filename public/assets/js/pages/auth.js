@@ -41,7 +41,8 @@
     updateCountdown(); countdown = setInterval(updateCountdown, 1000);
   };
   const showError = error => { const text=`${error.message}${error.requestId ? ` Reference: ${error.requestId}` : ''}`; if(window.BizStockUI) BizStockUI.showMessage(errors,text,true); else { errors.textContent=text;errors.hidden=false;errors.focus(); } };
-  const busy = value => { pending = value; [...form.querySelectorAll('button'),...(logout?[logout]:[])].forEach(button => { button.disabled = value; button.setAttribute('aria-busy', String(value)); }); };
+  const submit=form.querySelector('[type="submit"]'),submitLabel=submit.textContent;
+  const busy = value => { pending = value; submit.textContent=value?(form.dataset.authForm==='login'?'Signing in...':'Saving password...'):submitLabel; [...form.querySelectorAll('button'),...(logout?[logout]:[])].forEach(button => { button.disabled = value; button.setAttribute('aria-busy', String(value)); }); };
   const illustration=document.querySelector('[data-login-illustration]');if(illustration){const fallback=()=>{illustration.hidden=true;document.querySelector('[data-login-fallback]').hidden=false;};illustration.addEventListener('error',fallback);if(illustration.complete&&!illustration.naturalWidth)fallback();}
   const guidance={Admin:'Manage inventory, accounts and corrections.',Staff:'Record stock IN/OUT and read reports.',Viewer:'View product availability and low-stock alerts.'};
   const roleButtons=[...form.querySelectorAll('[data-role-hint]')];
@@ -68,7 +69,7 @@
       if (login) location.assign(`${base}/${result.data.must_change_password ? 'account' : 'dashboard'}`);
       else { if(document.querySelector('[data-forced-notice]')) { location.assign(`${base}/account`); return; } status.textContent = 'Password changed. Other sessions have been signed out.'; status.hidden = false; status.setAttribute('tabindex', '-1'); status.focus(); }
     } catch (error) { showError(error); if (error.code === 'RATE_LIMITED' && error.retryAfter > 0) startCountdown(error.retryAfter); }
-    finally { busy(false); if (Date.now() < blockedUntil) updateCountdown(); }
+    finally { busy(false); submit.textContent=submitLabel; if (Date.now() < blockedUntil) updateCountdown(); }
   });
   logout?.addEventListener('click', async () => {
     if (pending) return; errors.hidden = true; busy(true);

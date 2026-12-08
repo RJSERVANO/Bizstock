@@ -1,5 +1,7 @@
 # BizStock documentation index
 
+- [Performance Phase 2 and loading feedback](reviews/2026-12-08-performance-phase2.md)
+
 New documentation follows the purpose-based placement rules in the repository-root [AGENTS.md](../AGENTS.md), for every format. Existing flat documents remain linked here; this operational upgrade does not reorganize them.
 
 | Purpose | Future location |

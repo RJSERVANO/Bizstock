@@ -2,6 +2,10 @@
   'use strict';
   // Independent forms share the server session, so a rotated token invalidates every client's cache.
   let sessionEpoch=0;
+  const initialElement=document.getElementById('initial-page-data');
+  const initial=new Map();
+  const initialKey=path=>{const url=new URL(path,location.origin);url.searchParams.sort();return url.pathname+'?'+url.searchParams;};
+  if(initialElement){try{for(const [path,result] of Object.entries(JSON.parse(initialElement.content.textContent)))initial.set(initialKey(path),result);}catch{/* Normal API reads remain the fallback. */}initialElement.remove();}
   class ApiError extends Error {
     constructor(code, message, status = 0, details = {}, requestId = null) {
       super(message); this.name = 'ApiError'; Object.assign(this, { code, status, details, requestId });
@@ -12,7 +16,7 @@
       if (basePath && !/^\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+$/.test(basePath)) throw new ApiError('CLIENT_ERROR', 'Invalid application base path.');
       this.root = `${basePath}/api/v1`; this.csrf = null; this.csrfPending = null; this.sessionGeneration = 0; this.sessionEpoch=sessionEpoch;
     }
-    clearSession() { this.csrf = null; this.sessionGeneration++; this.sessionEpoch=++sessionEpoch; }
+    clearSession() { initial.clear(); this.csrf = null; this.sessionGeneration++; this.sessionEpoch=++sessionEpoch; }
     async csrfToken() {
       if(this.sessionEpoch!==sessionEpoch){this.csrf=null;this.sessionGeneration++;this.sessionEpoch=sessionEpoch;}
       if (this.csrf) return this.csrf;
@@ -25,6 +29,18 @@
       return this.csrfPending;
     }
     async request(path, { method = 'GET', body, idempotencyKey, signal, format = 'json' } = {}) {
+      const detail={path,method:method.toUpperCase()};
+      if(!['GET','HEAD'].includes(detail.method))initial.clear();
+      if(detail.method==='GET'&&format==='json'&&initial.size&&typeof path==='string'&&path.startsWith('/')&&initial.has(initialKey(path))){
+        const result=initial.get(initialKey(path));initial.delete(initialKey(path));
+        if(signal?.aborted)throw new ApiError('ABORTED','Request cancelled.');
+        return result;
+      }
+      window.dispatchEvent(new CustomEvent('bizstock:request-start',{detail}));
+      try{return await this.perform(path,{method,body,idempotencyKey,signal,format});}
+      finally{window.dispatchEvent(new CustomEvent('bizstock:request-end',{detail}));}
+    }
+    async perform(path, { method = 'GET', body, idempotencyKey, signal, format = 'json' } = {}) {
       method = method.toUpperCase();
       if (!['GET', 'HEAD', 'POST', 'PATCH', 'DELETE'].includes(method) || typeof path !== 'string' || !path.startsWith('/') || path.startsWith('//') || /[\\#\x00-\x20]/.test(path)) throw new ApiError('CLIENT_ERROR', 'Invalid API request.');
       const url = new URL(this.root + path, location.origin);

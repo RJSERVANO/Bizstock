@@ -130,5 +130,27 @@
     input.form?.addEventListener('reset',hide);
   });
   window.BizStockUI = Object.freeze({ announce, openDialog, showMessage });
+  // One shared status covers uploads, exports, dialogs and reads without changing their retry rules.
+  const requestStatus=document.createElement('div'),spinner=document.createElement('span'),requestText=document.createElement('span');
+  requestStatus.className='request-status';requestStatus.hidden=true;requestStatus.setAttribute('role','status');requestStatus.setAttribute('aria-live','polite');spinner.className='loading-indicator';spinner.setAttribute('aria-hidden','true');requestStatus.append(spinner,requestText);document.body.append(requestStatus);
+  const requests=new Set();let navigating=false;
+  const operation=({path,method})=>{
+    if(path.includes('/auth/login'))return 'Signing in...';
+    if(path.includes('/auth/logout'))return 'Signing out...';
+    if(path.includes('format=csv')||path.includes('format=detailed_json'))return 'Preparing download...';
+    if(path.includes('/image')||path.includes('/photo'))return method==='POST'?'Uploading image...':'Loading image...';
+    const resource=path.split('?')[0].split('/')[1],name=({products:'inventory',categories:'categories',suppliers:'suppliers',dashboard:'dashboard',transactions:'stock movements','stock-counts':'physical counts',reports:'report',analytics:'analytics',users:'accounts',account:'account','audit-events':'audit history'})[resource]||'data';
+    return (['GET','HEAD'].includes(method)?'Loading ':method==='DELETE'?'Removing ':'Saving ')+name+'...';
+  };
+  const renderRequest=()=>{const active=[...requests].find(r=>!['GET','HEAD'].includes(r.method))||[...requests].at(-1);requestStatus.hidden=!active&&!navigating;if(active)requestText.textContent=operation(active);};
+  window.addEventListener('bizstock:request-start',event=>{requests.add(event.detail);renderRequest();});
+  window.addEventListener('bizstock:request-end',event=>{requests.delete(event.detail);renderRequest();});
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('a[href]');if(!link||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||link.target||link.hasAttribute('download'))return;
+    const url=new URL(link.href,location.href);if(url.origin!==location.origin||url.pathname===location.pathname&&url.search===location.search)return;
+    navigating=true;requestText.textContent='Loading '+(link.textContent.trim()||'page')+'...';renderRequest();
+  });
+  window.addEventListener('beforeunload',event=>{if(event.defaultPrevented)return;navigating=true;requestText.textContent='Loading page...';renderRequest();});
+  window.addEventListener('pageshow',()=>{navigating=false;renderRequest();});
 })();
 
