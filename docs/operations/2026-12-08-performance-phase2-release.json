@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-08",
+  "branch": "deploy/vercel-school-demo",
+  "runtime_source": "11977cd621e4130755dd17233a3b6e93b297f51b",
+  "production": {
+    "id": "dpl_AMA4E3gmrGkYKNBjKNjVMSvvAUVj",
+    "url": "bizstock-6fpgnvsk2-uspf.vercel.app",
+    "state": "READY"
+  },
+  "public_url": "https://bizstock-liart.vercel.app",
+  "rollback": {
+    "id": "dpl_sK721zNwCqwW8rEiF9obEin18xZk",
+    "url": "bizstock-20u94gblb-uspf.vercel.app"
+  },
+  "candidate": {
+    "id": "dpl_BBwggdaj696Y2xZbf62ghbvduPvR",
+    "source": "11977cd621e4130755dd17233a3b6e93b297f51b",
+    "url": "bizstock-7xpc829oa-uspf.vercel.app"
+  },
+  "all_phase2_release_checks_passed": true,
+  "performance_targets_met": false,
+  "production_smoke_checks": 33,
+  "session_persistence": true,
+  "image_persistence": true,
+  "inventory_persistence": true,
+  "reconciliation_discrepancies": 0,
+  "applied_migrations": 8,
+  "export_exact_16MiB": true,
+  "cost": {
+    "budget_php": 0,
+    "vercel_plan": "hobby",
+    "vercel_status": "active",
+    "vercel_trial": null,
+    "enzonic": "Existing owner-confirmed Enzonic Free; no new resource or paid option",
+    "added_paid_services": 0
+  },
+  "original_local_preservation": {
+    "tables_matched": 12,
+    "protected_files_matched": 6,
+    "stock_reconciles": true
+  },
+  "production_diagnostics": {
+    "scope": "Public production requests after promotion",
+    "deployment": "dpl_AMA4E3gmrGkYKNBjKNjVMSvvAUVj",
+    "profile_events": 0,
+    "connection_events": 0
+  },
+  "source_scope": "Final source adds client-only validation; PHP/config/templates match the fully profiled 3509613 candidate. Final browser checks and public readiness use the final source.",
+  "owner_image_removal_preserved": true,
+  "export_fixture_padding_change": "Owner explicitly authorized 2100-byte synthetic padding trim after version-width growth; all 2100 fixtures rearchived",
+  "stock_fixture_policy": "Two dedicated zero-opening stock benchmark products and one public-smoke product, at most three IN1/OUT1 pairs each, verified-zero archive; original products untouched",
+  "remaining_limitations": [
+    "Requested 1–2s content, 2–3s login, 1s search and 2s CRUD targets remain unmet.",
+    "Normal document navigation retained; initial authorized response consolidation selected instead of an asynchronous shell.",
+    "Cold samples are observations, not percentile distributions or a database-sleep claim.",
+    "Manual assistive-technology/participant acceptance and long-term least-privilege/operational gaps remain as previously documented."
+  ],
+  "public_navigation": {
+    "origin": "https://bizstock-liart.vercel.app",
+    "browser": "installed Chrome",
+    "back": true,
+    "forward": true,
+    "rapid_navigation_final_url_correct": true,
+    "obsolete_navigations_cancelled": 2,
+    "viewer_fields_preserved": true,
+    "no_vercel_bypass_used": true
+  },
+  "account_follow_up": {
+    "samples": [
+      {
+        "before_html_ms": 2891,
+        "after_html_ms": 2337
+      },
+      {
+        "after_html_ms": 2093,
+        "before_html_ms": 2162
+      },
+      {
+        "before_html_ms": 2391,
+        "after_html_ms": 2098
+      },
+      {
+        "after_html_ms": 2250,
+        "before_html_ms": 2223
+      },
+      {
+        "before_html_ms": 2322,
+        "after_html_ms": 2296
+      }
+    ],
+    "scope": "Alternating old preserved production/new public production raw account HTML, same existing Viewer session, n5; no extra login and no business writes. Not full browser readiness.",
+    "before": {
+      "n": 5,
+      "median_ms": 2322,
+      "min_ms": 2162,
+      "max_ms": 2891,
+      "p95_ms": null
+    },
+    "after": {
+      "n": 5,
+      "median_ms": 2250,
+      "min_ms": 2093,
+      "max_ms": 2337,
+      "p95_ms": null
+    }
+  }
+}

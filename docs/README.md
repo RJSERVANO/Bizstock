@@ -1,6 +1,8 @@
 # BizStock documentation index
 
 - [Performance Phase 2 and loading feedback](reviews/2026-12-08-performance-phase2.md)
+- [Phase 2 measurements and regression results](testing/vercel-performance-phase2-results.json)
+- [Phase 2 production execution and rollback record](operations/2026-12-08-performance-phase2-release.json)
 
 New documentation follows the purpose-based placement rules in the repository-root [AGENTS.md](../AGENTS.md), for every format. Existing flat documents remain linked here; this operational upgrade does not reorganize them.
 
