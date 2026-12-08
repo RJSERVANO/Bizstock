@@ -3,7 +3,7 @@
   "scope": "deployment",
   "current_cleanup": {
     "date": "2026-12-08",
-    "status": "verified; commit/push pending",
+    "status": "Cleanup and recorded verification passed; inspect deployment branch refs for current publication state.",
     "new_checks": [
       "composer validate --strict PASS",
       "composer check PASS; original 154 / deployment 170 PHP files at first run; 139 foundation, 14 policy, 64 API assertions",
@@ -25,7 +25,17 @@
     ],
     "active_datadir": ".tools/mariadb/recovered-data-20261208",
     "original_repair_files_unchanged": true,
-    "security": "Actual DPAPI/environment credential matching passed for all 50 unpublished blobs and working-tree paths; credentials never printed."
+    "security": "Actual DPAPI/environment credential matching passed for all 50 unpublished blobs and working-tree paths; credentials never printed.",
+    "recovery_consolidation": {
+      "inactive_raw_copies_removed": 2,
+      "source_files_verified_identical": [
+        119,
+        125
+      ],
+      "offline_packages_retained": true,
+      "active_datadir_unchanged": true,
+      "current_logical_restore": "12 canonical tables match; zero stock drift"
+    }
   },
   "historical": {
     "evidence/2026-11-14-phase345-upgrade.json": {
