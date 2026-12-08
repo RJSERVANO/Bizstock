@@ -35,3 +35,5 @@ Functional source/configuration, migration SQL, fixtures and tool-consumed input
 
 - [Actual Vercel hosted acceptance results](testing/vercel-hosted-results.json).
 - [Final Vercel school release execution record](operations/2026-12-08-vercel-school-release.json).
+- [Vercel performance review](reviews/2026-12-08-vercel-performance.md) and [measured before/after results](testing/vercel-performance-results.json).
+- [Performance release execution record](operations/2026-12-08-vercel-performance-release.json).

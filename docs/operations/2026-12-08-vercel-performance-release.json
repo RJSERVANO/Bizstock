@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-08",
+  "release": {
+    "id": "dpl_sK721zNwCqwW8rEiF9obEin18xZk",
+    "url": "https://bizstock-20u94gblb-uspf.vercel.app",
+    "public_url": "https://bizstock-liart.vercel.app",
+    "git_sha": "0044101421f94dac48e949f739b2617ab98cd54a",
+    "production_diagnostics_enabled": false,
+    "rollback_id": "dpl_8pzLB8C127YytYqfRN1ocRTSWH9c",
+    "rollback_sha": "046d045c6d72fe15fda1552c30fd20456a45a964"
+  },
+  "benchmark": "../testing/vercel-performance-results.json",
+  "review": "../reviews/2026-12-08-vercel-performance.md",
+  "production_smoke_checks": 33,
+  "persistence": {
+    "origin": "https://bizstock-liart.vercel.app",
+    "first_request_started_utc": "2026-12-08T07:43:44.204Z",
+    "first_authenticated_request_ms": 2087,
+    "following_warm_authenticated_request_ms": 2053,
+    "session_survives_redeployment": true,
+    "image_survives_redeployment": true,
+    "inventory_survives_redeployment": true,
+    "forged_forwarding_headers_normalized": true
+  },
+  "production_diagnostic_events": 0,
+  "cloud_reconciliation": {
+    "products_checked": 2120,
+    "discrepancies": []
+  },
+  "original": {
+    "local_database_tables_checksum_match": 12,
+    "administrator_hash_match": true,
+    "local_health_http": 200,
+    "original_branch": "dev",
+    "repair_work_preserved": true,
+    "main_dev_remote_head": "491783fdf4692504e7fabb2d2660cf9c34d4dd74"
+  },
+  "cost": {
+    "vercel_plan": "Hobby",
+    "billing_status": "active",
+    "trial": null,
+    "build_capacity": "basic",
+    "region": "iad1",
+    "enzonic_plan": "Free (owner confirmed)",
+    "storage_quota": "3 GB (owner confirmed)",
+    "paid_services_enabled": false,
+    "agent_incurred_php": 0
+  },
+  "remaining_performance_targets": "Unmet; see measured per-page and operation timings.",
+  "audit_commit": "A subsequent documentation and benchmark-only commit records this execution; the runtime deployment remains the release source above."
+}
