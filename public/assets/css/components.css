@@ -40,6 +40,9 @@
 .request-status[hidden] { display:none; }
 .request-status .loading-indicator { flex:0 0 24px; margin:0; }
 [data-loading] .data-state { min-height:240px; }
+.loading-skeleton { max-width:720px; margin:20px auto 0; display:grid; gap:12px; }
+.loading-skeleton span { display:block; height:12px; border-radius:var(--radius); background:#e8edf2; }
+.loading-skeleton span:last-child { width:65%; }
 .table-scroll { overflow-x: auto; border-radius: var(--radius); padding: 4px; }
 .table-scroll:focus-visible { outline-offset: -3px; }
 .inventory-table td[data-label] { white-space: normal; }

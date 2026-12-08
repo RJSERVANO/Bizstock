@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),assert=require('assert/strict');
 (async()=>{const browserName=process.env.BUSINESS_BROWSER||'chrome',launch=browserName==='brave'?{executablePath:'C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe'}:{channel:browserName};const browser=await chromium.launch(launch);let checks=0;const check=(ok,label)=>{assert(ok,label);checks++};try{
-const page=await browser.newPage({reducedMotion:'no-preference'}),origin=process.env.BUSINESS_ORIGIN||process.env.CLOUD_SMOKE_ORIGIN;
+const origin=process.env.BUSINESS_ORIGIN||process.env.CLOUD_SMOKE_ORIGIN,page=await browser.newPage({reducedMotion:'no-preference',extraHTTPHeaders:origin.includes('bizstock-liart.')||!process.env.VERCEL_AUTOMATION_BYPASS_SECRET?{}:{'x-vercel-protection-bypass':process.env.VERCEL_AUTOMATION_BYPASS_SECRET}});
 await page.goto(origin+'/login');await page.locator('[name=username]').fill(process.env.CLOUD_ADMIN_USERNAME||'test1');await page.locator('[name=password]').fill(process.env.CLOUD_ADMIN_PASSWORD||process.env.BUSINESS_PASSWORD);await page.locator('[type=submit]').click();await page.waitForURL('**/dashboard');await page.waitForLoadState('networkidle');
 for(const path of ['/dashboard','/products','/categories','/suppliers','/history','/reports/inventory','/reports/transactions','/analytics','/users','/audit-events','/stock-counts']){
  const apis=[];const record=r=>{if(r.url().includes('/api/v1/')&&!r.url().includes('/image')&&!r.url().includes('/photo'))apis.push(r.url())};page.on('request',record);
