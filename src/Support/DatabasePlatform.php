@@ -32,14 +32,10 @@ final readonly class DatabasePlatform
 
     public function configure(PDO $pdo): void
     {
-        $pdo->exec("SET time_zone = '+00:00'");
-        $pdo->exec("SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci");
-        $pdo->exec("SET SESSION sql_mode = 'STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'");
-        if ($this->engine === 'mariadb') {
-            // Enforce checks even if a local server was started with them disabled.
-            $pdo->exec('SET SESSION check_constraint_checks = ON');
-        }
-        $pdo->exec('SET SESSION foreign_key_checks = ON');
+        // One SET statement avoids repeated network round trips; all checks below remain.
+        $settings="time_zone = '+00:00', character_set_client = 'utf8mb4', character_set_connection = 'utf8mb4', character_set_results = 'utf8mb4', collation_connection = 'utf8mb4_unicode_ci', sql_mode = 'STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION', foreign_key_checks = ON";
+        if ($this->engine === 'mariadb') { $settings.=', check_constraint_checks = ON'; }
+        $pdo->exec('SET SESSION '.$settings);
         $row = $pdo->query("SELECT @@session.time_zone AS tz, @@session.foreign_key_checks AS fk, @@session.collation_connection AS collation, @@session.sql_mode AS mode")->fetch();
         if ($row['tz'] !== '+00:00' || (int) $row['fk'] !== 1 || $row['collation'] !== self::TEXT_COLLATION
             || !str_contains($row['mode'], 'STRICT_TRANS_TABLES') || !str_contains($row['mode'], 'ONLY_FULL_GROUP_BY')

@@ -12,17 +12,18 @@ const {randomUUID,createHash}=require('node:crypto');
   if(auth){assert.equal(process.env.CLOUD_DEMO_CONFIRMED,base,'Login writes require explicit demo target confirmation');for(const role of ['ADMIN','STAFF','VIEWER']){assert(process.env[`CLOUD_${role}_USERNAME`]&&process.env[`CLOUD_${role}_PASSWORD`],`Missing ${role} demo credentials`);}}
   assert(!writes||auth,'Mutation acceptance requires authenticated demo mode');
   const browser=await chromium.launch({channel:'chrome'});
+  const contextOptions=process.env.VERCEL_AUTOMATION_BYPASS_SECRET?{extraHTTPHeaders:{'x-vercel-protection-bypass':process.env.VERCEL_AUTOMATION_BYPASS_SECRET}}:{};
   const contexts=[];let checks=0;const timing={};
   const equal=(actual,expected,label)=>{assert.equal(actual,expected,label);checks++;};
   try{
-    const context=await browser.newContext();contexts.push(context);const page=await context.newPage();
+    const context=await browser.newContext(contextOptions);contexts.push(context);const page=await context.newPage();
     const started=Date.now();await page.goto(base+'/login');await page.getByLabel(/^Username/).waitFor();timing.firstLoginPageMs=Date.now()-started;
     for(const path of ['/.env','/.git/config','/composer.json','/config/bootstrap.php','/var/uploads/','/var/development-credentials.json','/var/dev-admin-reset-20261114-050137.txt','/.tools/mariadb/admin.ini','/var/backups/','/var/logs/app.log','/bin/recover-admin.php'])equal((await page.request.get(base+path)).status(),404,path);
     equal((await page.request.get(base+'/api/v1/products')).status(),401,'anonymous inventory denied');
     if(!auth){console.log(`PASS: ${checks} anonymous checks; all authenticated/deployment persistence gates remain pending`);return;}
     const actors={};
     for(const role of ['ADMIN','STAFF','VIEWER']){
-      const c=await browser.newContext();contexts.push(c);const p=await c.newPage();await p.goto(base+'/login');
+      const c=await browser.newContext(contextOptions);contexts.push(c);const p=await c.newPage();await p.goto(base+'/login');
       assert.equal(new URL(p.url()).origin,url.origin,'Authorize platform protection before supplying app credentials');
       await p.getByLabel(/^Username/).fill(process.env[`CLOUD_${role}_USERNAME`]);await p.getByLabel(/^Password/).fill(process.env[`CLOUD_${role}_PASSWORD`]);
       const loginAt=Date.now();await p.getByRole('button',{name:'Sign in',exact:true}).click();await p.waitForURL(base+'/dashboard');timing[role.toLowerCase()+'LoginMs']=Date.now()-loginAt;
@@ -42,7 +43,7 @@ const {randomUUID,createHash}=require('node:crypto');
     equal((await viewer.request.get(base+'/api/v1/users')).status(),403,'Viewer users denied');
     equal((await staff.request.get(base+'/api/v1/audit-events')).status(),403,'Staff audit denied');
     equal((await admin.request.post(base+'/api/v1/products',{data:{},headers:{'X-CSRF-Token':'invalid'}})).status(),403,'invalid CSRF denied');
-    const transfer=await browser.newContext();contexts.push(transfer);await transfer.addCookies([actors.ADMIN.cookie]);equal((await transfer.request.get(base+'/api/v1/auth/me')).status(),200,'session persists across browser contexts');
+    const transfer=await browser.newContext(contextOptions);contexts.push(transfer);await transfer.addCookies([actors.ADMIN.cookie]);equal((await transfer.request.get(base+'/api/v1/auth/me')).status(),200,'session persists across browser contexts');
     if(writes){
       const categories=(await(await api(admin,'/categories')).json()).data,suppliers=(await(await api(admin,'/suppliers')).json()).data;assert(categories.length&&suppliers.length,'Representative demo lookups required');
       const key=randomUUID(),body={sku:'CLOUD-'+randomUUID().slice(0,12),product_name:'Preview acceptance sample',category_id:categories[0].category_id,supplier_id:suppliers[0].supplier_id,price:'1.25',minimum_threshold:2,opening_quantity:2};
