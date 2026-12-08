@@ -4,7 +4,7 @@
 <body><main><h1>BizStock UI: before and after</h1><p>Captured from disposable local fixtures. These are demonstration accounts and records, not installed business data. Select a page and a shared capture width; open an image to inspect it at full size.</p>
 <label>Page<select id="page"></select></label><label>Capture width<select id="width"></select></label>
 <div class="pair"><figure><figcaption>Before</figcaption><a id="before-link"><img id="before" alt=""></a></figure><figure><figcaption>After</figcaption><a id="after-link"><img id="after" alt=""></a></figure></div>
-<p><a href="../../visual-review.md">Review, page decisions and limitations</a> · <a href="../../testing/workspace-ui-results.json">Browser and accessibility results</a></p>
+<p><a href="../../reviews/ui-review.md#visual-review">Review, page decisions and limitations</a> · <a href="../../testing/workspace-ui-results.json">Browser and accessibility results</a></p>
 <script>
 const pages=[['analytics','Movement analytics',[360,768,1440]],['stock-counts','Physical stock counts',[360,768,1440]],['help','Help',[360,768,1440]],...['dashboard','products','products-new','products-1-edit','movements','history','categories','suppliers','reports-inventory','reports-transactions','account','users','audit-events','login'].map(p=>[p,p.replaceAll('-',' '),[1440]]),['home','Homepage',[768]]];
 const page=document.getElementById('page'),width=document.getElementById('width');for(const [key,label] of pages)page.add(new Option(label,key));

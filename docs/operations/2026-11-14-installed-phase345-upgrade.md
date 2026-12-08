@@ -2,7 +2,7 @@
 
 **Completed: migrations 005-007 applied; final preservation checks passed with the owner's confirmed sign-in retained; application running at http://127.0.0.1:8080.** The temporary stop and original comparison failure below are retained as execution history, not the final state.
 
-The owner authorized this local upgrade after establishing future documentation-placement rules in the root AGENTS.md. Existing uncommitted implementation work is preserved. The [existing reviewed procedure](../phase345-upgrade.md) remains in place; no broad documentation reorganization is included.
+The owner authorized this local upgrade after establishing future documentation-placement rules in the root AGENTS.md. Existing uncommitted implementation work is preserved. The [existing reviewed procedure](phase345-upgrade.md) remains in place; no broad documentation reorganization is included.
 
 See [sanitized evidence](../evidence/2026-11-14-phase345-upgrade.json). Database dumps, configuration, credentials and raw baselines remain in private untracked storage outside documentation/public. No password change, seed, business fixture against the installation, unrelated repair, deployment or Phase 6 implementation occurred.
 

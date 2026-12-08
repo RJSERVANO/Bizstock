@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 const {AxeBuilder}=require('@axe-core/playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const origin=process.env.BUSINESS_ORIGIN,phase=process.env.UI_PHASE||'after';
-const output=path.resolve(`docs/visual/refinement/${phase}`);fs.mkdirSync(output,{recursive:true});
+const output=path.resolve(`docs/references/refinement/${phase}`);fs.mkdirSync(output,{recursive:true});
 (async()=>{const browser=await chromium.launch({channel:'chrome',headless:true});let checks=0,scans=0;const computed={};try{
  const context=await browser.newContext(),page=await context.newPage();
  await page.goto(`${origin}/login`);

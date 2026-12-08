@@ -123,5 +123,5 @@ try {
     foreach(array_reverse($tables) as $table){ $pdo->exec("DROP TABLE IF EXISTS `{$table}`"); }
     foreach ([$ready ?? null, $result ?? null] as $file) { if ($file !== null && is_file($file)) { unlink($file); } }
 }
-file_put_contents($config->root.'/docs/database-compatibility-results.json',json_encode($report,JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR));
+file_put_contents($config->root.'/docs/testing/database-compatibility-results.json',json_encode($report,JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR));
 echo 'PASS: '.count($checks).' actual '.$factory->platform()->engine.' connection/constraint/transaction assertions. Probe tables cleaned; no application data changed.'.PHP_EOL;

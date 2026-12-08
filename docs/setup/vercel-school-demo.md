@@ -4,7 +4,7 @@
 
 Public URL: **https://bizstock-liart.vercel.app**. Project `bizstock` uses USPF Hobby, remote Container builds in iad1, PHP 8.5.13 and the existing Enzonic Free MySQL database. No local service or tunnel is part of the hosted request path. Normal production aliases are public; Preview/unique deployment URLs retain Vercel protection. This is a temporary synthetic-data school demonstration under the explicit broad-writer exception, not a normal business-production least-privilege approval.
 
-Actual hosted tests and limitations: [performance review](../reviews/2026-12-08-vercel-performance.md), [before/after measurements](../testing/vercel-performance-results.json) and [original hosted acceptance](../testing/vercel-hosted-results.json). Optimized runtime release `0044101421f94dac48e949f739b2617ab98cd54a` is live. Across thirteen public production pages, median readiness improved 41–63%; login POST 7.51 -> 6.29 seconds, inventory search 4.41 -> 2.51 seconds (p95 4.57 -> 2.61). Dashboard 16.37 -> 7.17 seconds and products 20.44 -> 9.00 seconds include complete data/image loading and a 500 ms network-idle observation. Targets remain unmet; allow time for sign-in and page transitions. Full 16 MiB export, role/CSRF/session/image/stock/count/concurrency acceptance and post-promotion persistence passed. Three genuine idle/container-restart samples had median first request 2901 ms and following warm 2151 ms; database sleep remains unconfirmed. Configured PDO duration median 811 ms in 111 distinct Preview samples. Production diagnostics are off. These are measured observations, not an uptime or future performance guarantee.
+Current deployed runtime source: `11977cd621e4130755dd17233a3b6e93b297f51b`; deployment `dpl_AMA4E3gmrGkYKNBjKNjVMSvvAUVj`. The [performance baseline](../performance.md) consolidates both optimization phases, current page/operation and cold/warm measurements, acceptance and remaining limits. [Machine-readable results](../testing/vercel-performance-phase2-results.json) and the [release/rollback record](../operations/2026-12-08-performance-phase2-release.json) retain exact identities. This records the completed release; it is not a fresh provider/account verification.
 
 ### Secure demo access and presentation
 
@@ -34,36 +34,13 @@ vercel.cmd promote <tested-preview-url> --scope uspf --yes
 
 The project ignore command and source allowlist restrict automatic builds to this branch; main/dev remain unchanged. GitHub push is the primary build trigger. Never use force-push or merge into main/dev for this workflow. Pending schema migrations require separate explicit operator execution against this cloud demonstration schema; builds/startup never migrate. Keep Hobby/basic build capacity and the Free database; accept a free-quota pause rather than enabling a paid service. Retire the demonstration and rotate/remove its credentials under owner authorization when finished.
 
-## Full deployment authorization supersedes earlier gates
-
-On 2026-12-08 the owner explicitly authorized routine fixes, commits/pushes on the isolated deployment branch, exactly one USPF Hobby project, environment configuration, Preview deployments/redeployments and final production after hosted acceptance. Earlier separate approval requirements below are historical and no longer block routine actions. main/dev histories and the local installation remain protected. The temporary schema-wide writer exception is explicitly accepted. Cost, destructive actions, manual authentication and significant security/provider incompatibility still require intervention.
-
-The single project `bizstock` (`prj_GE3KVzhKVA929zD0AFdladU9KjGB`) was created under USPF Hobby with Container preset, basic build capacity, iad1 region and default deployment protection. Secrets are configured server-side for Preview/Production; no environment values belong in Git. Deployment status and actual hosted checks are recorded in progress; project creation alone is not a working site.
-
-The remaining sections retain earlier checkpoints and their superseded approval gates for historical context. The live status and full authorization above take precedence.
-
 ## Runtime
 
 `Dockerfile` uses the maintained PHP 8.5 Apache image, the Composer 2.9 image, locked dependencies and checksum-verified Bootstrap assets. Capture actual image digests and PHP patch versions at build approval; do not deploy an outdated cached image. Apache serves only `public/`, preserves `.htaccess` routing, and logs status/duration without request URLs, cookies or credentials. PHP uses stderr, disables displayed errors, output compression/buffering and exception arguments. Startup creates only temporary runtime/CA files; **no migration, seed or account creation runs during build/startup**.
 
-## Remote build and validation (current strategy)
+## Remote builds and validation
 
-No Docker Desktop, WSL 2, Windows restart or local container daemon is required. Retain the root Dockerfile and Container preset. The official Vercel workflow accepts Git pushes, remotely builds the Dockerfile, stores the resulting image in VCR and runs it as a Function. Only local `vercel dev` requires a local Docker engine; it is not part of this workflow. This is verified documentation, not a completed build.
-
-Approval sequence:
-
-1. Complete non-container regression and source/security review in the isolated worktree. Preserve the previous independently verified MySQL/MariaDB results; repeat affected checks when changes justify it.
-2. Provisioning/migration approval was received on 2026-12-08. The owner created the single database; external TLS/capability checks, migrations and demo testing now pass as recorded below. Reuse this resource only. No installed records are uploaded. Additional databases or provider branches remain outside this one-resource approval.
-3. Present the reviewed diff and obtain explicit commit, push, single-project creation and **preview deployment** approval. Preview approval does not authorize production deployment.
-4. Push only the approved deployment branch to the existing GitHub repository, after inspecting deployment triggers. Create one empty Hobby project with Container preset and preview-only demo secrets, then connect the Git repository. CLI `vercel project create` and `vercel git connect --project` are separate operations; do not use bare `vercel`, `vercel deploy` or dashboard Import/Deploy as a shortcut.
-5. Before any operation that can trigger a build, verify the deployment branch will be Preview and production/default branches cannot accidentally deploy. If project creation/linking cannot be configured without an initial Production deployment, stop for specific approval. Do not assume the Import page creates a Preview. Do not change main/dev commits or merge into them.
-6. Trigger the authorized Preview through Git integration (an approved branch push or Git-based redeploy of the exact approved commit). Vercel performs the build; no locally built image/prebuilt deployment is required. Inspect source commit, target, build logs, runtime PHP patch/version/extensions, private-source isolation, and VCR usage against Hobby allowances.
-7. Run complete deployed acceptance. A failed container build is a failed check, not permission to omit testing. Fix the cause in the isolated branch and obtain authorization for any further deployment-triggering push. Never enable paid build capacity or upgrade the plan.
-8. Obtain separate production approval only after all Preview gates pass. Record any production-branch or promotion change explicitly; do not silently deploy production.
-
-Build-time Dockerfile checks now validate Composer, installed platform requirements, all shipped PHP syntax, PHP version and required extensions, and Bootstrap checksums. They require no database or secrets and never run migrations. Actual Apache startup, writable temporary paths, edge headers and streaming must pass on the authorized Preview.
-
-If Vercel remote building proves insufficient, investigate a manually triggered free GitHub-hosted builder in the same repository and its actual free allowance/registry compatibility before proposing it. No workflow, new service or fallback is activated now; local Docker/WSL installation is not a fallback.
+Use the existing GitHub repository and deployment worktree on `deploy/vercel-school-demo`. The remote Dockerfile build requires no Docker Desktop or WSL. Preserve main/dev, the local repair changes, all credentials and existing rollback deployments. The owner has authorized cleanup commits/pushes; documentation/test-only changes are skipped by the existing project build-ignore command. Do not promote a documentation cleanup. Runtime/build changes require actual Preview validation before any authorized production promotion. Builds/startup never migrate or seed.
 
 ## Preview acceptance runner
 
@@ -79,7 +56,7 @@ Additional required gates remain: correction history, physical counts/analytics/
 
 ## Deployment configuration
 
-Use USPF **Hobby** only; account verification confirmed `plan=hobby`. Current published Container runtime is beta on all plans; Vercel pricing includes 10 GB/month Container Registry storage. Do not enable Pro, trials, payment methods or paid extras.
+Use USPF **Hobby** only; account verification confirmed `plan=hobby`. The release evidence records the free configuration and registry use at verification time. Do not enable Pro, trials, payment methods or paid extras.
 
 Explicit Vercel deployment settings:
 
@@ -99,11 +76,11 @@ Explicit Vercel deployment settings:
 
 Vercel must supply `VERCEL=1`. Forwarded HTTPS and client IP headers are interpreted only in explicit Vercel production mode; keep this disabled for direct/local origins. Secure/HttpOnly/SameSite cookies, CSRF, session age/version checks and logout remain enforced. Test actual edge header normalization and spoof rejection on Vercel before release.
 
-## Persistence and provider gate
+## Cloud compatibility and documented exception
 
 ### Successful cloud database preparation, 2026-12-08
 
-The earlier provisioning error is resolved. External PHP 8.5/PDO through the existing PdoFactory verified Oracle MySQL Community Server 8.4.13, exact schema `main`, InnoDB, strict SQL/UTC/foreign keys and native prepared statements. The empty cloud schema received tracked migrations 001-008; checksummed rerun passed and all 14 resulting tables are InnoDB. No other database was created or connected for these cloud tests. The final StockReconciliation reports four products and zero discrepancies.
+The earlier provisioning error is resolved. External PHP 8.5/PDO through the existing PdoFactory verified Oracle MySQL Community Server 8.4.13, exact schema `main`, InnoDB, strict SQL/UTC/foreign keys and native prepared statements. The empty cloud schema received tracked migrations 001-008; checksummed rerun passed and all 14 resulting tables are InnoDB. No other database was created or connected for these cloud tests. The initial preparation checkpoint reconciled four products; latest totals are in the current release record.
 
 The standard Mozilla CA bundle is sufficient. Actual TLS is 1.3 with TLS_AES_128_GCM_SHA256; OpenSSL MySQL STARTTLS verifies the certificate for the real hostname (`*.db.enzonic.com`), rejects a deliberately incorrect hostname with error 62, and the application PdoFactory rejects the incorrect test CA. Verification was never disabled. Vercel must independently pass with the container system CA bundle; the Windows path is not a deployment value.
 
@@ -125,48 +102,8 @@ The supplied login has global USAGE only and ALL PRIVILEGES on `main`, without G
 
 Prepared private handoff files are ignored `var/vercel-preview-environment.xml` and `var/enzonic-demo-accounts.xml`, with Windows-DPAPI encrypted passwords. Only the same Windows account/machine can decrypt them. No Vercel values were uploaded. A scan of 977 Git-visible tracked/nonignored files found no actual cloud/app password matches. Docker context excludes `var`, `.env*`, `.tools`, Git and local dependencies.
 
-#### Diff review and remaining Preview gates
+## Rollback
 
-Controlled idle test: owner closed the SQL Editor/dashboard and all agent test connections were closed for 315 seconds. Configured PdoFactory connection after idle took 3274.74 ms, first application SELECT 394.14 ms and subsequent SELECTs 392.49/389.58/393.03 ms. The next warm fresh connection took 3312.58 ms, first SELECT 405.45 ms and subsequent SELECTs 407.52/407.55/407.57 ms. Factory connection includes TLS and required version/session-policy queries. Server uptime increased 771 to 1091 to 1096 seconds; no restart was observed. Actual provider sleep is not confirmed, so these are post-idle/warm timings, not proof of a cold start. Suspend/resume cannot be established from uptime alone. Actual sleep/wake-up and Vercel page latency remain unverified. No keep-alive traffic was generated.
+Retained rollback: `dpl_sK721zNwCqwW8rEiF9obEin18xZk`, https://bizstock-20u94gblb-uspf.vercel.app. Verify readiness and source before an authorized rollback; promote the verified deployment with `vercel.cmd promote <verified-url> --scope uspf --yes`, then repeat public health, auth/role, persistence and reconciliation checks. Do not roll back database migrations or restore over current data as part of a code rollback. The [release record](../operations/2026-12-08-performance-phase2-release.json) identifies both current and rollback releases.
 
-Reviewed the complete deployment change set, including tracked changes and new Docker/startup/Apache/PHP configuration, migration 008, persistence adapters/repositories, proxy normalization, response streaming and test runners. No additional application implementation change was needed for this database stage. The original source fingerprint matches the earlier baseline; original health is HTTP200 and its three installed products reconcile without discrepancies. Existing dev repair changes remain intact. Prior Composer/local MySQL/MariaDB evidence remains scoped to its runs; new private probes pass syntax checks.
-
-The root Dockerfile plus Container preset remains the remote build strategy: an explicitly authorized Git deployment builds remotely and pushes the image to VCR. No local Docker/WSL, Windows restart or locally running service is required for the eventual hosted site. Container startup/platform dependencies, real edge header normalization/forgery rejection, HTTPS cookies/private paths, full Admin/Staff/Viewer workflows, detailed JSON/CSV including the entire 16,777,216-byte export, Vercel restart/redeployment persistence and actual deployed page performance remain Preview gates. No current preview URL exists. No commit/push/project/deployment action has occurred. Obtain explicit approval before any such action, verify branch-trigger behavior, and preserve main/dev.
-
-### Existing database connection results, 2026-12-08
-
-The owner reports project `bizstock`, MySQL 8.4, United States, Free, 3 GB and total cost PHP 0.00. Reuse only `bizstock-996yrv.db.enzonic.com:3306/main`; do not provision another database or branch. Credentials are held in Windows-DPAPI encrypted, Git-ignored `var/enzonic-demo-credential.xml`; they were successfully decrypted outside the restricted sandbox without printing values. No API token is required for direct database testing. Earlier account-access blockers below are historical.
-
-Downloaded the standard Mozilla CA bundle from `https://curl.se/ca/cacert.pem` using HTTPS verification into ignored `var/enzonic-trusted-ca.pem`. SHA-256: `E356A5219F234DA64B8589947E3A6F1ED9FC0906358C8D354D804BF3C0FF2F12`. The existing PdoFactory was used with this CA and server-certificate verification enabled. TCP connected in 15 ms, but all three PDO attempts failed with SQLSTATE HY000 / native 2013: `database unavailable: the database is still being created; try again in a moment`. Attempt durations were 670.38, 739.96 and 671.27 ms. These are failed-attempt timings, not cold/warm database latency. Standard-CA sufficiency, hostname verification and credentials are not yet proven by a successful connection; no insecure fallback was attempted.
-
-No usable SQL session was reached. VERSION, InnoDB, grants, locks, transactions, quotas/limits, TLS cipher, migrations, demo data, session/image/authentication/inventory/persistence tests and wake-up measurements remain blocked. No existing local records were uploaded. No cloud schema/data writes or additional provisioning occurred. Required owner action: inspect this existing resource in the Enzonic console; if provisioning is stuck, ask Enzonic support to complete or diagnose it without recreating the resource or upgrading the plan. Retry direct verification once ready. This is a provisioning blocker, not established engine incompatibility.
-
-Prepared non-secret Vercel values are `DB_HOST=bizstock-996yrv.db.enzonic.com`, `DB_PORT=3306`, `DB_NAME=main`, `DB_TARGET=mysql84`, with the deployment settings above. Do not assign the supplied principal as runtime until grants are inspected. Runtime/migration separation and final secret values await SQL access. The Container startup uses `/etc/ssl/certs/ca-certificates.crt` by default; Windows trust-bundle availability does not prove remote-container TLS acceptance. No Vercel configuration was uploaded.
-
-### Authorized provisioning attempt, 2026-12-08
-
-Live official [database](https://databases.enzonic.com/) and [plan](https://enzonic.com/cloud/databases) pages advertise MySQL 8.4 LTS, $0 forever, no card/trial, 3 GB per database/10 GB account total, 0.25 vCPU/512 MB, five-minute idle sleep, US hosting and one-day daily-backup retention. These are published terms; the account entitlement and automatic paid-upgrade behavior are not yet verified. Do not select any trial, paid plan, payment method or paid add-on.
-
-No authenticated Enzonic tool is available; plugin discovery returned no Enzonic integration. The public console is a JavaScript application, not an authenticated connection. Enzonic advertises product-scoped REST tokens and `https://panel.enzonic.com/api/cloud/mcp`. Required owner action: sign in/register and make an authenticated connection available through private client configuration. Never put tokens in chat, documentation, Git or command arguments. Leave database creation to the agent to avoid duplicates. No resource-creation request, schema write or seed occurred. This access blocker does not establish provider incompatibility; no alternative service was provisioned.
-
-Cloud version/InnoDB/TLS certificate and hostname verification, credential separation/grants, locks, connection/packet limits, enforced quota, application tests and cold/warm timings are NOT RUN. Existing local results are not cloud evidence. The deployment-variable table remains a secret-free specification; actual values await provisioning. Complete diff review and push/Preview readiness await successful cloud checks. Preserve the full 16,777,216-byte report export gate.
-
-Enzonic advertises a no-card/no-expiring-trial free MySQL 8.4 tier: 3 GB per database (10 GB account total), 0.25 vCPU/512 MB, US region, five-minute idle sleep and one-day backup retention. Its advertised 1,000 pooled connections must **not** be assumed to apply to MySQL; its documentation specifically describes a PostgreSQL pooler. No Enzonic account/resource was created or inspected.
-
-After provisioning approval, verify actual `VERSION()`, version comment, InnoDB, TLS cipher/CA/hostname verification, DDL/runtime grants, `GET_LOCK`/`RELEASE_LOCK`, `max_connections`, `max_user_connections`, `max_allowed_packet`, schema size/quota and wake-up latency. Database images must fit packet and MEDIUMBLOB limits. Run the existing schema/constraint/concurrency suites against disposable authorized data. Stop on incompatibility rather than widening engine guards or dropping features. No costs or upgrades are authorized.
-
-Apply migration `008_cloud_persistence.sql` explicitly only to the verified cloud demonstration database after approval. It adds `web_sessions` and `private_image_objects`, leaving domain tables and prior migration checksums intact. Installed local databases do not need this migration while file drivers remain selected.
-
-The PHP session handler stores hashed, namespace-scoped IDs and uses connection-owned advisory locks on a dedicated PDO connection, independent of stock transaction boundaries. Strict ID validation, expiry/GC, rotation and logout are retained. Provider advisory-lock support is mandatory. Runtime requires SELECT/INSERT/UPDATE/DELETE on session and image-object tables plus existing business grants, without global privileges or migration rights.
-
-Images remain re-encoded WebP bytes with existing authenticated retrieval and stable owner references. Upload writes precede owner transactions; failed owner writes remove the new object, and successful replacement removes the old object, matching the prior file workflow. File drivers remain defaults and existing local uploads are never moved. Object/DB backup must include both new tables. A killed process may leave an unreferenced image object, as with prior file storage; no automatic deletion task is enabled.
-
-## Git and deployment gates
-
-Worktree: `.tools/worktrees/vercel-school-demo`; branch: `deploy/vercel-school-demo`. Keep the original `dev` checkout and uncommitted repair work intact. No merge into `dev`/`main` is authorized.
-
-After non-container regression and cloud-demo readiness, review the complete diff and obtain commit/push/preview approval. Container validation then occurs on the authorized remote Preview. Push only the approved branch to `RJSERVANO/bizstock`. Create exactly one Vercel project with this branch via the authenticated account, then deploy through GitHub integration. Recheck branch-trigger rules before pushes; previews also require deployment approval. Do not search for an existing project: none has been created.
-
-External acceptance must cover full Admin/Staff/Viewer workflows, denial/CSRF, expiry/rotation/revocation, concurrent stock/session writes, images, CSV/detailed JSON including the complete 16 MiB boundary, persistence after restart/redeployment, private-path isolation, HTTPS cookies, first login after idle and timings for dashboard/inventory. Never lower the export limit to fit the platform. Record cold and warm timings; do not manufacture keep-alive traffic. Warm up manually by opening the login page and signing in shortly before presentation. The final independent-hosting test uses an external browser while local processes are irrelevant; do not disrupt existing local services to demonstrate this.
-
-Sources: [Vercel Container runtime](https://vercel.com/docs/functions/runtimes/container), [Vercel pricing](https://vercel.com/pricing), [Enzonic plans](https://enzonic.com/cloud/databases). Published eligibility is not a verified resource reservation or uptime guarantee.
+Earlier provisioning failures and approval checkpoints are preserved in Git baseline `cleanup/before-2026-12-08`, the progress history and machine-readable cloud evidence; they no longer describe open provisioning gates. Schema-writer, provider quota, database sleep, manual acceptance and performance limitations remain open.

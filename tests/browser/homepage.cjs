@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 const {AxeBuilder}=require('@axe-core/playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const H=require('./business-helpers.cjs')();
-const output=path.resolve('docs/visual/homepage/after');fs.mkdirSync(output,{recursive:true});
+const output=path.resolve('docs/references/homepage/after');fs.mkdirSync(output,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true});let scans=0;const measurements=[];
  const axe=async page=>{const r=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();assert.deepEqual(r.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[]);scans++;};
