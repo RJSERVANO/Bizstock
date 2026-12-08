@@ -1,0 +1,14 @@
+.git
+.vercel
+.env
+.env.*
+!.env.example
+.tools
+.codex
+.agents
+var
+vendor
+docs
+tests
+node_modules
+*.log

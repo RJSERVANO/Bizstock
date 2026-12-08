@@ -1,0 +1,352 @@
+{
+    "date": "2026-12-08",
+    "target": {
+        "host": "bizstock-996yrv.db.enzonic.com",
+        "port": 3306,
+        "database": "main"
+    },
+    "status": "CLOUD DATABASE PREPARED; VERCEL PREVIEW ACCEPTANCE PENDING",
+    "cost": {
+        "owner_reported_plan": "Free",
+        "owner_reported_storage_gb": 3,
+        "owner_reported_php": 0,
+        "agent_incurred_php": 0,
+        "billing_console_independently_verified": false
+    },
+    "resource_boundary": "One owner-created database reused; no additional database, branch or service created",
+    "server": {
+        "version": "8.4.13",
+        "comment": "MySQL Community Server - GPL",
+        "max_connections": 78,
+        "max_user_connections": 0,
+        "max_allowed_packet": 67108864,
+        "scope": "Observed server variables; proxy ceilings and enforced storage quota not independently measured"
+    },
+    "tls": {
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_128_GCM_SHA256",
+        "certificate_name": "*.db.enzonic.com",
+        "standard_mozilla_ca_sufficient": true,
+        "valid_hostname": "PASS via OpenSSL MySQL STARTTLS",
+        "invalid_hostname": "REJECTED: error 62 hostname mismatch",
+        "incorrect_ca": "REJECTED by application PdoFactory",
+        "verification_disabled": false
+    },
+    "grants": {
+        "global": "USAGE only",
+        "schema": "ALL PRIVILEGES on main, without GRANT OPTION",
+        "create_user_privilege": false,
+        "console_custom_runtime_permissions": "Owner confirmed console creates SELECT-only users",
+        "temporary_demo_exception": "Existing schema-scoped read/write account used for isolated school demo; not production least privilege"
+    },
+    "initial_successful_factory_connection_ms": 3247.55,
+    "database_and_service_checks": {
+        "checks": [
+            "exact cloud schema",
+            "exact cloud host",
+            "PDO rejects incorrect CA",
+            "eight tracked migrations applied",
+            "migration rerun validates checksums",
+            "three representative service-created products",
+            "stock movement replay has one effect",
+            "oversell refused",
+            "failed stock write rolls back",
+            "Viewer fields projected by service",
+            "real InnoDB write rollback",
+            "session advisory lock excludes competing connection",
+            "session payload persists across connections",
+            "destroyed session invalid",
+            "WebP bytes persist across connections",
+            "image object deletion persists",
+            "all cloud stock reconciles"
+        ],
+        "migrations": {
+            "001_domain.sql": "applied",
+            "002_support.sql": "applied",
+            "003_access_indexes.sql": "applied",
+            "004_private_images.sql": "applied",
+            "005_edit_and_movement_context.sql": "applied",
+            "006_integer_units.sql": "applied",
+            "007_physical_counts.sql": "applied",
+            "008_cloud_persistence.sql": "applied"
+        },
+        "warm_connect_and_select_ms": [
+            3686.19,
+            3855.01,
+            3772.25
+        ],
+        "schema_bytes": 638976
+    },
+    "http_auth_checks": {
+        "checks": [
+            "anonymous cloud-backed inventory denied",
+            "Admin CSRF issuance",
+            "Admin HTTP login with cloud sessions",
+            "Admin login rotates session",
+            "Admin HTTP session authenticated",
+            "Admin cloud products HTTP",
+            "Admin invalid CSRF refused",
+            "Admin logout",
+            "Admin logged-out session cannot replay",
+            "Staff CSRF issuance",
+            "Staff HTTP login with cloud sessions",
+            "Staff login rotates session",
+            "Staff HTTP session authenticated",
+            "Staff cloud products HTTP",
+            "Staff invalid CSRF refused",
+            "Staff logout",
+            "Staff logged-out session cannot replay",
+            "Viewer CSRF issuance",
+            "Viewer HTTP login with cloud sessions",
+            "Viewer login rotates session",
+            "Viewer HTTP session authenticated",
+            "Viewer cloud products HTTP",
+            "Viewer HTTP price withheld",
+            "Viewer report denied",
+            "Viewer invalid CSRF refused",
+            "Viewer logout",
+            "Viewer logged-out session cannot replay"
+        ]
+    },
+    "http_image_restart_checks": {
+        "checks": [
+            "image verification login",
+            "HTTP image upload reencoded into cloud store",
+            "authenticated cloud WebP read",
+            "anonymous cloud image denied",
+            "authenticated session survives application process restart",
+            "private image survives application process restart",
+            "inventory survives application process restart",
+            "image verification logout"
+        ]
+    },
+    "concurrent_stock_out": {
+        "concurrent_stock_out": [
+            "INSUFFICIENT_STOCK",
+            "success"
+        ],
+        "final_quantity": 0,
+        "product_id": 4,
+        "history_retained": true
+    },
+    "final_schema_and_stock": {
+        "tables": [
+            {
+                "TABLE_NAME": "audit_events",
+                "ENGINE": "InnoDB"
+            },
+            {
+                "TABLE_NAME": "categories",
+                "ENGINE": "InnoDB"
+            },
+            {
+                "TABLE_NAME": "operation_requests",
+                "ENGINE": "InnoDB"
+            },
+            {
+                "TABLE_NAME": "private_image_objects",
+                "ENGINE": "InnoDB"
+            },
+            {
+                "TABLE_NAME": "products",
+                "ENGINE": "InnoDB"
+            },
+            {
+                "TABLE_NAME": "rate_limits",
+                "ENGINE": "InnoDB"
+            },
+            {
+                "TABLE_NAME": "schema_migrations",
+                "ENGINE": "InnoDB"
+            },
+            {
+                "TABLE_NAME": "security_locks",
+                "ENGINE": "InnoDB"
+            },
+            {
+                "TABLE_NAME": "stock_count_lines",
+                "ENGINE": "InnoDB"
+            },
+            {
+                "TABLE_NAME": "stock_counts",
+                "ENGINE": "InnoDB"
+            },
+            {
+                "TABLE_NAME": "suppliers",
+                "ENGINE": "InnoDB"
+            },
+            {
+                "TABLE_NAME": "transactions",
+                "ENGINE": "InnoDB"
+            },
+            {
+                "TABLE_NAME": "users",
+                "ENGINE": "InnoDB"
+            },
+            {
+                "TABLE_NAME": "web_sessions",
+                "ENGINE": "InnoDB"
+            }
+        ],
+        "migrations": [
+            {
+                "migration_id": "001_domain.sql",
+                "status": "applied"
+            },
+            {
+                "migration_id": "002_support.sql",
+                "status": "applied"
+            },
+            {
+                "migration_id": "003_access_indexes.sql",
+                "status": "applied"
+            },
+            {
+                "migration_id": "004_private_images.sql",
+                "status": "applied"
+            },
+            {
+                "migration_id": "005_edit_and_movement_context.sql",
+                "status": "applied"
+            },
+            {
+                "migration_id": "006_integer_units.sql",
+                "status": "applied"
+            },
+            {
+                "migration_id": "007_physical_counts.sql",
+                "status": "applied"
+            },
+            {
+                "migration_id": "008_cloud_persistence.sql",
+                "status": "applied"
+            }
+        ],
+        "reconciliation": {
+            "products_checked": 4,
+            "discrepancies": []
+        },
+        "products": [
+            {
+                "sku": "DEMO-PAPER",
+                "quantity": 28
+            },
+            {
+                "sku": "DEMO-PENS",
+                "quantity": 4
+            },
+            {
+                "sku": "DEMO-FOLDERS",
+                "quantity": 0
+            },
+            {
+                "sku": "DEMO-RACE-A4234FF5",
+                "quantity": 0
+            }
+        ],
+        "expired_session_rejected": true
+    },
+    "latency": {
+        "idle_seconds": 315,
+        "last_connection_closed_utc": "2026-12-08T04:09:28+00:00",
+        "before_idle": {
+            "configured_pdo_connection_ms": 3266.46,
+            "first_application_select_ms": 398.75,
+            "select_on_existing_connection_ms": [
+                399.43,
+                400.92,
+                400.82
+            ],
+            "server_uptime_seconds": 771
+        },
+        "after_idle": {
+            "configured_pdo_connection_ms": 3274.74,
+            "first_application_select_ms": 394.14,
+            "select_on_existing_connection_ms": [
+                392.49,
+                389.58,
+                393.03
+            ],
+            "server_uptime_seconds": 1091
+        },
+        "following_warm": {
+            "configured_pdo_connection_ms": 3312.58,
+            "first_application_select_ms": 405.45,
+            "select_on_existing_connection_ms": [
+                407.52,
+                407.55,
+                407.57
+            ],
+            "server_uptime_seconds": 1096
+        },
+        "server_restart_observed": false
+    },
+    "test_scope": "Temporary local application processes used real Enzonic storage; no Vercel deployment or external browser acceptance claimed",
+    "private_configuration": "Git-ignored DPAPI-encrypted var/vercel-preview-environment.xml; no values uploaded",
+    "preservation": {
+        "original_source_fingerprint": "MATCH",
+        "original_health_http": 200,
+        "original_products_checked": 3,
+        "original_stock_discrepancies": 0,
+        "original_database_writes_performed": false
+    },
+    "prior_local_checks": "Previously passed Composer strict validation/check (163 syntax, 139 foundation, 14 policy, 64 API); not needlessly repeated with unchanged implementation",
+    "remaining_gates": [
+        "Commit/push/project/Preview approval",
+        "Remote Container build/startup and system CA acceptance",
+        "Vercel HTTPS/proxy/cookies/private paths",
+        "Complete deployed feature acceptance and full 16777216-byte report export",
+        "Persistence across authorized Vercel redeployment",
+        "Cold/warm deployed page timings",
+        "Normal production least-privilege credentials; temporary exception is demo-only",
+        "Account billing and enforced quota evidence"
+    ],
+    "prior_provisioning_blocker": {
+        "resolved": true,
+        "sqlstate": "HY000",
+        "native_error": 2013,
+        "failed_attempts_ms": [
+            670.38,
+            739.96,
+            671.27
+        ],
+        "message": "Database was still being created; not latency evidence"
+    },
+    "harness_corrections": [
+        "HTTP empty-body encoder corrected from JSON array to object; final 27 HTTP checks passed.",
+        "Incomplete idle helper replaced after owner disconnect to capture connection and first-query timing separately."
+    ],
+    "latest_connectivity_recheck": {
+        "checked_at_utc": "2026-12-08T04:17:43+00:00",
+        "tcp_ms": 20,
+        "configured_pdo_ms": 3265.44,
+        "mysql": "8.4.13",
+        "tls": "TLSv1.3",
+        "certificate_hostname": "PASS",
+        "applied_migrations": 8,
+        "migration_checksums": "PASS",
+        "demo_accounts": [
+            {
+                "username": "demo.admin",
+                "role": "Admin",
+                "is_active": 1
+            },
+            {
+                "username": "demo.staff",
+                "role": "Staff",
+                "is_active": 1
+            },
+            {
+                "username": "demo.viewer",
+                "role": "Viewer",
+                "is_active": 1
+            }
+        ],
+        "reconciliation": {
+            "products_checked": 4,
+            "discrepancies": []
+        },
+        "private_image_objects": 1,
+        "schema_or_demo_writes_performed": false
+    }
+}

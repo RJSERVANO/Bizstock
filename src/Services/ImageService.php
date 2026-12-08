@@ -10,14 +10,15 @@ final readonly class ImageService
 {
     public function __construct(private \PDO $pdo, private Config $config) {}
     public function directory(): string { return $this->config->root.'/var/uploads/'.hash('sha256',$this->config->environment.'|'.$this->config->dbName); }
-    private function path(string $name): string {
-        if(!preg_match('/^[a-f0-9]{32}\.webp$/D',$name)){throw new \RuntimeException('Invalid stored image reference.');}
-        return $this->directory().'/'.$name;
+    private function store(): \BizStock\Support\PrivateImageStore {
+        return $this->config->imageDriver==='database'
+            ? new \BizStock\Support\DatabasePrivateImageStore(new \BizStock\Repositories\PrivateImageRepository($this->pdo))
+            : new \BizStock\Support\LocalPrivateImageStore($this->directory());
     }
     public function read(bool $product,int $id,string $size='full'): string {
         $name=(new ImageRepository($this->pdo))->find($product,$id)['filename']??null;
-        if(!$name || !is_file($this->path($name)) || is_link($this->path($name))){throw new HttpException(404,'IMAGE_NOT_FOUND','No image is available.');}
-        $bytes=@file_get_contents($this->path($name));
+        if (!$name) { throw new HttpException(404,'IMAGE_NOT_FOUND','No image is available.'); }
+        $bytes=$this->store()->read($name);
         if($bytes===false){throw new HttpException(404,'IMAGE_NOT_FOUND','No image is available.');}
         if($size==='full')return $bytes;
         $limit=match($size){'thumbnail'=>96,'card'=>320,default=>throw new HttpException(422,'VALIDATION_ERROR','Choose a valid image size.')};
@@ -41,12 +42,9 @@ final readonly class ImageService
         $output=imagecreatetruecolor(max(1,(int)round($size[0]*$ratio)),max(1,(int)round($size[1]*$ratio)));
         imagealphablending($output,false);imagesavealpha($output,true);
         imagecopyresampled($output,$image,0,0,0,0,imagesx($output),imagesy($output),$size[0],$size[1]);
-        $directory=$this->directory();if(!is_dir($directory)&&!@mkdir($directory,0700,true)&&!is_dir($directory)){throw new \RuntimeException('Image storage unavailable.');}
-        if(is_link($directory)||is_link(dirname($directory))||realpath(dirname($directory))!==realpath($this->config->root.'/var/uploads')){throw new \RuntimeException('Unsafe image storage.');}
         $name=bin2hex(random_bytes(16)).'.webp';
         ob_start();try{if(!imagewebp($output,null,85)){throw new \RuntimeException('Image encoding failed.');}$encoded=ob_get_contents();}finally{ob_end_clean();unset($image,$output);}
-        $handle=fopen($this->path($name),'x+b');
-        try{chmod($this->path($name),0600);if(fwrite($handle,$encoded)!==strlen($encoded)){throw new \RuntimeException('Image storage failed.');}}catch(\Throwable $e){fclose($handle);$this->removeFile($name);throw $e;}fclose($handle);
+        $this->store()->write($name,$encoded);
         return $name;
     }
     public function change(bool $product,int $id,array $actor,?array $file,string $requestId): array {
@@ -65,5 +63,5 @@ final readonly class ImageService
         if($old!==null){$this->removeFile($old);}
         return ['has_image'=>$new!==null];
     }
-    private function removeFile(string $name): void { $path=$this->path($name);if(is_file($path)&&!is_link($path)){unlink($path);} }
+    private function removeFile(string $name): void { $this->store()->delete($name); }
 }

@@ -20,9 +20,15 @@ final class SessionManager
         if ($this->config->environment==='production' && ($_SERVER['HTTPS']??'')!=='on' && ($_SERVER['HTTPS']??'')!=='1') {
             throw new HttpException(403,'HTTPS_REQUIRED','HTTPS is required.');
         }
+        if ($this->config->sessionDriver==='database') {
+            $pdo=(new PdoFactory($this->config))->freshConnection();
+            session_set_save_handler(new DatabaseSessionHandler(new \BizStock\Repositories\SessionRepository($pdo),
+                $this->config->environment.'|'.$this->config->dbName.'|'.$this->config->basePath,$this->config->sessionAbsoluteSeconds),true);
+        } else {
         $directory=$this->config->root.'/var/sessions/'.hash('sha256',$this->config->environment.'|'.$this->config->dbName.'|'.$this->config->basePath);
         if (!is_dir($directory) && !mkdir($directory,0700,true) && !is_dir($directory)) { throw new \RuntimeException('Session storage unavailable.'); }
         session_save_path($directory);
+        }
         ini_set('session.use_strict_mode','1');
         ini_set('session.use_only_cookies','1');
         ini_set('session.use_trans_sid','0');

@@ -125,3 +125,27 @@ Affected movement-review timing defect repaired in the shared business UI: ignor
 ## Local startup verification (2026-11-14)
 
 Started existing recovered MariaDB using C:/xampp/mysql/bin/mysqld.exe --defaults-file=C:/Users/reina/Bizstock/.tools/mariadb/server.ini and selected PHP using .tools/php/php.exe -d display_errors=0 -S 127.0.0.1:8080 -t public bin/router.php. Existing data/configuration/accounts retained. bin/check-database.php PASS: MariaDB 10.4.32, explicit local-only target. bin/reconcile-stock.php PASS: three products, zero discrepancies. Actual HTTP GET /, /login and /api/v1/health: 200 each. Selected PHP + Composer validate --strict PASS; check PASS: 136 syntax files, 139 foundation, 14 policy and 64 API assertions. No account login/reset, migrations, seeds or deployment. MySQL 8.4 and production checks not run; existing release gaps remain open.
+
+## Vercel school-demo gate (2026-12-08)
+
+[Local adapter test evidence](testing/vercel-local-results.json) passes independently on MySQL8.4.13 and local-only MariaDB10.4.32. This closes no production/deployment gap. Docker build/startup is blocked pending the owner's Docker installation. Enzonic account eligibility, real cloud permissions/limits/TLS/wake-up and actual Vercel16MiB export delivery, proxy/cookie behavior, external feature tests, performance and restart/redeployment persistence remain NOT VERIFIED. Resource creation/migrations and final commit/push/deployment require separate approval. Original dev checkout remains intact. See [runbook](setup/vercel-school-demo.md).
+
+## Remote-build strategy update (2026-12-08)
+
+The preceding Docker-installation blocker is superseded. Docker Desktop/WSL2 and Windows restart are not prerequisites. Official Git-triggered Vercel remote image building is documented; an explicitly authorized Preview replaces local container validation. Container build/startup and all remaining deployed gates are still NOT RUN, pending approval. Existing local MySQL/MariaDB test evidence remains scoped to those runs. See [current remote workflow](setup/vercel-school-demo.md).
+
+## Authorized Enzonic access checkpoint (2026-12-08)
+
+The owner has approved exactly one free demonstration database and associated schema/data/tests; the earlier provisioning-approval gate is satisfied. Execution is blocked on account authentication: no authenticated Enzonic tool is available and plugin discovery returned no matching integration. Published free/no-card/no-trial MySQL 8.4 terms were rechecked; account entitlement, automatic paid-upgrade behavior and all actual cloud capabilities/tests/timings remain unverified. No database or alternative service was provisioned. Owner must sign in/register and provide private authenticated access; do not paste secrets in chat. Commit/push/project/Preview/production approvals remain separate. No release gap is closed. See [current runbook](setup/vercel-school-demo.md).
+
+## Existing Enzonic provisioning blocker (2026-12-08)
+
+Owner-created resource and privately supplied credentials supersede the earlier account-access blocker. Real TCP connectivity succeeds, but all three certificate-verifying PDO attempts return HY000/2013: database still being created. No usable SQL session, cloud capabilities, TLS/hostname success, migrations/data or application tests can be claimed. Failed connection timings are not cold/warm latency. No additional resource or paid fallback activated. Inspect the existing resource status; provider intervention may be required if stuck. No release gap closed. See [sanitized actual results](testing/enzonic-connection-results.json).
+
+## Cloud database checks passed; deployed gates remain open (2026-12-08)
+
+Earlier provisioning/account-access blockers are resolved. Actual MySQL8.4.13 external PDO/TLS/hostname/incorrect-CA tests pass; migrations001-008 and all14 InnoDB tables verified. Cloud stock transactions/replay/rollback/concurrency,27 HTTP role/auth/CSRF/logout checks,eight HTTP image/restart checks,session locks/expiry and final stock reconciliation pass. Complete sanitized evidence:[Enzonic results](testing/enzonic-connection-results.json). Runtime read/write credentials cannot be separately restricted through the available login or owner-inspected console; a documented temporary school-demo exception uses the existing schema-wide principal, preserves all application security and does not close production least-privilege requirements. Account-level billing/enforced quotas remain owner-reported, not SQL-verified. Vercel Container/edge/HTTPS/full16MiB export/redeployment/performance/external acceptance and all commit/push/project/deployment approvals remain open. No additional database or paid fallback activated.
+
+Controlled315second idle test completed with no keep-alive queries. Post-idle configured connection3274.74ms,first application SELECT394.14ms,subsequent SELECT389.58-393.03ms; following warm connection3312.58ms. Uptime continued771->1091seconds. Actual provider sleep/cold start is NOT CONFIRMED; no reset was observed,so post-idle success does not close wake-up evidence. Actual Vercel timings remain pending.
+
+External connectivity recheck succeeds using the saved encrypted credentials:TCP20ms,PDO3265.44ms,verifiedTLS1.3/hostname,MySQL8.4.13. Read-only existing-state checks confirm eight migration checksums,three active demo roles,four reconciled products and private image persistence. No reseeding/reapplication needed. This closes no remaining deployed acceptance or production least-privilege gap.

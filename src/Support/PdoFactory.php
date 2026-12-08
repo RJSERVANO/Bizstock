@@ -17,23 +17,36 @@ final class PdoFactory
         if ($this->connection !== null) {
             return $this->connection;
         }
+        return $this->connection = $this->freshConnection();
+    }
+
+    public function freshConnection(): PDO
+    {
+        $options=[PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_STRINGIFY_FETCHES => false,
+            PDO::ATTR_TIMEOUT => $this->config->dbTlsCa!=='' ? 15 : 5];
+        if ($this->config->dbTlsCa!=='') {
+            $options[\Pdo\Mysql::ATTR_SSL_CA]=$this->config->dbTlsCa;
+            $options[\Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT]=true;
+        }
         $pdo = new PDO(
             sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
                 $this->config->dbHost, $this->config->dbPort, $this->config->dbName),
             $this->config->dbUser,
             $this->config->dbPassword,
-            [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                PDO::ATTR_EMULATE_PREPARES => false,
-                PDO::ATTR_STRINGIFY_FETCHES => false,
-                PDO::ATTR_TIMEOUT => 5],
+            $options,
         );
+        if ($this->config->dbTlsCa!=='') {
+            $tls=$pdo->query("SHOW SESSION STATUS LIKE 'Ssl_cipher'")->fetch();
+            if (!$tls || ($tls['Value']??'')==='') { throw new \RuntimeException('Database TLS is required.'); }
+        }
         $server = $pdo->query('SELECT VERSION() AS version, @@version_comment AS comment')->fetch();
         $platform = DatabasePlatform::detect($server['version'], $server['comment'],
             $this->config->dbTarget, $this->config->environment);
         $platform->configure($pdo);
         $this->platform = $platform;
-        return $this->connection = $pdo;
+        return $pdo;
     }
 
     public function platform(): DatabasePlatform

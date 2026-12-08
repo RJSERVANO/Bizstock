@@ -16,6 +16,7 @@ set_error_handler(static function (int $severity, string $message, string $file,
 
 try {
     $config = require dirname(__DIR__) . '/config/bootstrap.php';
+    \BizStock\Support\RequestContext::apply($config);
     $response = (new \BizStock\Http\Application($config))->handle(
         $_SERVER['REQUEST_METHOD'] ?? 'GET', $_SERVER['REQUEST_URI'] ?? '/', $requestId);
 } catch (Throwable $error) {
@@ -38,4 +39,4 @@ header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
 header("Content-Security-Policy: default-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
 header('Referrer-Policy: same-origin');
-$response->send(($_SERVER['REQUEST_METHOD'] ?? '') === 'HEAD');
+$response->send(($_SERVER['REQUEST_METHOD'] ?? '') === 'HEAD', $config?->streamResponses ?? false);

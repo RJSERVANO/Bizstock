@@ -17,6 +17,8 @@ Functional source/configuration, migration SQL, fixtures and tool-consumed input
 
 ## Current operational work
 
+- [Vercel school demonstration setup and approval gates](setup/vercel-school-demo.md), [actual local implementation results](testing/vercel-local-results.json), [actual Enzonic connection results](testing/enzonic-connection-results.json). Cloud schema/demo tests pass with a temporary demo credential exception; Vercel build and deployed acceptance remain pending separate approval.
+
 - [Current UI review and page decisions](visual-review.md#live-workspace-ui-refinement---2026-11-14), [before/after viewer](evidence/workspace-ui/index.html), [verification evidence](evidence/workspace-ui/verification.json) and [browser/accessibility results](testing/workspace-ui-results.json).
 
 - [Sanitized installed upgrade evidence](evidence/2026-11-14-phase345-upgrade.json); upgrade completed and application running after owner-confirmed authentication activity resolved the temporary hold.

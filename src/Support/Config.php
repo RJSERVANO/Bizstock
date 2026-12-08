@@ -25,6 +25,11 @@ final readonly class Config
         public int $sessionAbsoluteSeconds = 28800,
         public string $businessName = 'BizStock',
         public string $contactEmail = '',
+        public string $sessionDriver = 'files',
+        public string $imageDriver = 'files',
+        public string $proxyMode = 'none',
+        public string $dbTlsCa = '',
+        public bool $streamResponses = false,
     ) {}
 
     public static function load(string $root): self
@@ -65,18 +70,18 @@ final readonly class Config
             throw new InvalidArgumentException('Unsupported business currency or timezone.');
         }
         $log = $get('APP_LOG_PATH', 'var/logs/app.log');
-        if (!preg_match('~^(?:[A-Za-z]:[\\/]|/)~', $log)) {
+        if ($log !== 'php://stderr' && !preg_match('~^(?:[A-Za-z]:[\\/]|/)~', $log)) {
             $log = $root . '/' . $log;
         }
         // Resolve the directory to prohibit logs below the web document root.
         $directory = realpath(dirname($log));
         $public = realpath($root . '/public');
-        if ($directory === false || $public === false || !is_writable($directory)) {
+        if ($public === false || ($log !== 'php://stderr' && ($directory === false || !is_writable($directory)))) {
             throw new InvalidArgumentException('Private log directory must exist and be writable; run setup.');
         }
-        $normalized = strtolower(str_replace('\\', '/', $directory));
+        $normalized = strtolower(str_replace('\\', '/', (string)$directory));
         $web = strtolower(str_replace('\\', '/', $public));
-        if ($normalized === $web || str_starts_with($normalized, $web . '/')) {
+        if ($log !== 'php://stderr' && ($normalized === $web || str_starts_with($normalized, $web . '/'))) {
             throw new InvalidArgumentException('Logs must be outside the document root.');
         }
         date_default_timezone_set('UTC');
@@ -94,8 +99,17 @@ final readonly class Config
             || ($contactEmail!=='' && (strlen($contactEmail)>254 || !filter_var($contactEmail,FILTER_VALIDATE_EMAIL)))) {
             throw new InvalidArgumentException('Invalid public business name or contact email.');
         }
+        $sessionDriver=$get('SESSION_DRIVER','files'); $imageDriver=$get('IMAGE_DRIVER','files');
+        $proxyMode=$get('APP_PROXY_MODE','none'); $ca=$get('DB_TLS_CA',''); $stream=$get('APP_STREAM_RESPONSES','0');
+        if (!in_array($sessionDriver,['files','database'],true) || !in_array($imageDriver,['files','database'],true)
+            || !in_array($proxyMode,['none','vercel'],true) || !in_array($stream,['0','1'],true)
+            || ($ca!=='' && (!is_file($ca) || !is_readable($ca)))) { throw new InvalidArgumentException('Invalid deployment adapter configuration.'); }
+        if ($proxyMode==='vercel' && ($get('VERCEL','')!=='1' || $environment!=='production'
+            || $sessionDriver!=='database' || $imageDriver!=='database' || $ca==='')) {
+            throw new InvalidArgumentException('Vercel requires production, durable storage and verified database TLS.');
+        }
         return new self($root, $environment, $base, $currency, $timezone, $host, (int) $port,
-            $name, $get('DB_USER', 'bizstock'), $get('DB_PASSWORD', ''), $log, $target,(int)$idle,(int)$absolute,$businessName,$contactEmail);
+            $name, $get('DB_USER', 'bizstock'), $get('DB_PASSWORD', ''), $log, $target,(int)$idle,(int)$absolute,$businessName,$contactEmail,$sessionDriver,$imageDriver,$proxyMode,$ca,$stream==='1');
     }
 
     public function url(string $path): string
