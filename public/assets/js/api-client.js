@@ -30,6 +30,13 @@
       return this.csrfPending;
     }
     async request(path, { method = 'GET', body, idempotencyKey, signal, format = 'json' } = {}) {
+      method = method.toUpperCase();
+      if (!['GET', 'HEAD', 'POST', 'PATCH', 'DELETE'].includes(method) || typeof path !== 'string' || !path.startsWith('/') || path.startsWith('//') || /[\\#\x00-\x20]/.test(path)) throw new ApiError('CLIENT_ERROR', 'Invalid API request.');
+      const url = new URL(this.root + path, location.origin);
+      if (url.origin !== location.origin || !url.pathname.startsWith(this.root + '/')) throw new ApiError('CLIENT_ERROR', 'Invalid API request path.');
+      if (!['json', 'csv'].includes(format) || (format === 'csv' && method !== 'GET')) throw new ApiError('CLIENT_ERROR', 'Invalid response format.');
+      if (['GET', 'HEAD'].includes(method) && body !== undefined) throw new ApiError('CLIENT_ERROR', 'Read requests cannot carry a body.');
+      if (idempotencyKey !== undefined && !/^[A-Za-z0-9._:-]{1,128}$/.test(idempotencyKey)) throw new ApiError('CLIENT_ERROR', 'Invalid operation key.');
       const detail={path,method:method.toUpperCase()};
       if(!['GET','HEAD'].includes(detail.method))initial.clear();
       if(detail.method==='GET'&&format==='json'&&initial.size&&typeof path==='string'&&path.startsWith('/')&&initial.has(initialKey(path))){
@@ -38,17 +45,10 @@
         return result;
       }
       window.dispatchEvent(new CustomEvent('bizstock:request-start',{detail}));
-      try{return await this.perform(path,{method,body,idempotencyKey,signal,format});}
+      try{return await this.perform(url,{method,body,idempotencyKey,signal,format});}
       finally{window.dispatchEvent(new CustomEvent('bizstock:request-end',{detail}));}
     }
-    async perform(path, { method = 'GET', body, idempotencyKey, signal, format = 'json' } = {}) {
-      method = method.toUpperCase();
-      if (!['GET', 'HEAD', 'POST', 'PATCH', 'DELETE'].includes(method) || typeof path !== 'string' || !path.startsWith('/') || path.startsWith('//') || /[\\#\x00-\x20]/.test(path)) throw new ApiError('CLIENT_ERROR', 'Invalid API request.');
-      const url = new URL(this.root + path, location.origin);
-      if (url.origin !== location.origin || !url.pathname.startsWith(this.root + '/')) throw new ApiError('CLIENT_ERROR', 'Invalid API request path.');
-      if (!['json', 'csv'].includes(format) || (format === 'csv' && method !== 'GET')) throw new ApiError('CLIENT_ERROR', 'Invalid response format.');
-      if (['GET', 'HEAD'].includes(method) && body !== undefined) throw new ApiError('CLIENT_ERROR', 'Read requests cannot carry a body.');
-      if (idempotencyKey !== undefined && !/^[A-Za-z0-9._:-]{1,128}$/.test(idempotencyKey)) throw new ApiError('CLIENT_ERROR', 'Invalid operation key.');
+    async perform(url, { method = 'GET', body, idempotencyKey, signal, format = 'json' } = {}) {
       const headers = { Accept: format === 'csv' ? 'text/csv' : 'application/json' };
       if (idempotencyKey !== undefined) headers['Idempotency-Key'] = idempotencyKey;
       if (!['GET', 'HEAD'].includes(method)) headers['X-CSRF-Token'] = await this.csrfToken();

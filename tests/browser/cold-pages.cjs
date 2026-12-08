@@ -1,0 +1,11 @@
+const {chromium,request}=require('playwright'),fs=require('fs');
+const origin=process.env.CLOUD_SMOKE_ORIGIN,output=process.env.PERF_COLD_OUTPUT;
+if(!output||process.env.CLOUD_DEMO_CONFIRMED!==origin||process.env.CLOUD_SMOKE_AUTH!=='1')throw Error('Explicit approved cold-page test required');
+(async()=>{const headers=origin.includes('bizstock-liart.')?{}:{'x-vercel-protection-bypass':process.env.VERCEL_AUTOMATION_BYPASS_SECRET},api=await request.newContext({baseURL:origin,extraHTTPHeaders:headers,timeout:90000});let browser;try{
+let r=await api.get('/api/v1/auth/csrf'),t=(await r.json()).data.csrf_token;r=await api.post('/api/v1/auth/login',{headers:{'X-CSRF-Token':t},data:{username:process.env.CLOUD_ADMIN_USERNAME,password:process.env.CLOUD_ADMIN_PASSWORD}});if(r.status()!==200)throw Error('Cold-page login '+r.status());browser=await chromium.launch({channel:'chrome'});const context=await browser.newContext({storageState:await api.storageState(),extraHTTPHeaders:headers}),page=await context.newPage(),samples=[];
+for(const path of ['/dashboard','/products','/categories','/suppliers','/movements','/history','/stock-counts','/reports/inventory','/reports/transactions','/analytics','/users','/audit-events','/account']){
+ await new Promise(resolve=>setTimeout(resolve,45000));const sample={path,idle_seconds:45,first_started_utc:new Date().toISOString()};
+ for(const mode of ['post_idle','warm']){const start=Date.now();r=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:90000});if(r.status()!==200)throw Error(path+' HTTP '+r.status());await page.waitForLoadState('networkidle',{timeout:90000});sample[mode]={complete_ms:Date.now()-start,...await page.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0];return{html_response_ms:n.responseEnd}})};}
+ samples.push(sample);console.log(JSON.stringify(sample));fs.writeFileSync(output,JSON.stringify({origin,samples,notes:'One observed post-45s-idle/warm pair per page, Chrome. Complete includes 500ms idle and resource waterfall. Not a cold percentile distribution; confirm container restart separately in Apache startup logs. No requests sent during each idle interval.'},null,2));
+}
+}finally{await browser?.close();await api.dispose()}})().catch(e=>{console.error(e.message);process.exitCode=1});
