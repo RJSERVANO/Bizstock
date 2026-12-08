@@ -1,6 +1,6 @@
 const prepareMovementReason=async page=>{if(await page.locator('[data-ordinary-context]').isVisible()&&await page.locator('[name=reason_code]').isEnabled())await page.locator('[name=reason_code]').selectOption((await page.getByLabel(/^Movement type/).inputValue())==='IN'?'other_receipt':'other_release');};
 const {chromium}=require('playwright'),H=require('./business-helpers.cjs')(),fs=require('node:fs'),path=require('node:path');
-const out=path.resolve('docs/references/refinement/after');
+const out=path.resolve('var/test-output/refinement/after');
 (async()=>{const browser=await chromium.launch({channel:'chrome',headless:true});try{const context=await browser.newContext(),page=await context.newPage();await H.login(page);
  const capture=async name=>{for(const width of [360,768,1440]){await page.setViewportSize({width,height:1000});H.check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${name} viewport`);await H.axe(page);await page.screenshot({path:path.join(out,`${name}-${width}.png`),fullPage:true});}};
  await page.goto(`${H.origin}/dashboard`);await page.locator('[data-empty]').waitFor({state:'visible'});await capture('dashboard-empty');

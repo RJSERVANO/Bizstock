@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 const { AxeBuilder } = require('@axe-core/playwright');
 const assert = require('assert/strict');
 const fs = require('node:fs'), path = require('node:path');
-const screenshots=path.resolve('docs/references/refinement/after');fs.mkdirSync(screenshots,{recursive:true});
+const screenshots=path.resolve('var/test-output/refinement/after');fs.mkdirSync(screenshots,{recursive:true});
 (async () => {
   const origin = process.env.STAGE6_ORIGIN;
   if (!origin || !process.env.STAGE6_PASSWORD) throw new Error('Private disposable integration fixture required.');

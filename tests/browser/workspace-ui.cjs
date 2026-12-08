@@ -1,5 +1,5 @@
 const fs=require('fs'),{chromium}=require('playwright'),H=require('./business-helpers.cjs')();
-const phase=process.env.UI_REVIEW_PHASE||'after',dir=`docs/evidence/workspace-ui/${phase}`;
+const phase=process.env.UI_REVIEW_PHASE||'after',dir=`var/test-output/workspace-ui/${phase}`;
 (async()=>{fs.mkdirSync(dir,{recursive:true});const b=await chromium.launch({channel:'chrome',headless:true}),ctx=await b.newContext(),p=await ctx.newPage();
 try{await H.login(p);const pages=['dashboard','products','products/new','products/1/edit','movements','history','categories','suppliers','reports/inventory','reports/transactions','account','users','audit-events','analytics','stock-counts','help'];
  const reviews=[];

@@ -7,7 +7,7 @@ const path = require('node:path');
 const net = require('node:net');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '../..');
-const output = path.join(root, 'docs/references/stage3');
+const output = path.join(root, 'var/test-output/stage3');
 fs.mkdirSync(output, { recursive: true });
 const php = process.env.BIZSTOCK_PHP || path.join(root, '.tools/php/php.exe');
 const portSocket = net.createServer();
@@ -159,5 +159,5 @@ const overflow = page => page.evaluate(() => document.documentElement.scrollWidt
   check(await page.evaluate(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches), 'reduced motion preference');
   check(jsErrors.length === 0, 'no page errors across review');
   fs.writeFileSync(path.join(output, 'results.json'), JSON.stringify({ checks, browser: browser.version(), base, screenshots: fs.readdirSync(output).filter(n=>n.endsWith('.png')).length, ratios, results }, null, 2));
-  console.log(`PASS: ${checks} browser assertions; ${results.length} axe screen/state/viewport scans; screenshots in docs/references/stage3; browser ${browser.version()}`);
+  console.log(`PASS: ${checks} browser assertions; ${results.length} axe screen/state/viewport scans; screenshots in var/test-output/stage3; browser ${browser.version()}`);
 })().catch(error => { fs.writeFileSync(path.join(output,'failure.json'), JSON.stringify({ message: error.message, results },null,2)); console.error(error); process.exitCode=1; }).finally(async () => { if(browser) await browser.close(); if(server) server.kill(); });

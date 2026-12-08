@@ -172,5 +172,5 @@ try{
     // Only names created in this invocation; never drop the configured database or existing data.
     foreach(array_reverse($databases) as $database){if(!preg_match('/^bizstock_stage4_[a-f0-9]{12}$/D',$database)){throw new RuntimeException('Unsafe disposable database name.');}$admin->exec("DROP DATABASE `{$database}`");}
 }
-file_put_contents($config->root.'/docs/testing/stage4-results.json',json_encode($report,JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR));
+file_put_contents($config->root.'/var/stage4-results.json',json_encode($report,JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR));
 echo 'PASS: '.count($checks).' Stage 4 assertions on '.$config->dbTarget.'; disposable databases removed. MySQL evidence remains independent.'.PHP_EOL;
