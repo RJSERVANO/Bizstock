@@ -142,7 +142,7 @@
     const resource=path.split('?')[0].split('/')[1],name=({products:'inventory',categories:'categories',suppliers:'suppliers',dashboard:'dashboard',transactions:'stock movements','stock-counts':'physical counts',reports:'report',analytics:'analytics',users:'accounts',account:'account','audit-events':'audit history'})[resource]||'data';
     return (['GET','HEAD'].includes(method)?'Loading ':method==='DELETE'?'Removing ':'Saving ')+name+'...';
   };
-  const renderRequest=()=>{const active=[...requests].find(r=>!['GET','HEAD'].includes(r.method))||[...requests].at(-1);requestStatus.hidden=!active&&!navigating;if(active)requestText.textContent=operation(active);};
+  const renderRequest=()=>{const active=[...requests].find(r=>!['GET','HEAD'].includes(r.method))||[...requests].at(-1),dialog=document.querySelector('dialog[open]'),host=dialog||document.body;if(requestStatus.parentNode!==host)host.append(requestStatus);requestStatus.classList.toggle('request-status--dialog',!!dialog);requestStatus.hidden=!active&&!navigating;if(active)requestText.textContent=operation(active);};
   window.addEventListener('bizstock:request-start',event=>{requests.add(event.detail);renderRequest();});
   window.addEventListener('bizstock:request-end',event=>{requests.delete(event.detail);renderRequest();});
   document.addEventListener('click',event=>{

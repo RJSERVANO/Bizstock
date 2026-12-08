@@ -38,6 +38,7 @@
 .bs-button[aria-busy="true"]::before { display:inline-block; flex:0 0 16px; }
 .request-status { position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:3000; display:flex; align-items:center; gap:12px; max-width:90vw; padding:12px 20px; background:var(--surface,#fff); color:var(--text); border:1px solid var(--border); border-radius:var(--radius); box-shadow:0 4px 20px #0002; }
 .request-status[hidden] { display:none; }
+.request-status--dialog { position:static; transform:none; margin:16px 0 0; box-shadow:none; }
 .request-status .loading-indicator { flex:0 0 24px; margin:0; }
 [data-loading] .data-state { min-height:240px; }
 .loading-skeleton { max-width:720px; margin:20px auto 0; display:grid; gap:12px; }
