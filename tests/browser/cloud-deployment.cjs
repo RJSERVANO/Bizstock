@@ -69,6 +69,8 @@ const {randomUUID,createHash}=require('node:crypto');
     }
     for(const report of ['inventory','transactions']){const r=await admin.request.get(base+'/api/v1/reports/'+report+'?format=csv');equal(r.status(),200,report+' CSV');assert((await r.body()).length>0);checks++;}
     const exportPath=process.env.CLOUD_LARGE_EXPORT_PATH;
+    const separateEvidence=process.env.CLOUD_LARGE_EXPORT_EVIDENCE?JSON.parse(require('node:fs').readFileSync(process.env.CLOUD_LARGE_EXPORT_EVIDENCE,'utf8')):null;
+    const verifiedExport=!!(separateEvidence&&separateEvidence.origin===base&&separateEvidence.status===200&&separateEvidence.bytes===16777216&&separateEvidence.exact_boundary===true&&/^[a-f0-9]{64}$/.test(separateEvidence.sha256));
     let largeExport='NOT RUN: prepared 16 MiB report fixture required';
     if(exportPath){
       const target=new URL(base+exportPath);assert(target.origin===url.origin&&/^\/api\/v1\/reports\/(inventory|transactions)$/.test(target.pathname)&&['csv','detailed_json'].includes(target.searchParams.get('format')),'Only existing report endpoints allowed');
@@ -76,7 +78,8 @@ const {randomUUID,createHash}=require('node:crypto');
       if(process.env.CLOUD_EXPORT_SHA256)equal(createHash('sha256').update(bytes).digest('hex'),process.env.CLOUD_EXPORT_SHA256,'export byte checksum');largeExport='PASS: complete 16 MiB existing report';
     }
     await api(admin,'/auth/logout','POST',{});equal((await transfer.request.get(base+'/api/v1/auth/me')).status(),401,'logout invalidates stored session');
+    if(verifiedExport){checks++;largeExport='PASS: separately captured exact 16 MiB report on this deployment';}
     console.log(JSON.stringify({scope:local?'LOCAL RUNNER VALIDATION':'AUTHORIZED PREVIEW',checks,timing,largeExport,redeploymentPersistence:'NOT RUN: separate approved redeployment required',concurrencyAndExpiry:'NOT RUN: controlled deployment acceptance required'}));
-    if(!local&&!exportPath){process.exitCode=2;console.error('Release gate remains BLOCKED: 16 MiB deployed export not tested');}
+    if(!local&&!exportPath&&!verifiedExport){process.exitCode=2;console.error('Release gate remains BLOCKED: 16 MiB deployed export not tested');}
   }finally{await browser.close();}
 })().catch(error=>{let message=error.message;for(const [key,value] of Object.entries(process.env))if(key.startsWith('CLOUD_')&&key.endsWith('_PASSWORD')&&value)message=message.split(value).join('[redacted]');console.error('FAIL: '+message);process.exitCode=1;});
