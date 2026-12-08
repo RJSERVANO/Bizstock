@@ -31,13 +31,16 @@ final class PdoFactory
             $options[\Pdo\Mysql::ATTR_SSL_CA]=$this->config->dbTlsCa;
             $options[\Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT]=true;
         }
-        $pdo = new PDO(
+        if ($this->config->perfTrace) { $options[PDO::ATTR_STATEMENT_CLASS]=[ProfiledStatement::class,[]]; }
+        $class=$this->config->perfTrace?ProfiledPdo::class:PDO::class;
+        $pdo = new $class(
             sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
                 $this->config->dbHost, $this->config->dbPort, $this->config->dbName),
             $this->config->dbUser,
             $this->config->dbPassword,
             $options,
         );
+        RequestProfile::connection((hrtime(true)-$started)/1e6);
         if ($this->config->dbTlsCa!=='') {
             $tls=$pdo->query("SHOW SESSION STATUS LIKE 'Ssl_cipher'")->fetch();
             if (!$tls || ($tls['Value']??'')==='') { throw new \RuntimeException('Database TLS is required.'); }

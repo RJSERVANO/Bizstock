@@ -16,6 +16,7 @@ set_error_handler(static function (int $severity, string $message, string $file,
 
 try {
     $config = require dirname(__DIR__) . '/config/bootstrap.php';
+    \BizStock\Support\RequestProfile::start($config->perfTrace);
     \BizStock\Support\RequestContext::apply($config);
     $response = (new \BizStock\Http\Application($config))->handle(
         $_SERVER['REQUEST_METHOD'] ?? 'GET', $_SERVER['REQUEST_URI'] ?? '/', $requestId);
@@ -34,6 +35,7 @@ try {
     }
 }
 if (session_status()===PHP_SESSION_ACTIVE) { session_write_close(); }
+\BizStock\Support\RequestProfile::emit();
 header('X-Request-ID: ' . $requestId);
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');

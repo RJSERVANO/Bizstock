@@ -31,7 +31,9 @@ final readonly class AuthService
         (new LoginRateLimiter($pdo))->consume($username,(string)($_SERVER['REMOTE_ADDR']??'unknown'));
         $repository=new AuthRepository($pdo);
         $user=$repository->byUsername($username);
+        $verifyStarted=hrtime(true);
         $valid=password_verify($password,$user['password_hash']??self::DUMMY_HASH);
+        \BizStock\Support\RequestProfile::record('auth.password_verify',(hrtime(true)-$verifyStarted)/1e6);
         if (!$valid || !$user || !(bool)$user['is_active']) { throw new HttpException(401,'INVALID_CREDENTIALS','Invalid username or password.'); }
         // Lock and recheck to avoid issuing a session from a concurrent reset/deactivation.
         $pdo->beginTransaction();
