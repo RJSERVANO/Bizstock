@@ -1,7 +1,14 @@
 {
   "date": "2026-12-10",
   "scope": "deployment",
-  "latest_run": "supabase_production",
+  "latest_run": "password_autofill",
+  "password_autofill": {
+    "date": "2026-12-10",
+    "browsers": ["Chrome", "Brave"],
+    "method": "Rendered the application templates with synthetic values and forced the Chromium autofill pseudo-state. Compared normal and autofilled colors, sampled masked glyph pixels, and checked native masking, Show/Hide, value preservation and autocomplete hints.",
+    "fields_passed_per_browser": {"login": 1, "initial_password_change": 3, "account_settings": 3},
+    "limit": "Did not exercise password-vault suggestion selection."
+  },
   "supabase_production": {
     "date": "2026-12-10",
     "runtime_commit": "586e2a1720d6dd839f913a14084f93532f8ab1da",

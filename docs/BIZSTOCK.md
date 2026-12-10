@@ -2,6 +2,8 @@
 
 Current authoritative documentation. Updated 2026-12-10. Deployment worktree.
 
+Password fields use the shared text and surface colors during Chromium autofill. The native password input handles masking and the shared Show/Hide button switches its type. Chrome and Brave verification covered login, initial password change and account settings.
+
 ## Supabase production release, 2026-12-10
 
 Production serves commit 586e2a1 in Vercel Singapore (sin1) and uses the Supabase Singapore PostgreSQL 17 Session Pooler on port 5432. PHP verifies the hostname and certificate chain against the packaged public CA, then checks upstream SSL, role, schema, UTC and server version. Session-level advisory locks require backend affinity. Preview and production use separate restricted login roles and private schemas. Secrets and backups remain outside the container. Runtime credentials have append-only access to movements and audit events. The existing local MySQL and MariaDB workflows remain available.
