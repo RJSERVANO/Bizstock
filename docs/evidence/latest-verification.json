@@ -1,7 +1,224 @@
 {
   "date": "2026-12-10",
   "scope": "deployment",
-  "latest_run": "workspace_performance",
+  "latest_run": "supabase_production",
+  "supabase_production": {
+    "date": "2026-12-10",
+    "runtime_commit": "586e2a1720d6dd839f913a14084f93532f8ab1da",
+    "production_id": "dpl_14QsA5XXpox7kSWnisTdLJmZ46LW",
+    "production_url": "https://bizstock-liart.vercel.app",
+    "acceptance_preview_id": "dpl_D9Ziy9EjK3MjidTZbkezZwXA12RN",
+    "benchmark_preview_commit": "035a4d7",
+    "regions": {
+      "vercel": "sin1",
+      "supabase": "ap-southeast-1"
+    },
+    "hosting": "Vercel Hobby and Supabase Free; no paid resources activated",
+    "connection": {
+      "engine": "PostgreSQL 17",
+      "pool": "Session",
+      "port": 5432,
+      "sslmode": "verify-full",
+      "live_pool_upstream_ssl": true,
+      "upstream_protocol_observed": "TLSv1.3",
+      "certificate_sha256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7",
+      "workstation_ms": {
+        "session_connect": 473,
+        "session_metadata": 152,
+        "transaction_connect": 322,
+        "transaction_metadata": 150
+      },
+      "hosted_database_rtt_ms": null,
+      "database_bytes_observed": 16635571
+    },
+    "migration": {
+      "tables": 14,
+      "rows": 2500,
+      "private_images": 7,
+      "stock_discrepancies": 0,
+      "source_fence": "MySQL database read-only before final import; retained after traffic switch",
+      "reconciliation": "All-column row digests, enforced foreign keys, sequence high-water marks, inventory ledger totals.",
+      "mysql_backup_bytes": 16981779,
+      "mysql_backup_sha256": "e5b74e705794df7f36ecf40de95ac704d984257c91f5ba8943d3170fd5fb2203",
+      "restored_source_verified": true,
+      "reverse_rehearsal": {
+        "source": "Candidate after role browser tests",
+        "tables": 14,
+        "rows": 2522,
+        "restored_row_digests_verified": true,
+        "stock_discrepancies": 0
+      },
+      "rollback_deployment": "dpl_C4tiQnWmshADGXqpEyZB3YxJigWw"
+    },
+    "checks": {
+      "composer_validate_strict": true,
+      "composer_check": true,
+      "local_engines": [
+        "MySQL 8.4",
+        "MariaDB 10.4"
+      ],
+      "per_local_engine": {
+        "dashboard_browser": 16,
+        "dashboard_database": 13,
+        "initial_data_browser": 76,
+        "initial_data_integration": 58
+      },
+      "isolated_postgres": {
+        "duplicate_concurrent_submissions": 2,
+        "committed_movements": 1,
+        "client_completion_ms": [
+          1358,
+          1553
+        ],
+        "reversal_reconciled": true
+      },
+      "hosted": [
+        "Authentication and usable dashboard for three roles",
+        "Viewer restricted report returns 403",
+        "Authorized private WebP and anonymous 401",
+        "Rapid navigation and Back/Forward",
+        "Direct reload, search and logout invalidation"
+      ]
+    },
+    "production_samples_ms": [
+      {
+        "role": "Admin",
+        "round": 0,
+        "home_ms": 275,
+        "sign_in_ms": 263,
+        "login_dashboard_ms": 950,
+        "login_with_activity_ms": 963,
+        "products_ms": 223,
+        "report_ms": 326,
+        "dashboard_ms": 212,
+        "repeat_products_ms": 211,
+        "search_ms": 279,
+        "persistent": true
+      },
+      {
+        "role": "Staff",
+        "round": 0,
+        "home_ms": 196,
+        "sign_in_ms": 221,
+        "login_dashboard_ms": 754,
+        "login_with_activity_ms": 765,
+        "products_ms": 311,
+        "report_ms": 317,
+        "dashboard_ms": 215,
+        "repeat_products_ms": 212,
+        "search_ms": 225,
+        "persistent": true
+      },
+      {
+        "role": "Viewer",
+        "round": 0,
+        "home_ms": 219,
+        "sign_in_ms": 199,
+        "login_dashboard_ms": 831,
+        "login_with_activity_ms": 831,
+        "products_ms": 224,
+        "dashboard_ms": 219,
+        "repeat_products_ms": 216,
+        "search_ms": 237,
+        "persistent": true
+      },
+      {
+        "role": "Admin",
+        "round": 1,
+        "home_ms": 211,
+        "sign_in_ms": 202,
+        "login_dashboard_ms": 718,
+        "login_with_activity_ms": 730,
+        "products_ms": 326,
+        "report_ms": 219,
+        "dashboard_ms": 215,
+        "repeat_products_ms": 220,
+        "search_ms": 247,
+        "persistent": true
+      },
+      {
+        "role": "Staff",
+        "round": 1,
+        "home_ms": 208,
+        "sign_in_ms": 225,
+        "login_dashboard_ms": 749,
+        "login_with_activity_ms": 760,
+        "products_ms": 321,
+        "report_ms": 229,
+        "dashboard_ms": 215,
+        "repeat_products_ms": 219,
+        "search_ms": 225,
+        "persistent": true
+      },
+      {
+        "role": "Viewer",
+        "round": 1,
+        "home_ms": 228,
+        "sign_in_ms": 181,
+        "login_dashboard_ms": 726,
+        "login_with_activity_ms": 726,
+        "products_ms": 215,
+        "dashboard_ms": 207,
+        "repeat_products_ms": 217,
+        "search_ms": 219,
+        "persistent": true
+      },
+      {
+        "role": "Admin",
+        "round": 2,
+        "home_ms": 216,
+        "sign_in_ms": 211,
+        "login_dashboard_ms": 741,
+        "login_with_activity_ms": 754,
+        "products_ms": 214,
+        "report_ms": 333,
+        "dashboard_ms": 216,
+        "repeat_products_ms": 215,
+        "search_ms": 210,
+        "persistent": true
+      },
+      {
+        "role": "Staff",
+        "round": 2,
+        "home_ms": 221,
+        "sign_in_ms": 219,
+        "login_dashboard_ms": 737,
+        "login_with_activity_ms": 748,
+        "products_ms": 329,
+        "report_ms": 331,
+        "dashboard_ms": 209,
+        "repeat_products_ms": 221,
+        "search_ms": 236,
+        "persistent": true
+      },
+      {
+        "role": "Viewer",
+        "round": 2,
+        "home_ms": 2163,
+        "sign_in_ms": 219,
+        "login_dashboard_ms": 708,
+        "login_with_activity_ms": 708,
+        "products_ms": 209,
+        "dashboard_ms": 225,
+        "repeat_products_ms": 212,
+        "search_ms": 236,
+        "persistent": true
+      }
+    ],
+    "production_navigation_observation": {
+      "role": "Viewer",
+      "first_products_fresh_ms": 327,
+      "repeat_products_cached_ms": 118,
+      "repeat_products_fresh_ms": 209,
+      "dashboard_cached_ms": 132,
+      "blank_frames_observed": 0
+    },
+    "limits": [
+      "Samples are browser-observed; no production stock writes or isolated hosted PDO round-trip measurement.",
+      "First-visit scope waits for server authorization; repeat views are limited to safe Dashboard and Products snapshots.",
+      "Field-wide percentiles, cold-start isolation and physical device testing were not measured."
+    ]
+  },
   "workspace_performance": {
     "date": "2026-12-10",
     "runtime_commit": "6edd821288a9929eaf962665ccd54017f5628ecc",

@@ -2,7 +2,17 @@
 
 Current authoritative documentation. Updated 2026-12-10. Deployment worktree.
 
-## Workspace performance and deployment, 2026-12-10
+## Supabase production release, 2026-12-10
+
+Production serves commit 586e2a1 in Vercel Singapore (sin1) and uses the Supabase Singapore PostgreSQL 17 Session Pooler on port 5432. PHP verifies the hostname and certificate chain against the packaged public CA, then checks upstream SSL, role, schema, UTC and server version. Session-level advisory locks require backend affinity. Preview and production use separate restricted login roles and private schemas. Secrets and backups remain outside the container. Runtime credentials have append-only access to movements and audit events. The existing local MySQL and MariaDB workflows remain available.
+
+The final copy ran after Enzonic was made read-only. All 2,500 records in 14 tables matched, including seven image objects. Inventory discrepancies were zero. The source dump restored successfully. The reverse recovery rehearsal copied all 2,522 rows of the separately exercised Preview database into a fresh local MySQL 8.4 schema with matching row digests and stock totals.
+
+**Recovery after cutover.** Keep Enzonic read-only. Prefer a PostgreSQL-compatible application rollback against the live schema. To return to MySQL after live usage, stop new live-role logins, revoke the writer's access and drain or terminate its database sessions. Keep the PostgreSQL data intact. Run the protected recover-postgres-to-local.php utility against the live schema with the recovery administrator credentials. Verify every table, binary object, sequence and stock total, then make a verified dump of the recovered MySQL schema. Restore to a clean writable MySQL target, bind the retained MySQL-compatible runtime to that target, check roles and inventory, and switch traffic while PostgreSQL is still fenced. The prior deployment points to the original pre-cutover database. Reactivating it directly can omit post-cutover writes. The private recovery package resides under var/backups/pre-supabase-20261210-211219 in this worktree.
+
+The persistent workspace retains the populated current page while a destination is authorized. A bounded in-memory cache can show recent Dashboard metrics and product results once the server confirms the session scope. Writes invalidate snapshots. Three production browser samples per role measured median login to usable Dashboard of 741 ms Admin, 749 ms Staff and 726 ms Viewer. Median fresh Products, repeat Products, inventory report and search timings were 224, 216, 322 and 236 ms. One separately instrumented Viewer repeat showed authorized cached Products at 118 ms and fresh results at 209 ms with zero observed blank frames. The previous Enzonic results below are historical. The consolidated JSON contains samples, checks and remaining measurement limits.
+
+## Previous Enzonic workspace release, 2026-12-10
 
 Dashboard, Products, both reports and Help retain the sidebar, header and dialogs as the destination changes. A selection cancels the superseded page fetch. Revisited pages can immediately show disabled structural controls while fresh server-authorized HTML and data load. Other destinations use native navigation, including stock and account editors with their existing confirmation and retry flows. The public homepage hints the generic sign-in document at low priority. The login form enables submit when its handler is attached and keeps the successful submission pending during navigation.
 
