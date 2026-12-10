@@ -31,6 +31,21 @@ final class PdoFactory
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_STRINGIFY_FETCHES => false,
             PDO::ATTR_TIMEOUT => $this->config->dbTlsCa!=='' ? 15 : 5];
+        if ($this->config->dbTarget==='postgres17') {
+            $dsn=sprintf('pgsql:host=%s;port=%d;dbname=%s;sslmode=verify-full;sslrootcert=%s;connect_timeout=10',
+                $this->config->dbHost,$this->config->dbPort,$this->config->dbName,str_replace('\\','/',$this->config->dbTlsCa));
+            $pdo=new PDO($dsn,$this->config->dbUser,$this->config->dbPassword,$options);
+            $policy=$pdo->query("SELECT current_setting('server_version_num')::integer/10000 AS major,
+                current_schema() AS schema, current_setting('TimeZone') AS timezone, current_user AS role,
+                (SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()) AS tls")->fetch();
+            if ((int)$policy['major']!==17 || !$policy['tls'] || $policy['timezone']!=='UTC'
+                || $policy['role']!=='bizstock_app' || !str_starts_with($policy['schema']??'','bizstock_')) {
+                throw new \RuntimeException('PostgreSQL connection policy failed.');
+            }
+            $this->platform=new DatabasePlatform('postgresql','17');
+            RequestProfile::connection((hrtime(true)-$started)/1e6);
+            return $pdo;
+        }
         if ($this->config->dbTlsCa!=='') {
             $options[\Pdo\Mysql::ATTR_SSL_CA]=$this->config->dbTlsCa;
             $options[\Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT]=true;

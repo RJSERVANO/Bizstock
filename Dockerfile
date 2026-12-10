@@ -1,7 +1,7 @@
 FROM php:8.5-apache-bookworm
-RUN apt-get update && apt-get install -y --no-install-recommends libonig-dev libpng-dev libjpeg62-turbo-dev libwebp-dev unzip ca-certificates \
+RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev libonig-dev libpng-dev libjpeg62-turbo-dev libwebp-dev unzip ca-certificates \
     && docker-php-ext-configure gd --with-jpeg --with-webp \
-    && docker-php-ext-install -j2 pdo_mysql mbstring gd \
+    && docker-php-ext-install -j2 pdo_mysql pdo_pgsql mbstring gd \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=composer:2.9 /usr/bin/composer /usr/local/bin/composer

@@ -1,4 +1,4 @@
-(() => {
+BizStockWorkspace.register('stock-counts', lifetime => {
  'use strict';
  const B=BizStockBusiness,main=document.querySelector('main'),editor=main.querySelector('[data-count-editor]'),form=main.querySelector('[data-count-line]'),error=main.querySelector('[data-count-error]');
  const createPanel=main.querySelector('[data-count-create]'),createForm=main.querySelector('[data-count-create-form]'),createError=main.querySelector('[data-create-error]'),newButton=main.querySelector('[data-new-count]'),cancelCreate=main.querySelector('[data-cancel-create]');
@@ -83,4 +83,4 @@
   try{const r=await B.api.request('/stock-counts/'+count.count_id+'/lines/'+product.product_id,{method:'PATCH',body:{expected_version:count.version,expected_stock_revision:product.stock_revision,counted_quantity:Number(form.querySelector('#counted_quantity').value),reason:form.querySelector('#count-reason').value.trim()||null,recount:form.querySelector('#count-recount').checked}});form.dispatchEvent(new Event('bizstock:form-saved'));setBusy(false);await load(r.data.count_id);await list.load();}catch(e){fail(e);}finally{setBusy(false);}
  });
  list.load();const id=new URLSearchParams(location.search).get('count_id');if(id&&/^[1-9][0-9]{0,9}$/.test(id))load(id);
-})();
+});

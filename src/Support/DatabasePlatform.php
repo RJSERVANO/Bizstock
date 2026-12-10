@@ -14,6 +14,11 @@ final readonly class DatabasePlatform
 
     public function __construct(public string $engine, public string $version) {}
 
+    public static function postgres(PDO $pdo): bool
+    {
+        return $pdo->getAttribute(PDO::ATTR_DRIVER_NAME)==='pgsql';
+    }
+
     public static function detect(string $version, string $comment, string $target, string $environment): self
     {
         if (stripos($version . ' ' . $comment, 'mariadb') !== false) {
@@ -74,6 +79,9 @@ final readonly class DatabasePlatform
 
     public static function failureCode(PDOException $error): string
     {
+        $state = (string)$error->getCode();
+        $postgres = ['23505'=>'duplicate','23503'=>'reference','23514'=>'constraint','40P01'=>'deadlock','40001'=>'deadlock','55P03'=>'lock_timeout','22003'=>'range','22001'=>'range'];
+        if(isset($postgres[$state]))return $postgres[$state];
         // Internal classifier; HTTP error envelopes/authorization are unchanged.
         return match ((int) ($error->errorInfo[1] ?? 0)) {
             1062 => 'duplicate',

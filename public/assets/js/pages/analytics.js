@@ -1,4 +1,4 @@
-(() => {
+BizStockWorkspace.register('analytics', lifetime => {
  'use strict';
  const B=BizStockBusiness,main=document.querySelector('main'),form=main.querySelector('[data-search]');
  const metadata=main.querySelector('[data-analytics-metadata]'),warning=main.querySelector('[data-analytics-warning]');
@@ -40,4 +40,4 @@
   }
  });
  list.load();
-})();
+});

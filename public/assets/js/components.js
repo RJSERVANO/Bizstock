@@ -48,11 +48,12 @@
     returnFocus.set(dialog, trigger); dialog.showModal();
     dialog.querySelector('[data-close-dialog]')?.focus();
   };
-  document.querySelectorAll('dialog').forEach(dialog => {
+  function bindDialog(dialog) {
     dialog.querySelector('[data-close-dialog]')?.addEventListener('click', () => dialog.close());
     dialog.querySelector('.dialog-actions button')?.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', () => returnFocus.get(dialog)?.focus());
-  });
+  }
+  document.addEventListener('close', event=>returnFocus.get(event.target)?.focus(),true);
+  document.querySelectorAll('dialog').forEach(bindDialog);
   document.addEventListener('click', event => {
     const trigger = event.target.closest('[data-open-dialog]');
     if (trigger) openDialog(trigger.dataset.openDialog, trigger);
@@ -83,12 +84,16 @@
       openDialog(id, form.querySelector('[type="submit"]'));
     });
   });
+  let pageBindings=new AbortController(), isDirty=()=>false;
+  function bindForms() {
+  const signal=pageBindings.signal;
   const unsavedForm = document.querySelector('[data-unsaved-form]');
   if (unsavedForm) {
     const snapshot=()=>JSON.stringify([...new FormData(unsavedForm)]);let baseline=snapshot(),pendingLeave=null;
     const dirty=()=>!unsavedForm.closest('[hidden]')&&snapshot()!==baseline;
+    isDirty=dirty;
     unsavedForm.addEventListener('bizstock:form-saved', () => { baseline=snapshot(); });
-    window.addEventListener('beforeunload', event => { if (dirty()) { event.preventDefault(); event.returnValue = ''; } });
+    window.addEventListener('beforeunload', event => { if (dirty()) { event.preventDefault(); event.returnValue = ''; } },{signal});
     const dialog = document.getElementById('unsaved-review');
     const actions = dialog.querySelector('.dialog-actions');
     actions.querySelector('button').textContent = 'Keep editing';
@@ -98,8 +103,10 @@
     document.addEventListener('click', event => {
       const link = event.target.closest('a[href]');
       if (dirty() && link && !link.hasAttribute('data-form-return') && !link.getAttribute('href').startsWith('#')) { event.preventDefault();window.bizstockRequestLeave(unsavedForm,()=>{unsavedForm.querySelectorAll('input[type="password"]').forEach(input=>input.value='');window.location.assign(link.href);},link); }
-    });
+    },{signal});
   }
+  }
+  bindForms();
   function showMessage(node, text, isError = false) {
     const value=String(text),match=value.match(/\s*Reference:\s*([A-Za-z0-9-]+)/);
     node.replaceChildren(document.createTextNode(match?value.replace(match[0],''):value));
@@ -125,13 +132,28 @@
   });
   }
   enhanceFilters(document);
-  document.querySelectorAll('[data-password-toggle]').forEach(button=>{
+  function bindPasswords() { document.querySelectorAll('[data-password-toggle]').forEach(button=>{
     const input=document.getElementById(button.getAttribute('aria-controls'));
     const hide=()=>{input.type='password';button.textContent='Show';button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','Show '+button.dataset.passwordLabel);};
     button.addEventListener('click',()=>{const reveal=input.type==='password';input.type=reveal?'text':'password';button.textContent=reveal?'Hide':'Show';button.setAttribute('aria-pressed',String(reveal));button.setAttribute('aria-label',(reveal?'Hide ':'Show ')+button.dataset.passwordLabel);});
     input.form?.addEventListener('reset',hide);
   });
-  window.BizStockUI = Object.freeze({ announce, openDialog, showMessage, enhanceFilters, closeDrawer });
+  }
+  bindPasswords();
+  function mountPage(main,fragment) {
+    pageBindings.abort();pageBindings=new AbortController();isDirty=()=>false;delete window.bizstockRequestLeave;
+    // Reuse the shared dialogs and take their current labels and actions from the authorized route.
+    const dialogs=[...fragment.querySelectorAll('dialog')];
+    document.querySelectorAll('body > dialog').forEach(dialog=>{if(!dialogs.some(next=>next.id===dialog.id))dialog.remove();});
+    for(const next of dialogs){
+      const existing=document.getElementById(next.id);
+      if(existing)existing.replaceChildren(...next.childNodes);else document.body.append(next);
+      bindDialog(existing||next);
+    }
+    main.querySelectorAll('dialog').forEach(bindDialog);
+    bindForms();bindPasswords();enhanceFilters(main);
+  }
+  window.BizStockUI = Object.freeze({ announce, openDialog, showMessage, enhanceFilters, closeDrawer, mountPage, dirty:()=>isDirty() });
   // One shared status covers uploads, exports, dialogs and reads without changing their retry rules.
   const requestStatus=document.createElement('div'),spinner=document.createElement('span'),requestText=document.createElement('span');
   requestStatus.className='request-status';requestStatus.hidden=true;requestStatus.setAttribute('role','status');requestStatus.setAttribute('aria-live','polite');spinner.className='loading-indicator';spinner.setAttribute('aria-hidden','true');requestStatus.append(spinner,requestText);document.body.append(requestStatus);
@@ -150,7 +172,10 @@
   document.addEventListener('click',event=>{
     const link=event.target.closest('a[href]');if(!link||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||link.target||link.hasAttribute('download'))return;
     const url=new URL(link.href,location.href);if(url.origin!==location.origin||url.pathname===location.pathname&&url.search===location.search)return;
-    navigating=true;requestText.textContent='Loading '+(link.textContent.trim()||'page')+'...';renderRequest();
+    queueMicrotask(()=>{
+      if(event.defaultPrevented)return;
+      navigating=true;requestText.textContent='Loading '+(link.textContent.trim()||'page')+'...';renderRequest();
+    });
   });
   window.addEventListener('bizstock:navigated',()=>{navigating=false;renderRequest();});
   window.addEventListener('beforeunload',event=>{if(event.defaultPrevented)return;navigating=true;requestText.textContent='Loading page...';renderRequest();});

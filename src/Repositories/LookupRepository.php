@@ -20,7 +20,7 @@ final readonly class LookupRepository
     public function listing(string $search, array $page,bool $includeProducts=false): array
     {
         $pattern='%'.strtr($search,['!'=>'!!','%'=>'!%','_'=>'!_']).'%';
-        $where=" WHERE {$this->name} LIKE ? ESCAPE '!'";
+        $where=\BizStock\Support\DatabasePlatform::postgres($this->pdo)?" WHERE lower({$this->name} COLLATE \"default\") LIKE lower(?) ESCAPE '!'":" WHERE {$this->name} LIKE ? ESCAPE '!'";
         // page/order identifiers originate exclusively from ApiInput's trusted server map.
         $counts=$includeProducts?",(SELECT COUNT(*) FROM products p WHERE p.{$this->id}={$this->resource}.{$this->id} AND p.is_active=1) AS active_product_count,(SELECT COUNT(*) FROM products p WHERE p.{$this->id}={$this->resource}.{$this->id} AND p.is_active=0) AS archived_product_count":'';
         $sql="SELECT {$this->resource}.*{$counts} FROM {$this->resource}{$where} ORDER BY {$page['order_by']} {$page['direction']}, {$this->id} ASC LIMIT ? OFFSET ?";

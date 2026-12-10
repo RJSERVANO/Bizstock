@@ -18,8 +18,12 @@ final class ReadSnapshot
             throw new \LogicException('Read snapshot owns its transaction.');
         }
 
-        $pdo->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
-        $pdo->exec('START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY');
+        if(DatabasePlatform::postgres($pdo)) {
+            $pdo->exec('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+        } else {
+            $pdo->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
+            $pdo->exec('START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY');
+        }
         self::$snapshots[$pdo] = '';
         try {
             $result = $read();
@@ -37,7 +41,7 @@ final class ReadSnapshot
     {
         if (!empty(self::$snapshots[$pdo])) return self::$snapshots[$pdo];
 
-        $utc = $pdo->query('SELECT UTC_TIMESTAMP(6)')->fetchColumn();
+        $utc = $pdo->query('SELECT CURRENT_TIMESTAMP(6)')->fetchColumn();
         $timestamp = (new \DateTimeImmutable($utc, new \DateTimeZone('UTC')))->format('Y-m-d\TH:i:s.u\Z');
         if (isset(self::$snapshots[$pdo])) self::$snapshots[$pdo] = $timestamp;
         return $timestamp;

@@ -1,4 +1,5 @@
 (() => {
+const mount = lifetime => {
   'use strict';
   const form = document.querySelector('[data-auth-form]');
   if (!form) return;
@@ -50,7 +51,7 @@
   roleButtons.forEach(button=>button.addEventListener('click',()=>selectRole(button.dataset.roleHint,true)));
   const selected=roleButtons.find(button=>button.getAttribute('aria-pressed')==='true');if(selected)selectRole(selected.dataset.roleHint);
   // The public login stays put for generic wrong-password 401; account errors require reauthentication.
-  window.addEventListener('bizstock:session-expired', () => { if (form.dataset.authForm === 'account') location.assign(`${base}/login`); });
+  window.addEventListener('bizstock:session-expired', () => { if (form.dataset.authForm === 'account') location.assign(`${base}/login`); },{signal:lifetime});
   form.addEventListener('submit', async event => {
     event.preventDefault(); if (pending || Date.now() < blockedUntil) return;
     errors.hidden = true; status.hidden = true;
@@ -79,4 +80,6 @@
     catch (error) { showError(error); }
     finally { busy(false); }
   });
+};
+if(window.BizStockWorkspace) BizStockWorkspace.register('auth',mount); else mount(new AbortController().signal);
 })();

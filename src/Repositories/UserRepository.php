@@ -8,7 +8,7 @@ final readonly class UserRepository
  public function __construct(private \PDO $pdo){}
  public function listing(array $query):array{
   $where=[];$values=[];
-  if(isset($query['q'])){$where[]="(username LIKE ? ESCAPE '!' OR full_name LIKE ? ESCAPE '!')";$pattern='%'.strtr(ApiInput::text($query['q'],'q',100,false),['!'=>'!!','%'=>'!%','_'=>'!_']).'%';$values=[$pattern,$pattern];}
+  if(isset($query['q'])){$where[]="(username LIKE ? ESCAPE '!' OR LOWER(full_name) LIKE LOWER(?) ESCAPE '!')";$pattern='%'.strtr(ApiInput::text($query['q'],'q',100,false),['!'=>'!!','%'=>'!%','_'=>'!_']).'%';$values=[$pattern,$pattern];}
   if(isset($query['is_active'])){$where[]='is_active=?';$values[]=ApiInput::boolean($query['is_active'],'is_active')?1:0;}
   if(isset($query['role'])){$where[]='role=?';$values[]=ApiInput::choice($query['role'],'role',['Admin','Staff','Viewer']);}
   $suffix=$where?' WHERE '.implode(' AND ',$where):'';$page=ApiInput::page($query,['user_id'=>'user_id','username'=>'username','full_name'=>'full_name','role'=>'role'],'user_id');
@@ -19,7 +19,7 @@ final readonly class UserRepository
  public function create(array $d):int{$q=$this->pdo->prepare('INSERT INTO users(full_name,username,password_hash,role,must_change_password) VALUES (?,?,?,?,1)');$q->execute([$d['full_name'],$d['username'],$d['password_hash'],$d['role']]);return (int)$this->pdo->lastInsertId();}
  public function update(int $id,array $d):void{
   if(array_diff(array_keys($d),['full_name','username','role','is_active','password_hash','must_change_password']))throw new \LogicException('Untrusted user columns.');
-  $q=$this->pdo->prepare('UPDATE users SET '.implode(',',array_map(fn($k)=>$k.'=?',array_keys($d))).',session_version=session_version+1,edit_version=edit_version+1,updated_at=UTC_TIMESTAMP(6) WHERE user_id=?');$q->execute([...array_values($d),$id]);
+  $q=$this->pdo->prepare('UPDATE users SET '.implode(',',array_map(fn($k)=>$k.'=?',array_keys($d))).',session_version=session_version+1,edit_version=edit_version+1,updated_at=CURRENT_TIMESTAMP(6) WHERE user_id=?');$q->execute([...array_values($d),$id]);
  }
  public function activeAdmins():int{return (int)$this->pdo->query("SELECT COUNT(*) FROM users WHERE role='Admin' AND is_active=1")->fetchColumn();}
 }

@@ -15,7 +15,7 @@ final readonly class ProductRepository
     {
         if($role==='Viewer'&&(isset($query['supplier_id'])||in_array($query['sort']??'',['price','supplier_id','supplier_name'],true))){throw new HttpException(403,'FORBIDDEN','Access denied.');}
         $where=[];$values=[];
-        if(isset($query['q'])){$text=ApiInput::text($query['q'],'q',100,false);$pattern='%'.strtr($text,['!'=>'!!','%'=>'!%','_'=>'!_']).'%';$where[]="(p.product_name LIKE ? ESCAPE '!' OR p.sku LIKE ? ESCAPE '!')";$values[]=$pattern;$values[]=$pattern;}
+        if(isset($query['q'])){$text=ApiInput::text($query['q'],'q',100,false);$pattern='%'.strtr($text,['!'=>'!!','%'=>'!%','_'=>'!_']).'%';$where[]="(LOWER(p.product_name) LIKE LOWER(?) ESCAPE '!' OR p.sku LIKE ? ESCAPE '!')";$values[]=$pattern;$values[]=$pattern;}
         foreach(['category_id','supplier_id','product_id'] as $field){if(isset($query[$field])){$where[]='p.'.$field.'=?';$values[]=ApiInput::integer($query[$field],$field,1);}}
         $active=ApiInput::choice($query['active']??'active','active',['active','archived','all']);if($active!=='all'){$where[]='p.is_active=?';$values[]=$active==='active'?1:0;}
         if(isset($query['stock_status'])){$status=ApiInput::choice($query['stock_status'],'stock_status',['in_stock','low_stock','out_of_stock']);$where[]=match($status){'out_of_stock'=>'p.quantity=0','low_stock'=>'p.quantity>0 AND p.quantity<=p.minimum_threshold',default=>'p.quantity>p.minimum_threshold'};}
@@ -56,7 +56,7 @@ final readonly class ProductRepository
     {
         if(array_diff(array_keys($data),['sku','product_name','category_id','supplier_id','price','minimum_threshold','location','description','is_active','unit_code'])){throw new \LogicException('Untrusted metadata columns.');}
         $revision=isset($data['is_active'])||isset($data['unit_code'])?',stock_revision=stock_revision+1':'';
-        $q=$this->pdo->prepare('UPDATE products SET '.implode(',',array_map(fn($key)=>$key.'=?',array_keys($data))).$revision.',version=version+1,updated_at=UTC_TIMESTAMP(6) WHERE product_id=?');$q->execute([...array_values($data),$id]);
+        $q=$this->pdo->prepare('UPDATE products SET '.implode(',',array_map(fn($key)=>$key.'=?',array_keys($data))).$revision.',version=version+1,updated_at=CURRENT_TIMESTAMP(6) WHERE product_id=?');$q->execute([...array_values($data),$id]);
     }
     public function hasMovements(int $id): bool
     { $q=$this->pdo->prepare('SELECT transaction_id FROM transactions WHERE product_id=? LIMIT 1');$q->execute([$id]);return (bool)$q->fetch(); }

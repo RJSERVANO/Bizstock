@@ -1,4 +1,4 @@
-(() => {
+BizStockWorkspace.register('lookups', lifetime => {
   'use strict';
   const main = document.querySelector('[data-lookups]'); if (!main) return;
   const resource = main.dataset.lookups, admin = main.dataset.canManage === 'true';
@@ -12,8 +12,7 @@
   const show = (target, text) => BizStockUI.showMessage(target,text);
   const errorText = error => `${error.message}${Object.values(error.details || {}).flat().length ? ` ${Object.values(error.details).flat().join(' ')}` : ''}${error.requestId ? ` Reference: ${error.requestId}` : ''}`;
   const state = value => ['loading','empty','error','results','pagination'].forEach(key => { main.querySelector(`[data-${key}]`).hidden = key !== value; });
-  window.addEventListener('bizstock:session-expired', () => location.assign(`${base}/login`));
-  const handleRestricted = error => { if (error.code === 'PASSWORD_CHANGE_REQUIRED') location.assign(`${base}/account`); };
+    const handleRestricted = error => { if (error.code === 'PASSWORD_CHANGE_REQUIRED') location.assign(`${base}/account`); };
   function edit(row=null){if(pending)return;window.bizstockRequestLeave(form,()=>openEditor(row));}
   function openEditor(row = null) {
     if (pending) return; editId = row?.[idField] || null;editVersion=row?.edit_version??null; form.reset(); errors.hidden = true;
@@ -77,4 +76,4 @@
     });
   }
   load();
-})();
+});

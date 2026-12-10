@@ -51,7 +51,7 @@ final readonly class Config
         }
         $port = $get('DB_PORT', '3306');
         $target = $get('DB_TARGET', 'mysql84');
-        if (!in_array($target, ['mysql84', 'mariadb104-local'], true)
+        if (!in_array($target, ['mysql84', 'mariadb104-local','postgres17'], true)
             || ($target === 'mariadb104-local' && $environment === 'production')) {
             throw new InvalidArgumentException('Invalid database target for this environment.');
         }
@@ -65,6 +65,9 @@ final readonly class Config
         }
         if ($target === 'mariadb104-local' && !in_array($host, ['127.0.0.1', 'localhost', '::1'], true)) {
             throw new InvalidArgumentException('The MariaDB local target requires a loopback database host.');
+        }
+        if ($target==='postgres17' && ($get('DB_TLS_CA','')==='' || (int)$port!==5432 || !preg_match('/^aws-[0-9]+-ap-southeast-1\.pooler\.supabase\.com$/D',$host))) {
+            throw new InvalidArgumentException('Verified Singapore session pooler required.');
         }
         $currency = $get('APP_CURRENCY', 'PHP');
         $timezone = $get('APP_TIMEZONE', 'Asia/Manila');

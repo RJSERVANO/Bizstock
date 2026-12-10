@@ -1,4 +1,4 @@
-(() => {
+BizStockWorkspace.register('account', lifetime => {
  'use strict';const form=document.querySelector('[data-profile-form]');if(!form)return;
  const api=new BizStockApi.ApiClient(),message=form.querySelector('[data-profile-message]');let busy=false;
  form.addEventListener('submit',async event=>{event.preventDefault();if(busy)return;busy=true;message.hidden=true;form.querySelectorAll('input,button').forEach(el=>el.disabled=true);form.setAttribute('aria-busy','true');
@@ -6,4 +6,4 @@
   catch(error){BizStockUI.showMessage(message,error.message+(error.requestId?' Reference: '+error.requestId:''),true);}
   finally{busy=false;form.setAttribute('aria-busy','false');form.querySelectorAll('input,button').forEach(el=>el.disabled=false);}
  });
-})();
+});
