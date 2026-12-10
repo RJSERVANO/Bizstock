@@ -4,6 +4,16 @@ Current authoritative documentation. Updated 2026-12-10. Deployment worktree.
 
 Username and password fields use the shared text and surface colors during Chromium autofill. The native password input handles masking and the shared Show/Hide button switches its type. Chrome and Brave verification covered login, initial password change and account settings.
 
+## School presentation release, 2026-12-10
+
+Editable workspace forms compare control values against their initialized or confirmed baseline even while controls are disabled during a save. A successful movement clears its note before recording the post-save baseline. Failed requests preserve form values and the existing retry behavior. Chromium autofill uses the shared control colors across credential fields and other inputs. Chrome passed a native saved-login check with a disposable profile. Brave passed forced-autofill appearance and masking checks.
+
+The production cleanup matched fixture identifiers, test recipes, activity dates, relationships and backed-up row hashes. It removed 2,133 products, including 2,100 export-boundary records, 53 movements including three reversals, 73 operation requests, three physical counts and their three lines, six private images, four categories and three suppliers. All previously retained business rows and existing audit events were matched after the change. The demonstration-named merchandise with real activity was retained.
+
+The school catalogue added 50 products with individual original WebP illustrations and 100 ledger movements. The package or item is counted as one piece. Initialization used the existing BizStock Demonstration Admin, deterministic operation keys and explicit school presentation notes. The replay in the isolated database produced zero additional rows. The production catalogue had 54 active products, 12 categories and nine suppliers at verification. Stock reconciliation was clean and all 14 foreign keys remained validated.
+
+**Recovery.** The ACL-protected package in var/backups/pre-presentation-20261210 contains the pre-cleanup PostgreSQL snapshot and exact deleted-row identifiers. The snapshot includes the baseline schema, JSON-encoded SQL rows, image and session bytea data and sequence states. Recovery was rehearsed in a new private schema using PostgreSQL's json_populate_record, followed by a full row comparison and sequence verification. Use the previous PostgreSQL-compatible Vercel deployment for application rollback. For data recovery, restore into an isolated private schema and reconcile only affected records against current production before applying any compensating changes. Preserve transactions and other activity recorded after the snapshot.
+
 ## Supabase production release, 2026-12-10
 
 Production serves commit 586e2a1 in Vercel Singapore (sin1) and uses the Supabase Singapore PostgreSQL 17 Session Pooler on port 5432. PHP verifies the hostname and certificate chain against the packaged public CA, then checks upstream SSL, role, schema, UTC and server version. Session-level advisory locks require backend affinity. Preview and production use separate restricted login roles and private schemas. Secrets and backups remain outside the container. Runtime credentials have append-only access to movements and audit events. The existing local MySQL and MariaDB workflows remain available.

@@ -1,7 +1,71 @@
 {
   "date": "2026-12-10",
   "scope": "deployment",
-  "latest_run": "password_autofill",
+  "latest_run": "school_presentation",
+  "school_presentation": {
+    "date": "2026-12-10",
+    "runtime_commit": "7cc764c",
+    "production_id": "dpl_AMwydyz1mNRH6PcVVzg8LnFxbgt8",
+    "preview_id": "dpl_9sHBePsUJgiHtntQAfetkDA7HgtF",
+    "rollback_id": "dpl_ZvcDu7sR9vja8ub9hfL2xcW6hE2w",
+    "production_url": "https://bizstock-liart.vercel.app",
+    "region": "sin1",
+    "hosting": "Existing Vercel Hobby and Supabase Free",
+    "backup": {
+      "tables": 14,
+      "rows": 2571,
+      "bytes": 50624007,
+      "sha256": "f1e6673236c4e769bc6a108c5b5aa92c04d0edfcb735e012089b3daf99a414b5",
+      "restored_row_match": true,
+      "sequences_verified": true
+    },
+    "removed": {
+      "products": 2133,
+      "stock_movements": 53,
+      "of_which_reversals": 3,
+      "operation_requests": 73,
+      "physical_counts": 3,
+      "physical_count_lines": 3,
+      "private_images": 6,
+      "categories": 4,
+      "suppliers": 3,
+      "audit_events": 0,
+      "users": 0
+    },
+    "catalogue_added": {
+      "products": 50,
+      "stock_movements": 100,
+      "images": 50,
+      "image_total_bytes": 238796,
+      "healthy": 40,
+      "low": 7,
+      "out_of_stock": 3,
+      "rerun_created": 0
+    },
+    "verified_live": {
+      "active_products": 54,
+      "categories": 12,
+      "suppliers": 9,
+      "healthy": 43,
+      "low": 8,
+      "out_of_stock": 3,
+      "users": 9,
+      "validated_foreign_keys": 14,
+      "stock_discrepancies": 0
+    },
+    "checks": [
+      "Composer strict validation and check passed",
+      "MySQL 8.4 and MariaDB 10.4 each passed affected movement, lookup and physical-count suites",
+      "Chrome filled a synthetic saved username and password in a disposable profile",
+      "Chrome and Brave passed forced autofill checks for shared controls, masking and Show/Hide",
+      "Production Dashboard, Products, Suppliers, History and Analytics rendered under authenticated navigation",
+      "New private image returned WebP to the Admin and 401 to an anonymous request"
+    ],
+    "limits": [
+      "Native saved-credential selection in Brave was not reproduced",
+      "No new production test movements or broad performance benchmarks"
+    ]
+  },
   "password_autofill": {
     "date": "2026-12-10",
     "browsers": ["Chrome", "Brave"],
