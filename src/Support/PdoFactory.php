@@ -39,7 +39,9 @@ final class PdoFactory
                 current_schema() AS schema, current_setting('TimeZone') AS timezone, current_user AS role,
                 (SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()) AS tls")->fetch();
             if ((int)$policy['major']!==17 || !$policy['tls'] || $policy['timezone']!=='UTC'
-                || $policy['role']!=='bizstock_app' || !str_starts_with($policy['schema']??'','bizstock_')) {
+                || $policy['role'] !== explode('.', $this->config->dbUser, 2)[0]
+                || !in_array($policy['role'], ['bizstock_app', 'bizstock_live_app'], true)
+                || !str_starts_with($policy['schema']??'', $policy['role']==='bizstock_live_app'?'bizstock_live_':'bizstock_candidate_')) {
                 throw new \RuntimeException('PostgreSQL connection policy failed.');
             }
             $this->platform=new DatabasePlatform('postgresql','17');

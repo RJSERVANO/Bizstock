@@ -172,7 +172,7 @@
   document.addEventListener('click',event=>{
     const link=event.target.closest('a[href]');if(!link||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||link.target||link.hasAttribute('download'))return;
     const url=new URL(link.href,location.href);if(url.origin!==location.origin||url.pathname===location.pathname&&url.search===location.search)return;
-    queueMicrotask(()=>{
+    setTimeout(()=>{
       if(event.defaultPrevented)return;
       navigating=true;requestText.textContent='Loading '+(link.textContent.trim()||'page')+'...';renderRequest();
     });

@@ -66,14 +66,14 @@ BizStockWorkspace.register('lookups', lifetime => {
       catch (error) { handleRestricted(error); show(errors, errorText(error));if(error.code==='STALE_EDIT')errors.append(button('Reload records to review',load)); }
       finally { setBusy(false); main.querySelector('[data-previous]').disabled = page <= 1; main.querySelector('[data-next]').disabled = page >= pages; }
     });
-    dialog.addEventListener('cancel', event => { if (pending) event.preventDefault(); });
-    dialog.addEventListener('close', () => { if (dialog._trigger?.isConnected) dialog._trigger.focus(); else main.querySelector('[data-add] button').focus(); });
+    dialog.addEventListener('cancel', event => { if (pending) event.preventDefault(); }, {signal:lifetime});
+    dialog.addEventListener('close', () => { if (dialog._trigger?.isConnected) dialog._trigger.focus(); else main.querySelector('[data-add] button').focus(); }, {signal:lifetime});
     dialog.querySelector('.bs-button--danger').addEventListener('click', async () => {
       if (pending || !deleting) return; setBusy(true);
       try { await api.request(`/${resource}/${deleting[idField]}`, { method: 'DELETE',body:{expected_edit_version:deleting.edit_version} }); dialog.close(); show(message, 'Record deleted.'); await load(); }
       catch (error) { handleRestricted(error); dialog.close(); show(message, errorText(error)); }
       finally { setBusy(false); main.querySelector('[data-previous]').disabled = page <= 1; main.querySelector('[data-next]').disabled = page >= pages; }
-    });
+    }, {signal:lifetime});
   }
   load();
 });
