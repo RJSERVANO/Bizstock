@@ -21,7 +21,7 @@
 <?php if($user['must_change_password']): ?><div data-forced-notice><?= $ui->component('notice',['tone'=>'info','heading'=>'Change your initial password','message'=>'Set a new password before accessing inventory.']) ?></div><?php endif; ?>
 <?php else: ?><p>Sign in to access your business inventory.</p><?php endif; ?>
 <noscript><p>Enable JavaScript to securely submit this form.</p></noscript>
-<form data-auth-form="<?= Ui::escape($screen) ?>">
+<form method="post" data-auth-form="<?= Ui::escape($screen) ?>">
 <div data-form-errors tabindex="-1" role="alert" hidden></div>
 <p data-form-status role="status" hidden></p>
 <?php if($screen==='login'): ?>
@@ -34,7 +34,7 @@
 <?= $ui->component('field',['id'=>'new_password','label'=>'New password','type'=>'password','required'=>true,'autocomplete'=>'new-password','maxlength'=>72,'hint'=>'Use at least 12 characters. Choose a different password.']) ?>
 <?= $ui->component('field',['id'=>'confirm_password','label'=>'Confirm new password','type'=>'password','required'=>true,'autocomplete'=>'new-password','maxlength'=>72]) ?>
 <?php endif; ?>
-<?= $ui->component('button',['label'=>$screen==='login'?'Sign in':'Change password','type'=>'submit']) ?>
+<?= $ui->component('button',['label'=>$screen==='login'?'Sign in':'Change password','type'=>'submit','disabled'=>true]) ?>
 <?php if($screen==='login'): ?><p class="login-help">Forgotten your password? Contact your business administrator. Initial passwords may have been changed already.</p><?php endif; ?>
 </form>
 <?php if($screen==='account'): ?><div data-auth-logout><?= $ui->component('button',['label'=>'Sign out','variant'=>'secondary']) ?></div><?php endif; ?>

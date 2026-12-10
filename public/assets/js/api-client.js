@@ -5,7 +5,8 @@
   const initialElement=document.getElementById('initial-page-data');
   const initial=new Map();
   const initialKey=path=>{const url=new URL(path,location.origin);url.searchParams.sort();return url.pathname+'?'+url.searchParams;};
-  if(initialElement){try{for(const [path,result] of Object.entries(JSON.parse(initialElement.content.textContent)))initial.set(initialKey(path),result);}catch{/* Normal API reads remain the fallback. */}initialElement.remove();}
+  function useInitial(initialElement){initial.clear();if(initialElement){try{for(const [path,result] of Object.entries(JSON.parse(initialElement.content.textContent)))initial.set(initialKey(path),result);}catch{/* Normal API reads remain the fallback. */}initialElement.remove();}}
+  useInitial(initialElement);
   window.addEventListener('pageshow',()=>setTimeout(()=>initial.clear(),0),{once:true});
   class ApiError extends Error {
     constructor(code, message, status = 0, details = {}, requestId = null) {
@@ -37,6 +38,10 @@
       if (!['json', 'csv'].includes(format) || (format === 'csv' && method !== 'GET')) throw new ApiError('CLIENT_ERROR', 'Invalid response format.');
       if (['GET', 'HEAD'].includes(method) && body !== undefined) throw new ApiError('CLIENT_ERROR', 'Read requests cannot carry a body.');
       if (idempotencyKey !== undefined && !/^[A-Za-z0-9._:-]{1,128}$/.test(idempotencyKey)) throw new ApiError('CLIENT_ERROR', 'Invalid operation key.');
+      const pageSignal = window.BizStockWorkspace?.signal;
+      if (method === 'GET' && format === 'json' && !path.startsWith('/auth/') && pageSignal) {
+        signal = signal && AbortSignal.any ? AbortSignal.any([signal, pageSignal]) : signal || pageSignal;
+      }
       const detail={path,method:method.toUpperCase()};
       if(!['GET','HEAD'].includes(detail.method))initial.clear();
       if(detail.method==='GET'&&format==='json'&&initial.size&&typeof path==='string'&&path.startsWith('/')&&initial.has(initialKey(path))){
@@ -84,5 +89,5 @@
       return { ...payload, requestId };
     }
   }
-  window.BizStockApi = { ApiClient, ApiError };
+  window.BizStockApi = { ApiClient, ApiError, useInitial };
 })();

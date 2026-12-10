@@ -37,7 +37,9 @@ final class AuthService
 
     public function login(string $username, string $password): array
     {
-        $pdo=$this->factory->connection();
+        // CSRF has already opened the session connection. Both login transactions
+        // finish before session rotation and persistence.
+        $pdo=$this->factory->sessionConnection();
         (new LoginRateLimiter($pdo))->consume($username,(string)($_SERVER['REMOTE_ADDR']??'unknown'));
         $repository=new AuthRepository($pdo);
         $user=$repository->byUsername($username);

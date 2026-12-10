@@ -114,7 +114,7 @@
   });
   document.querySelector('.account-menu')?.addEventListener('keydown',event=>{if(event.key==='Escape'){event.currentTarget.open=false;event.currentTarget.querySelector('summary').focus();}});
   // All existing controls remain in the form; advanced controls use native disclosure.
-  document.querySelectorAll('[data-search]').forEach(form=>{
+  function enhanceFilters(root) { root.querySelectorAll('[data-search]').forEach(form=>{
     form.classList.add('filter-panel');if(form.classList.contains('history-toolbar')||(document.querySelector('main').dataset.screen==='reports'&&form.elements.type))form.classList.add('filter-panel--complex');const common=new Set(['q','category_id','stock_status','status','is_active','role','action','type','reason_code','period','group','date_from','date_to','entity_type']);
     const advanced=document.createElement('details'),summary=document.createElement('summary'),fields=document.createElement('div');
     advanced.className='advanced-filters';summary.textContent='More filters and sorting';fields.className='advanced-fields';advanced.append(summary,fields);
@@ -123,13 +123,15 @@
     const parameters=new URLSearchParams(location.search);
     if([...fields.querySelectorAll('input,select')].some(control=>parameters.has(control.name)))advanced.open=true;
   });
+  }
+  enhanceFilters(document);
   document.querySelectorAll('[data-password-toggle]').forEach(button=>{
     const input=document.getElementById(button.getAttribute('aria-controls'));
     const hide=()=>{input.type='password';button.textContent='Show';button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','Show '+button.dataset.passwordLabel);};
     button.addEventListener('click',()=>{const reveal=input.type==='password';input.type=reveal?'text':'password';button.textContent=reveal?'Hide':'Show';button.setAttribute('aria-pressed',String(reveal));button.setAttribute('aria-label',(reveal?'Hide ':'Show ')+button.dataset.passwordLabel);});
     input.form?.addEventListener('reset',hide);
   });
-  window.BizStockUI = Object.freeze({ announce, openDialog, showMessage });
+  window.BizStockUI = Object.freeze({ announce, openDialog, showMessage, enhanceFilters, closeDrawer });
   // One shared status covers uploads, exports, dialogs and reads without changing their retry rules.
   const requestStatus=document.createElement('div'),spinner=document.createElement('span'),requestText=document.createElement('span');
   requestStatus.className='request-status';requestStatus.hidden=true;requestStatus.setAttribute('role','status');requestStatus.setAttribute('aria-live','polite');spinner.className='loading-indicator';spinner.setAttribute('aria-hidden','true');requestStatus.append(spinner,requestText);document.body.append(requestStatus);
@@ -150,6 +152,7 @@
     const url=new URL(link.href,location.href);if(url.origin!==location.origin||url.pathname===location.pathname&&url.search===location.search)return;
     navigating=true;requestText.textContent='Loading '+(link.textContent.trim()||'page')+'...';renderRequest();
   });
+  window.addEventListener('bizstock:navigated',()=>{navigating=false;renderRequest();});
   window.addEventListener('beforeunload',event=>{if(event.defaultPrevented)return;navigating=true;requestText.textContent='Loading page...';renderRequest();});
   window.addEventListener('pageshow',()=>{navigating=false;renderRequest();});
   // A restored document must not flash the prior account's private DOM before revalidation.

@@ -10,7 +10,7 @@
   const errors = form.querySelector('[data-form-errors]');
   const status = form.querySelector('[data-form-status]');
   const logout = document.querySelector('[data-auth-logout] button');
-  let pending = false;
+  let pending = false, leaving = false;
   let blockedUntil = 0;
   let countdown;
   const timer = document.createElement('div');
@@ -66,11 +66,13 @@
       const login = form.dataset.authForm === 'login';
       const result = await api.request(login ? '/auth/login' : '/account/password', { method: login ? 'POST' : 'PATCH', body: values });
       api.clearSession(); form.reset();
+      if (login) leaving = true;
       if (login) location.assign(`${base}/${result.data.must_change_password ? 'account' : 'dashboard'}`);
       else { if(document.querySelector('[data-forced-notice]')) { location.assign(`${base}/account`); return; } status.textContent = 'Password changed. Other sessions have been signed out.'; status.hidden = false; status.setAttribute('tabindex', '-1'); status.focus(); }
     } catch (error) { showError(error); if (error.code === 'RATE_LIMITED' && error.retryAfter > 0) startCountdown(error.retryAfter); }
-    finally { busy(false); submit.textContent=submitLabel; if (Date.now() < blockedUntil) updateCountdown(); }
+    finally { if (!leaving) busy(false); if (Date.now() < blockedUntil) updateCountdown(); }
   });
+  submit.disabled = false;
   logout?.addEventListener('click', async () => {
     if (pending) return; errors.hidden = true; busy(true);
     try { await api.request('/auth/logout', { method: 'POST', body: {} }); api.clearSession(); location.assign(`${base}/login`); }

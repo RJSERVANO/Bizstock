@@ -26,14 +26,23 @@ final readonly class Application
         $end = strrpos($response->body, '</body>');
         if ($end === false) return $response;
         $initialData = function () use ($requests, $requestId, $factory, $sessions, $auth): string {
-            $payload = [];
-            foreach ($requests as $request) {
-                try {
-                    $result = $this->dispatch('GET', $this->config->url('/api/v1'.$request), $requestId, $factory, $sessions, $auth);
-                    if ($result->status === 200) $payload[$request] = json_decode($result->body, false, 512, JSON_THROW_ON_ERROR);
-                } catch (\Throwable) {
-                    // The normal client GET supplies retry and error feedback for a failed read.
+            $read = function () use ($requests, $requestId, $factory, $sessions, $auth): array {
+                $payload = [];
+                foreach ($requests as $request) {
+                    try {
+                        $result = $this->dispatch('GET', $this->config->url('/api/v1'.$request), $requestId, $factory, $sessions, $auth);
+                        if ($result->status === 200) $payload[$request] = json_decode($result->body, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\Throwable) {
+                        // The normal client GET supplies retry and error feedback for a failed read.
+                    }
                 }
+                return $payload;
+            };
+            try {
+                $payload = count($requests) === 2 && str_starts_with($requests[0], '/dashboard?')
+                    ? \BizStock\Support\ReadSnapshot::run($factory->connection(), $read) : $read();
+            } catch (\PDOException) {
+                return ''; // Let the normal client read present the failure and retry controls.
             }
             if (!$payload) return '';
             $json = \BizStock\Support\Ui::escape(json_encode($payload, JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE));

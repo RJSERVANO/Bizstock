@@ -56,6 +56,6 @@ final readonly class AuthController
         ob_start();
         try { $title='Your account'; require $config->root.($screen==='account' && !$user['must_change_password']?'/templates/layouts/business.php':'/templates/layouts/auth.php'); $html=(string)ob_get_contents(); }
         finally { ob_end_clean(); }
-        return new Response(200,$html,['Content-Type'=>'text/html; charset=utf-8','Cache-Control'=>'no-store']);
+        return new Response(200,$html,['Content-Type'=>'text/html; charset=utf-8','Cache-Control'=>$screen==='login'?'private, max-age=60':'no-store']);
     }
 }

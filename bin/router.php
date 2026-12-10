@@ -30,6 +30,7 @@ try {
         'assets/js/components.js' => 'text/javascript; charset=utf-8',
         'assets/js/images.js' => 'text/javascript; charset=utf-8',
         'assets/js/api-client.js' => 'text/javascript; charset=utf-8',
+        'assets/js/workspace.js' => 'text/javascript; charset=utf-8',
         'assets/js/business.js' => 'text/javascript; charset=utf-8',
         'assets/js/pages/products.js' => 'text/javascript; charset=utf-8',
         'assets/js/pages/product-form.js' => 'text/javascript; charset=utf-8',

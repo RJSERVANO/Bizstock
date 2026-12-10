@@ -8,6 +8,7 @@ $action=$link($destination);
 <meta name="description" content="BizStock helps your business organize products, record stock movements and see what needs attention.">
 <title>BizStock · Know your stock</title>
 <?php foreach(['vendor/bootstrap.min.css','css/tokens.css','css/components.css','css/layout.css','css/public.css'] as $asset): ?><link rel="stylesheet" href="<?= Ui::escape($ui->asset($asset)) ?>"><?php endforeach; ?>
+<?php if($destination==='/login'): ?><link rel="prefetch" href="<?= $link('/login') ?>" as="document" fetchpriority="low"><?php endif; ?>
 </head><body class="public-site">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="public-header"><div class="public-container header-inner">
