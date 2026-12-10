@@ -1,6 +1,16 @@
 # BizStock
 
-Current authoritative documentation. Updated 2026-12-08. Deployment worktree.
+Current authoritative documentation. Updated 2026-12-10. Deployment worktree.
+
+## Workspace performance and deployment, 2026-12-10
+
+Dashboard, Products, both reports and Help retain the sidebar, header and dialogs as the destination changes. A selection cancels the superseded page fetch. Revisited pages can immediately show disabled structural controls while fresh server-authorized HTML and data load. Other destinations use native navigation, including stock and account editors with their existing confirmation and retry flows. The public homepage hints the generic sign-in document at low priority. The login form enables submit when its handler is attached and keeps the successful submission pending during navigation.
+
+Login reuses the request-local session connection for the rate-limit and locked account transactions. Both finish before session rotation. Normal inventory writes retain separate session persistence. The limiter reuses its prepared statements for the peer and account buckets. Dashboard metrics and operational activity share one read-only consistent snapshot and database timestamp.
+
+The outgoing Admin production sample took 14.96 seconds from submit to Dashboard. The median of three Preview journeys was 11.76 seconds for Admin, 10.51 for Staff and 10.91 for Viewer. Fresh Products reads took 2.87 to 3.39 seconds by role. Report medians were 4.89 to 4.93 seconds. First and repeat Products pending feedback medians were 5 to 8 ms. A previous iad1 trace measured 1.22 to 1.37 seconds to establish a configured connection, with individual profiled native statement trips around 94 to 99 ms. Recorded inventory and count query plans executed in about 1.04 ms and 0.05 ms on the small hosted dataset. These measurements support reducing database round trips. They do not isolate throttling, cold starts, or the benefit of a provider change.
+
+Runtime commit `6edd821288a9929eaf962665ccd54017f5628ecc` uses the existing Vercel Hobby project in iad1 and Enzonic Free MySQL. The prior Ready deployment `dpl_Ai6Dt78LJjeh3XGWVXcJUedAqRQ5` remains the rollback point. All three public-alias journeys passed after promotion. Login to Dashboard took 10.40 seconds for Admin, 10.32 for Staff and 8.90 for Viewer. The public alias served the existing private image to Admin and denied anonymous access. The workspace_performance entry in docs/evidence/latest-verification.json contains the Preview samples, production smoke timings, tested roles and separate MySQL and MariaDB checks.
 
 ## Stitch redesign verification, 2026-12-08
 
