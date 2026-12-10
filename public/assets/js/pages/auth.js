@@ -66,7 +66,7 @@ const mount = lifetime => {
     try {
       const login = form.dataset.authForm === 'login';
       const result = await api.request(login ? '/auth/login' : '/account/password', { method: login ? 'POST' : 'PATCH', body: values });
-      api.clearSession(); form.reset();
+      api.clearSession(); form.reset(); form.dispatchEvent(new Event("bizstock:form-saved"));
       if (login) leaving = true;
       if (login) location.assign(`${base}/${result.data.must_change_password ? 'account' : 'dashboard'}`);
       else { if(document.querySelector('[data-forced-notice]')) { location.assign(`${base}/account`); return; } status.textContent = 'Password changed. Other sessions have been signed out.'; status.hidden = false; status.setAttribute('tabindex', '-1'); status.focus(); }

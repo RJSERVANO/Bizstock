@@ -1,12 +1,6 @@
 /* Shared refinements: aligned controls and independent account sections. */
 .password-control { position:relative; }
 .password-control .form-control { padding-right:72px; }
-input[autocomplete="username"]:-webkit-autofill,
-.password-control input:-webkit-autofill {
-  -webkit-text-fill-color:var(--text);
-  /* Keep the field surface under the existing keyboard-focus outline. */
-  box-shadow:inset 0 0 0 1000px var(--surface) !important;
-}
 .password-control button { position:absolute; right:4px; top:4px; bottom:4px; min-width:60px; border:0; border-radius:8px; background:var(--surface-low); color:var(--muted); font-size:12px; font-weight:600; }
 .password-control button:focus-visible { outline:3px solid var(--primary); outline-offset:1px; }
 .bs-button { white-space:nowrap; }

@@ -6,10 +6,10 @@ BizStockWorkspace.register('stock-counts', lifetime => {
  const statusLabel=value=>value[0].toUpperCase()+value.slice(1);
  const badge=value=>B.tag(value,{draft:'neutral',submitted:'low',approved:'in',cancelled:'neutral'}[value]);
  function openCreate(trigger=newButton){createTrigger=trigger;createPanel.hidden=false;newButton.setAttribute('aria-expanded','true');createForm.querySelector('#count-note').focus();}
- function closeCreate(focus=true){if(busy||createIntent)return;createPanel.hidden=true;newButton.setAttribute('aria-expanded','false');if(focus)(createTrigger.getClientRects().length?createTrigger:newButton).focus();}
- newButton.addEventListener('click',()=>createPanel.hidden?openCreate():closeCreate());
- cancelCreate.addEventListener('click',()=>closeCreate());
- createPanel.addEventListener('keydown',e=>{if(e.key==='Escape'&&!busy&&!createIntent){e.preventDefault();closeCreate();}});
+ function closeCreate(focus=true){if(busy||createIntent)return;createForm.reset();createForm.dispatchEvent(new Event('bizstock:form-saved'));createPanel.hidden=true;newButton.setAttribute('aria-expanded','false');if(focus)(createTrigger.getClientRects().length?createTrigger:newButton).focus();}
+ newButton.addEventListener('click',()=>createPanel.hidden?openCreate():window.bizstockRequestLeave(createForm,closeCreate));
+ cancelCreate.addEventListener('click',()=>window.bizstockRequestLeave(createForm,closeCreate));
+ createPanel.addEventListener('keydown',e=>{if(e.key==='Escape'&&!busy&&!createIntent){e.preventDefault();window.bizstockRequestLeave(createForm,closeCreate);}});
  const emptyAction=B.button('New count',event=>openCreate(event.currentTarget));emptyAction.className='bs-button bs-button--primary';
  // B.button callbacks receive the event through addEventListener.
  main.querySelector('[data-empty] .data-state').append(emptyAction);
@@ -63,7 +63,7 @@ BizStockWorkspace.register('stock-counts', lifetime => {
  async function createDraft(){
   if(busy)return;const note=createForm.querySelector('#count-note');if(!createIntent)createIntent={key:B.key(),body:{note:note.value.trim()||null}};
   busy=true;note.disabled=true;cancelCreate.disabled=true;newButton.disabled=true;createForm.querySelector('[data-create-count]').disabled=true;createError.hidden=true;
-  try{const r=await B.api.request('/stock-counts',{method:'POST',body:createIntent.body,idempotencyKey:createIntent.key});createIntent=null;busy=false;createForm.reset();closeCreate(false);await load(r.data.count_id);await list.load();}
+  try{const r=await B.api.request('/stock-counts',{method:'POST',body:createIntent.body,idempotencyKey:createIntent.key});createIntent=null;busy=false;closeCreate(false);await load(r.data.count_id);await list.load();}
   catch(e){B.show(createError,B.error(e));if(!B.uncertain(e))createIntent=null;else createError.append(document.createTextNode(' Retry Create draft count unchanged; the same key is retained.'));}
   finally{busy=false;note.disabled=!!createIntent;cancelCreate.disabled=!!createIntent;newButton.disabled=!!createIntent;createForm.querySelector('[data-create-count]').disabled=false;}
  }

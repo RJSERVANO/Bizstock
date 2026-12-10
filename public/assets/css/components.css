@@ -109,3 +109,16 @@
 [data-screen="products"] .inventory-table td:nth-child(2) { min-width:280px; max-width:360px; }
 .product-mobile-meta { display:none; }
 @media(max-width:600px) { [data-screen="products"] .inventory-table th:first-child,[data-screen="products"] .inventory-table td:first-child { display:none; } .product-mobile-meta { display:block; margin-top:4px; color:var(--muted); font-size:var(--font-help); } }
+
+/* Keep autofill readable across shared controls and retain native masking. */
+:is(input.form-control, select.form-select, textarea.form-control):is(:autofill, :-webkit-autofill) {
+  --autofill-surface: var(--surface);
+  --autofill-text: var(--text);
+  -webkit-text-fill-color: var(--autofill-text);
+  caret-color: var(--autofill-text);
+  box-shadow: inset 0 0 0 1000px var(--autofill-surface) !important;
+}
+:is(input.form-control, select.form-select, textarea.form-control):is(:autofill, :-webkit-autofill):is(:disabled, [readonly]) {
+  --autofill-surface: var(--surface-low);
+  --autofill-text: var(--muted);
+}

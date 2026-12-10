@@ -87,24 +87,61 @@
   let pageBindings=new AbortController(), isDirty=()=>false;
   function bindForms() {
   const signal=pageBindings.signal;
-  const unsavedForm = document.querySelector('[data-unsaved-form]');
-  if (unsavedForm) {
-    const snapshot=()=>JSON.stringify([...new FormData(unsavedForm)]);let baseline=snapshot(),pendingLeave=null;
-    const dirty=()=>!unsavedForm.closest('[hidden]')&&snapshot()!==baseline;
-    isDirty=dirty;
-    unsavedForm.addEventListener('bizstock:form-saved', () => { baseline=snapshot(); });
-    window.addEventListener('beforeunload', event => { if (dirty()) { event.preventDefault(); event.returnValue = ''; } },{signal});
+    const forms = [...document.querySelectorAll('[data-unsaved-form]')];
+    if (!forms.length) return;
+    const snapshot = form => JSON.stringify([...form.elements].filter(control =>
+      control.name && control.matches('input:not([type=button],[type=submit],[type=reset]),select,textarea')
+    ).map(control => {
+      if (control.type === 'file') return [...control.files].map(file => [file.name,file.size,file.lastModified]);
+      if (control.type === 'checkbox' || control.type === 'radio') return control.checked;
+      if (control.multiple) return [...control.selectedOptions].map(option => option.value);
+      return control.value;
+    }));
+    const baselines = new Map(forms.map(form => [form,snapshot(form)]));
+    const dirty = form => form.isConnected && !form.closest('[hidden]') && snapshot(form)!==baselines.get(form);
+    isDirty = () => forms.some(dirty);
+    for (const form of forms) {
+      form.addEventListener('bizstock:form-saved', () => baselines.set(form,snapshot(form)), {signal});
+    }
+    window.addEventListener('beforeunload', event => {
+      if (isDirty()) { event.preventDefault(); event.returnValue=''; }
+    }, {signal});
     const dialog = document.getElementById('unsaved-review');
+    if (!dialog) return;
+    let pendingLeave;
     const actions = dialog.querySelector('.dialog-actions');
     actions.querySelector('button').textContent = 'Keep editing';
-    const leave = document.createElement('button'); leave.type = 'button'; leave.className = 'bs-button bs-button--danger'; leave.textContent = 'Discard changes';
-    leave.addEventListener('click', () => { baseline=snapshot();const action=pendingLeave;pendingLeave=null;dialog.close();action?.(); }); actions.append(leave);
-    window.bizstockRequestLeave=(form,action,trigger=document.activeElement)=>{if(form!==unsavedForm||!dirty()){action();return;}pendingLeave=action;openDialog('unsaved-review',trigger);};
+    const leave = document.createElement('button');
+    leave.type = 'button';
+    leave.className = 'bs-button bs-button--danger';
+    leave.textContent = 'Discard changes';
+    actions.append(leave);
+    dialog.addEventListener('close', () => { if (!dialog.open) pendingLeave=null; }, {signal});
+    leave.addEventListener('click', () => {
+      const pending=pendingLeave;
+      pendingLeave=null;
+      dialog.close();
+      if (pending) {
+        for (const form of pending.forms) baselines.set(form,snapshot(form));
+        pending.action();
+      }
+    }, {signal});
+    const requestLeave = (candidates,action,trigger) => {
+      const changed = candidates.filter(form => baselines.has(form) && dirty(form));
+      if (!changed.length) { action(); return; }
+      if (dialog.open) return;
+      pendingLeave={forms:changed,action};
+      openDialog('unsaved-review',trigger);
+    };
+    window.bizstockRequestLeave = (form,action,trigger=document.activeElement) => requestLeave([form],action,trigger);
     document.addEventListener('click', event => {
       const link = event.target.closest('a[href]');
-      if (dirty() && link && !link.hasAttribute('data-form-return') && !link.getAttribute('href').startsWith('#')) { event.preventDefault();window.bizstockRequestLeave(unsavedForm,()=>{unsavedForm.querySelectorAll('input[type="password"]').forEach(input=>input.value='');window.location.assign(link.href);},link); }
-    },{signal});
-  }
+      if (!link || event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey ||
+          event.shiftKey || event.altKey || link.target || link.download ||
+          link.hasAttribute('data-form-return') || link.getAttribute('href').startsWith('#') || !isDirty()) return;
+      event.preventDefault();
+      requestLeave(forms,()=>window.location.assign(link.href),link);
+    }, {signal});
   }
   bindForms();
   function showMessage(node, text, isError = false) {
