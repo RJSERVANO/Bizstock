@@ -1,6 +1,7 @@
 /* Shared refinements: aligned controls and independent account sections. */
 .password-control { position:relative; }
 .password-control .form-control { padding-right:72px; }
+input[autocomplete="username"]:-webkit-autofill,
 .password-control input:-webkit-autofill {
   -webkit-text-fill-color:var(--text);
   /* Keep the field surface under the existing keyboard-focus outline. */
